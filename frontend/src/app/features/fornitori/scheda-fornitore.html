@@ -18,41 +18,10 @@
 
   @if (scheda(); as s) {
     <div class="colonne">
-      <div class="riquadro blocco">
-        <h2>{{ 'fornitori.datiAnagrafici' | t }}</h2>
-        <dl>
-          <dt>{{ 'ltl_Nominativo' | t }}</dt>
-          <dd>{{ s.nominativo }}</dd>
-          @if (s.cognome || s.nome) {
-            <dt>{{ 'ltl_Cognome' | t }} / {{ 'ltl_Nome' | t }}</dt>
-            <dd>{{ s.cognome }} {{ s.nome }}</dd>
-          }
-          <dt>{{ 'ltl_CodiceFiscale' | t }}</dt>
-          <dd>{{ s.codiceFiscale }}</dd>
-          <dt>{{ 'ltl_PartitaIva' | t }}</dt>
-          <dd>{{ s.partitaIva }}</dd>
-          <dt>{{ 'ltl_Indirizzo' | t }}</dt>
-          <dd>
-            {{ s.indirizzo }} {{ s.civico }}<br />
-            {{ s.cap }} {{ s.comune }} @if (s.siglaProvincia) {({{ s.siglaProvincia }})} {{ s.regione }}
-          </dd>
-          @if (s.numeroIscrizioneRea) {
-            <dt>{{ 'ltl_NumIscrizioneRea' | t }}</dt>
-            <dd>{{ s.numeroIscrizioneRea }}</dd>
-          }
-          @if (s.numeroIscrizioneAlbo) {
-            <dt>{{ 'ltl_NumIscrizioneAlbo' | t }}</dt>
-            <dd>{{ s.numeroIscrizioneAlbo }}</dd>
-          }
-          @if (s.dataScadenzaConvenzione) {
-            <dt>{{ 'ltl_DataScadenzaConvenzione' | t }}</dt>
-            <dd>{{ s.dataScadenzaConvenzione | data: 'dd/MM/yyyy' }}</dd>
-          }
-        </dl>
-        <p class="nota">{{ 'fornitori.modificaInLegacy' | t }}</p>
-      </div>
+      <app-scheda-soggetto contesto="fornitori" [tipo]="tipo()" [id]="s.id" (salvato)="rinomina($event.cognome, $event.nome)" />
 
-      @if (dati) {
+      <div class="pila">
+        @if (dati) {
         <form class="riquadro blocco" (ngSubmit)="salva()">
           <h2>{{ 'fornitori.datiOperativi' | t }}</h2>
           <fieldset [disabled]="!modificabile()">
@@ -89,50 +58,103 @@
             }
           </div>
         </form>
-      }
+        }
 
-      <div class="riquadro blocco">
-        <h2>{{ 'ltl_Contatti' | t }}</h2>
-        @if (s.contatti.length) {
-          <table>
-            <tbody>
-              @for (c of s.contatti; track $index) {
-                <tr>
-                  <td>{{ c.tipo }}</td>
-                  <td>{{ c.valore }} @if (c.predefinito) {<span class="etichetta grigia">{{ 'fornitori.predefinito' | t }}</span>}</td>
-                  <td>{{ c.referente }}</td>
-                </tr>
+        @if (s.numeroIscrizioneRea || s.numeroIscrizioneAlbo || s.dataScadenzaConvenzione) {
+          <div class="riquadro blocco">
+            <dl>
+              @if (s.numeroIscrizioneRea) {
+                <dt>{{ 'ltl_NumIscrizioneRea' | t }}</dt>
+                <dd>{{ s.numeroIscrizioneRea }}</dd>
               }
-            </tbody>
-          </table>
-        } @else {
-          <p class="nota">{{ 'fornitori.nessunContatto' | t }}</p>
+              @if (s.numeroIscrizioneAlbo) {
+                <dt>{{ 'ltl_NumIscrizioneAlbo' | t }}</dt>
+                <dd>{{ s.numeroIscrizioneAlbo }}</dd>
+              }
+              @if (s.dataScadenzaConvenzione) {
+                <dt>{{ 'ltl_DataScadenzaConvenzione' | t }}</dt>
+                <dd>{{ s.dataScadenzaConvenzione | data: 'dd/MM/yyyy' }}</dd>
+              }
+            </dl>
+          </div>
         }
       </div>
 
-      <div class="riquadro blocco">
+      <div class="riquadro blocco veicoli">
         <h2>{{ 'fornitori.veicoli' | t }}</h2>
-        @if (s.veicoli.length) {
-          <table>
-            <thead>
-              <tr>
-                <th>{{ 'ltl_Targa' | t }}</th>
-                <th>{{ 'ltl_Marca' | t }} / {{ 'ltl_Modello' | t }}</th>
-                <th>{{ 'ltl_GPSAttivo' | t }}</th>
-              </tr>
-            </thead>
-            <tbody>
-              @for (v of s.veicoli; track $index) {
-                <tr>
-                  <td>{{ v.targa ?? v.telaio }}</td>
-                  <td>{{ v.marca }} {{ v.modello }}</td>
-                  <td>{{ v.gpsAttivo ? '✓ ' + (v.numeroSerialeGps ?? '') : '' }}</td>
-                </tr>
+        @if (erroreVeicolo(); as e) {
+          <div class="alert" role="alert">{{ e | t }}</div>
+        }
+        <table>
+          <thead>
+            <tr>
+              <th>{{ 'ltl_Targa' | t }}</th>
+              <th>{{ 'ltl_Marca' | t }} / {{ 'ltl_Modello' | t }}</th>
+              <th>{{ 'ltl_GPSAttivo' | t }}</th>
+              <th>{{ 'fornitori.matricola' | t }}</th>
+              @if (modificabile()) {
+                <th></th>
               }
-            </tbody>
-          </table>
-        } @else {
-          <p class="nota">{{ 'fornitori.nessunVeicolo' | t }}</p>
+            </tr>
+          </thead>
+          <tbody>
+            @for (v of s.veicoli; track v.id) {
+              <tr class="fissa">
+                <td>{{ v.targa }} @if (v.telaio) {<small>· {{ v.telaio }}</small>}</td>
+                <td>{{ v.marca }} {{ v.modello }}</td>
+                <td>{{ v.gpsAttivo ? '✓ ' + (v.numeroSerialeGps ?? '') : '' }}</td>
+                <td>{{ v.matricolaDotazione }}</td>
+                @if (modificabile()) {
+                  <td class="azioni-riga">
+                    <button type="button" class="link" (click)="modificaVeicolo(v)">{{ 'fornitori.modifica' | t }}</button>
+                    <button type="button" class="link rosso" (click)="eliminaVeicolo(v.id, v.targa)">{{ 'fornitori.elimina' | t }}</button>
+                  </td>
+                }
+              </tr>
+            } @empty {
+              <tr class="fissa"><td colspan="5" class="vuoto">{{ 'fornitori.nessunVeicolo' | t }}</td></tr>
+            }
+          </tbody>
+        </table>
+
+        @if (veicolo(); as v) {
+          <form class="form-veicolo" (ngSubmit)="salvaVeicolo(v)">
+            <h3>{{ (v.id ? 'fornitori.modificaVeicolo' : 'fornitori.nuovoVeicolo') | t }}</h3>
+            <div class="griglia">
+              <label>
+                <span>{{ 'ltl_Targa' | t }}<b class="obbl" aria-hidden="true"> *</b></span>
+                <input id="v-targa" name="targa" maxlength="20" required [(ngModel)]="v.targa" />
+              </label>
+              <label>
+                <span>{{ 'ltl_Telaio' | t }}</span>
+                <input id="v-telaio" name="telaio" maxlength="20" [(ngModel)]="v.telaio" />
+              </label>
+              <label class="intera">
+                <span>{{ 'ltl_Modello' | t }}<b class="obbl" aria-hidden="true"> *</b></span>
+                <select id="v-modello" name="modello" required [(ngModel)]="v.idModello">
+                  <option [ngValue]="null">—</option>
+                  @for (m of modelli(); track m.id) {
+                    <option [ngValue]="m.id">{{ m.nome }}</option>
+                  }
+                </select>
+              </label>
+              <label class="casella"><input type="checkbox" id="v-gps" name="gps" [(ngModel)]="v.gpsAttivo" /> {{ 'ltl_GPSAttivo' | t }}</label>
+              <label>
+                <span>{{ 'ltl_NumeroSerialeGPS' | t }}</span>
+                <input id="v-seriale" name="seriale" maxlength="50" [(ngModel)]="v.numeroSerialeGps" />
+              </label>
+              <label class="intera">
+                <span>{{ 'fornitori.matricola' | t }}</span>
+                <input id="v-matricola" name="matricola" maxlength="50" [(ngModel)]="v.matricolaDotazione" />
+              </label>
+            </div>
+            <div class="azioni">
+              <button type="button" class="secondario" (click)="veicolo.set(null)">{{ 'ltl_Indietro' | t }}</button>
+              <button type="submit" [disabled]="salvataggioVeicolo()">{{ 'ltl_Salva' | t }}</button>
+            </div>
+          </form>
+        } @else if (modificabile()) {
+          <button type="button" class="aggiungi" (click)="nuovoVeicolo()">+ {{ 'fornitori.nuovoVeicolo' | t }}</button>
         }
       </div>
     </div>

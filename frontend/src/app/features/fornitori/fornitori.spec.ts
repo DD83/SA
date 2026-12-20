@@ -16,7 +16,13 @@ const SCHEDA: Scheda = {
   dataScadenzaConvenzione: null,
   dati: { abilitato: true, nonOperativo: false, trasparenza: false, dataInizioAttivita: '2026-01-15T00:00:00', dataFineAttivita: null, iban: null, note: null, noteSalaOperativa: null },
   contatti: [{ tipo: 'Telefono', valore: '210000000', referente: null, predefinito: true }],
-  veicoli: [{ targa: 'AA-00-BB', telaio: null, marca: 'Iveco', modello: 'Daily', gpsAttivo: true, numeroSerialeGps: 'G1', matricolaDotazione: null }],
+  veicoli: [{ id: 5, idModello: 3, targa: 'AA-00-BB', telaio: null, marca: 'Iveco', modello: 'Daily', gpsAttivo: true, numeroSerialeGps: 'G1', matricolaDotazione: null }],
+};
+
+const SOGGETTO = {
+  idUtente: 10, tipoPersona: 1, cognome: 'Rossi', nome: 'Mario', codiceFiscale: null, partitaIva: '123',
+  indirizzo: { indirizzo: 'Rua Augusta', civico: '10', cap: '1100', idComune: 7, comune: 'Lisboa', siglaProvincia: 'LX' },
+  contatti: [{ id: 4, idTipoContatto: 1, tipo: 'Telefono', valore: '210000000', referente: null, predefinito: true }],
 };
 
 describe('Fornitori', () => {
@@ -60,7 +66,7 @@ describe('Fornitori', () => {
     r2.flush({ righe: [], totale: 0, pagina: 1, dimensione: 50 });
   });
 
-  it('la scheda mostra contatti e veicoli e salva i dati operativi', async () => {
+  async function apriScheda() {
     const fixture = TestBed.createComponent(SchedaFornitore);
     fixture.componentRef.setInput('tipo', 'clo');
     fixture.componentRef.setInput('id', '1');
@@ -69,17 +75,25 @@ describe('Fornitori', () => {
     http.expectOne('/api/fornitori/clo/1').flush(SCHEDA);
     await fixture.whenStable();
     fixture.detectChanges();
+    http.expectOne('/api/soggetti/fornitori/clo/1').flush({ soggetto: SOGGETTO, modifica: true });
+    http.expectOne('/api/soggetti/tipi-contatto').flush([{ id: 1, codice: 'Tel', nome: 'Telefono' }, { id: 2, codice: 'Email', nome: 'Email' }]);
     await fixture.whenStable();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    return { fixture, el: fixture.nativeElement as HTMLElement };
+  }
 
-    const el = fixture.nativeElement as HTMLElement;
+  it('la scheda mostra anagrafica, contatti e veicoli e salva i dati operativi', async () => {
+    const { fixture, el } = await apriScheda();
     expect(el.textContent).toContain('AA-00-BB');
-    expect(el.textContent).toContain('210000000');
+    expect((el.querySelector('#sg-cognome') as HTMLInputElement).value).toBe('Rossi');
+    expect((el.querySelector('#sg-valore-0') as HTMLInputElement).value).toBe('210000000');
     expect((el.querySelector('#d-inizio') as HTMLInputElement).value).toBe('2026-01-15');
 
     const iban = el.querySelector('#d-iban') as HTMLInputElement;
     iban.value = 'PT50 0002';
     iban.dispatchEvent(new Event('input'));
-    (el.querySelector('form') as HTMLFormElement).dispatchEvent(new Event('submit'));
+    (iban.closest('form') as HTMLFormElement).dispatchEvent(new Event('submit'));
     const put = http.expectOne('/api/fornitori/clo/1');
     expect(put.request.method).toBe('PUT');
     expect(put.request.body.iban).toBe('PT50 0002');
@@ -88,5 +102,50 @@ describe('Fornitori', () => {
     await fixture.whenStable();
     fixture.detectChanges();
     expect(el.querySelector('.ok')?.textContent).toContain('Dati salvati');
+  });
+
+  it("l'anagrafica si salva e aggiorna il titolo", async () => {
+    const { fixture, el } = await apriScheda();
+    const cognome = el.querySelector('#sg-cognome') as HTMLInputElement;
+    cognome.value = 'Bianchi';
+    cognome.dispatchEvent(new Event('input'));
+    (cognome.closest('form') as HTMLFormElement).dispatchEvent(new Event('submit'));
+    const put = http.expectOne('/api/soggetti/fornitori/clo/1');
+    expect(put.request.method).toBe('PUT');
+    expect(put.request.body.cognome).toBe('Bianchi');
+    expect(put.request.body.contatti[0].valore).toBe('210000000');
+    put.flush(1);
+    http.expectOne('/api/soggetti/fornitori/clo/1').flush({ soggetto: { ...SOGGETTO, cognome: 'Bianchi' }, modifica: true });
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(el.querySelector('h1')?.textContent).toContain('Bianchi Mario');
+  });
+
+  it('un veicolo nuovo si inserisce e la lista si ricarica', async () => {
+    const { fixture, el } = await apriScheda();
+    (el.querySelector('.veicoli .aggiungi') as HTMLButtonElement).click();
+    fixture.detectChanges();
+    http.expectOne('/api/fornitori/modelli-veicoli').flush([{ id: 3, nome: 'Iveco Daily' }]);
+    await fixture.whenStable();
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    const targa = el.querySelector('#v-targa') as HTMLInputElement;
+    targa.value = 'zz-11-yy';
+    targa.dispatchEvent(new Event('input'));
+    const modello = el.querySelector('#v-modello') as HTMLSelectElement;
+    modello.value = modello.options[1].value;
+    modello.dispatchEvent(new Event('change'));
+    (el.querySelector('.form-veicolo') as HTMLFormElement).dispatchEvent(new Event('submit'));
+    const post = http.expectOne('/api/fornitori/clo/1/veicoli');
+    expect(post.request.method).toBe('POST');
+    expect(post.request.body).toEqual({ targa: 'zz-11-yy', telaio: null, idModello: 3, gpsAttivo: false, numeroSerialeGps: null, matricolaDotazione: null });
+    post.flush(9);
+    const nuovo = { id: 9, idModello: 3, targa: 'ZZ-11-YY', telaio: null, marca: 'Iveco', modello: 'Daily', gpsAttivo: false, numeroSerialeGps: null, matricolaDotazione: null };
+    http.expectOne('/api/fornitori/clo/1').flush({ ...SCHEDA, veicoli: [...SCHEDA.veicoli, nuovo] });
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(el.textContent).toContain('ZZ-11-YY');
+    expect(el.querySelector('.form-veicolo')).toBeNull();
   });
 });

@@ -17,6 +17,9 @@ import { ElencoUtenti as Elenco, FiltriUtenti, RigaUtente, UtentiService } from 
           <p class="briciole"><a routerLink="/anagrafiche">{{ 'anag.titolo' | t }}</a></p>
           <h1>{{ 'utenti.titolo' | t }}</h1>
         </div>
+        @if (dati()?.inserisci) {
+          <a class="pulsante" routerLink="/utenti/nuovo">+ {{ 'utenti.nuovo' | t }}</a>
+        }
       </header>
 
       <form class="filtri" (ngSubmit)="cerca(1)">

@@ -64,7 +64,8 @@ public sealed record PasswordGenerata(int IdUtente, string UserName, string Pass
 
 public sealed record SchedaUtenteDto(SchedaUtente Utente, IReadOnlyList<Ruolo> RuoliAssegnabili, IReadOnlyList<Ruolo> RuoliRiservati, bool Modifica);
 
-public sealed record ElencoUtentiDto(ElencoUtenti Elenco, IReadOnlyList<Ruolo> Ruoli, bool Modifica, bool Inserisci = false);
+/// <param name="Assegnabili">Ruoli che l'operatore può dare a un nuovo utente (solo se può inserire).</param>
+public sealed record ElencoUtentiDto(ElencoUtenti Elenco, IReadOnlyList<Ruolo> Ruoli, bool Modifica, bool Inserisci = false, IReadOnlyList<Ruolo>? Assegnabili = null);
 
 public interface IUtentiRepository
 {
@@ -87,7 +88,8 @@ public sealed class UtentiService(IUtentiRepository repo, FunzioniService funzio
         var testo = string.IsNullOrWhiteSpace(filtri.Denominazione) ? null : filtri.Denominazione.Trim()[..Math.Min(filtri.Denominazione.Trim().Length, 100)];
         var f = filtri with { Denominazione = testo, Pagina = Math.Max(1, filtri.Pagina), Dimensione = Math.Clamp(filtri.Dimensione, 1, 200) };
         var elenco = await repo.CercaAsync(idCommittente, f, orologio.OraLocale(), ct);
-        return Esito<ElencoUtentiDto>.Successo(new(elenco, await repo.RuoliAsync(idCommittente, ct), p.Modifica, p.Inserisci));
+        var assegnabili = p.Inserisci ? await AssegnabiliAsync(idUtente, idCommittente, ct) : [];
+        return Esito<ElencoUtentiDto>.Successo(new(elenco, await repo.RuoliAsync(idCommittente, ct), p.Modifica, p.Inserisci, assegnabili));
     }
 
     public async Task<Esito<SchedaUtenteDto>> LeggiAsync(int id, int idUtente, int idCommittente, CancellationToken ct = default)

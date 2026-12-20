@@ -1,0 +1,90 @@
+@if (s; as s) {
+  <form class="riquadro blocco" (ngSubmit)="salva()">
+    <h2>{{ 'fornitori.datiAnagrafici' | t }}</h2>
+    @if (errore(); as e) {
+      <div class="alert" role="alert">{{ e | t }}</div>
+    }
+    @if (ok()) {
+      <div class="ok" role="status">{{ 'fornitori.salvato' | t }}</div>
+    }
+    <fieldset [disabled]="!modifica()">
+      <div class="griglia">
+        <div class="tipo-persona intera" role="radiogroup">
+          <label class="casella"><input type="radio" name="tipoPersona" [value]="2" [(ngModel)]="s.tipoPersona" /> {{ 'soggetto.giuridica' | t }}</label>
+          <label class="casella"><input type="radio" name="tipoPersona" [value]="1" [(ngModel)]="s.tipoPersona" /> {{ 'soggetto.fisica' | t }}</label>
+        </div>
+        <label [class.intera]="s.tipoPersona === 2">
+          <span>{{ (s.tipoPersona === 2 ? 'ltl_Denominazione' : 'ltl_Cognome') | t }}<b class="obbl" aria-hidden="true"> *</b></span>
+          <input id="sg-cognome" name="cognome" maxlength="100" required [(ngModel)]="s.cognome" />
+        </label>
+        @if (s.tipoPersona === 1) {
+          <label>
+            <span>{{ 'ltl_Nome' | t }}</span>
+            <input id="sg-nome" name="nome" maxlength="20" [(ngModel)]="s.nome" />
+          </label>
+        }
+        <label>
+          <span>{{ 'ltl_CodiceFiscale' | t }}</span>
+          <input id="sg-cf" name="cf" maxlength="16" [(ngModel)]="s.codiceFiscale" />
+        </label>
+        <label>
+          <span>{{ 'ltl_PartitaIva' | t }}</span>
+          <input id="sg-piva" name="piva" maxlength="11" [(ngModel)]="s.partitaIva" />
+        </label>
+      </div>
+
+      @if (s.indirizzo; as i) {
+        <h3>{{ 'ltl_Indirizzo' | t }}</h3>
+        <div class="griglia">
+          <label class="intera">
+            <span>{{ 'ltl_Indirizzo' | t }}</span>
+            <input id="sg-indirizzo" name="indirizzo" maxlength="200" [(ngModel)]="i.indirizzo" />
+          </label>
+          <label>
+            <span>{{ 'soggetto.civico' | t }}</span>
+            <input id="sg-civico" name="civico" maxlength="50" [(ngModel)]="i.civico" />
+          </label>
+          <label>
+            <span>{{ 'soggetto.cap' | t }}</span>
+            <input id="sg-cap" name="cap" maxlength="10" [(ngModel)]="i.cap" />
+          </label>
+          <label class="intera">
+            <span>{{ 'ltl_Comune' | t }} @if (i.siglaProvincia) {<small>({{ i.siglaProvincia }})</small>}</span>
+            <app-cerca-comune idCampo="sg-comune" [(testo)]="comuneTesto" [disabilitato]="!modifica()" (scelto)="sceltoComune($event)" />
+          </label>
+        </div>
+      }
+
+      <h3>{{ 'ltl_Contatti' | t }}</h3>
+      <div class="contatti">
+        @for (c of s.contatti; track $index; let n = $index) {
+          <div class="riga-contatto">
+            <select [name]="'tipo' + n" [(ngModel)]="c.idTipoContatto" [attr.aria-label]="'soggetto.tipoContatto' | t">
+              @for (t of tipiContatto(); track t.id) {
+                <option [ngValue]="t.id">{{ t.nome }}</option>
+              }
+            </select>
+            <input [name]="'valore' + n" [id]="'sg-valore-' + n" maxlength="200" required [(ngModel)]="c.valore" [attr.aria-label]="'soggetto.valore' | t" />
+            <input [name]="'referente' + n" maxlength="200" [(ngModel)]="c.referente" [placeholder]="'ltl_Referente' | t" [attr.aria-label]="'ltl_Referente' | t" />
+            <label class="casella"><input type="checkbox" [name]="'pred' + n" [(ngModel)]="c.predefinito" /> {{ 'fornitori.predefinito' | t }}</label>
+            @if (modifica()) {
+              <button type="button" class="togli" (click)="togliContatto(c)" [attr.aria-label]="'soggetto.togli' | t">✕</button>
+            }
+          </div>
+        } @empty {
+          <p class="nota">{{ 'fornitori.nessunContatto' | t }}</p>
+        }
+        @if (modifica()) {
+          <button type="button" class="aggiungi" (click)="aggiungiContatto()">+ {{ 'ltl_NewContatto' | t }}</button>
+        }
+      </div>
+    </fieldset>
+    @if (modifica()) {
+      <div class="azioni">
+        <button type="submit" [disabled]="salvataggio()">{{ 'ltl_Salva' | t }}</button>
+      </div>
+    }
+  </form>
+} @else if (errore(); as e) {
+  <div class="alert" role="alert">{{ e | t }}</div>
+}

@@ -28,14 +28,23 @@ describe('Assicurazioni', () => {
     });
     await fixture.whenStable();
     fixture.detectChanges();
+    http.expectOne('/api/soggetti/assicurazioni/compagnie/1').flush({
+      soggetto: { idUtente: 30, tipoPersona: 2, cognome: 'Fidelidade', nome: null, codiceFiscale: null, partitaIva: '500', indirizzo: null, contatti: [] },
+      modifica: true,
+    });
+    http.expectOne('/api/soggetti/tipi-contatto').flush([]);
+    await fixture.whenStable();
+    fixture.detectChanges();
     await fixture.whenStable();
 
     const el = fixture.nativeElement as HTMLElement;
     expect(el.querySelector('h1')?.textContent).toContain('Fidelidade');
+    expect((el.querySelector('#sg-cognome') as HTMLInputElement).value).toBe('Fidelidade');
+    expect(el.querySelector('#sg-nome')).toBeNull();
     const sel = el.querySelector('#a-gruppo') as HTMLSelectElement;
     sel.value = sel.options[1].value;
     sel.dispatchEvent(new Event('change'));
-    (el.querySelector('form') as HTMLFormElement).dispatchEvent(new Event('submit'));
+    (sel.closest('form') as HTMLFormElement).dispatchEvent(new Event('submit'));
     const put = http.expectOne('/api/assicurazioni/compagnie/1');
     expect(put.request.body.idGruppo).toBe(2);
     put.flush(1);

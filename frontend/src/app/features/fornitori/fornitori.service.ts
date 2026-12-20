@@ -70,15 +70,34 @@ export interface SchedaFornitore {
   dataScadenzaConvenzione: string | null;
   dati: DatiModificabili;
   contatti: { tipo: string | null; valore: string | null; referente: string | null; predefinito: boolean }[];
-  veicoli: {
-    targa: string | null;
-    telaio: string | null;
-    marca: string | null;
-    modello: string | null;
-    gpsAttivo: boolean;
-    numeroSerialeGps: string | null;
-    matricolaDotazione: string | null;
-  }[];
+  veicoli: Veicolo[];
+}
+
+export interface Veicolo {
+  id: number;
+  idModello: number | null;
+  targa: string | null;
+  telaio: string | null;
+  marca: string | null;
+  modello: string | null;
+  gpsAttivo: boolean;
+  numeroSerialeGps: string | null;
+  matricolaDotazione: string | null;
+}
+
+/** Dati inviati per inserire o modificare un veicolo. */
+export interface DatiVeicolo {
+  targa: string | null;
+  telaio: string | null;
+  idModello: number | null;
+  gpsAttivo: boolean;
+  numeroSerialeGps: string | null;
+  matricolaDotazione: string | null;
+}
+
+export interface ModelloVeicolo {
+  id: number;
+  nome: string;
 }
 
 @Injectable({ providedIn: 'root' })
@@ -106,5 +125,19 @@ export class FornitoriService {
 
   aggiorna(tipo: string, id: number, dati: DatiModificabili): Observable<number> {
     return this.http.put<number>(`${this.base}/${tipo}/${id}`, dati);
+  }
+
+  modelli(): Observable<ModelloVeicolo[]> {
+    return this.http.get<ModelloVeicolo[]>(`${this.base}/modelli-veicoli`);
+  }
+
+  salvaVeicolo(tipo: string, id: number, idVeicolo: number | null, dati: DatiVeicolo): Observable<number> {
+    return idVeicolo
+      ? this.http.put<number>(`${this.base}/${tipo}/${id}/veicoli/${idVeicolo}`, dati)
+      : this.http.post<number>(`${this.base}/${tipo}/${id}/veicoli`, dati);
+  }
+
+  eliminaVeicolo(tipo: string, id: number, idVeicolo: number): Observable<number> {
+    return this.http.delete<number>(`${this.base}/${tipo}/${id}/veicoli/${idVeicolo}`);
   }
 }

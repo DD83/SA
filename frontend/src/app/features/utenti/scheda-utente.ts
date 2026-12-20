@@ -2,14 +2,20 @@ import { Component, effect, inject, input, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { DataPipe } from '../../core/i18n/data.pipe';
+import { I18nService } from '../../core/i18n/i18n.service';
 import { TPipe } from '../../core/i18n/t.pipe';
+import { SchedaSoggetto } from '../../shared/soggetto/scheda-soggetto';
 import { messaggio } from '../anagrafiche/elenco-anagrafica';
-import { SchedaUtente as Scheda, UtentiService } from './utenti.service';
+import { PasswordMostrata } from './password-mostrata';
+import { PasswordGenerata, SchedaUtente as Scheda, UtentiService } from './utenti.service';
 
-/** Scheda utente: ruoli per il committente corrente e disattivazione dell'accesso. La password non passa mai di qui. */
+/**
+ * Scheda utente: anagrafica e contatti, accesso (nome utente, nuova password generata), ruoli per il committente corrente
+ * e disattivazione. La password salvata non viene mai letta: se ne genera una nuova che si mostra una volta.
+ */
 @Component({
   selector: 'app-scheda-utente',
-  imports: [FormsModule, RouterLink, TPipe, DataPipe],
+  imports: [FormsModule, RouterLink, TPipe, DataPipe, SchedaSoggetto, PasswordMostrata],
   template: `
     <section class="pagina">
       <header class="testata">
@@ -30,21 +36,26 @@ import { SchedaUtente as Scheda, UtentiService } from './utenti.service';
 
       @if (scheda(); as s) {
         <div class="colonne">
+          <app-scheda-soggetto contesto="utenti" tipo="-" [id]="s.utente.id" (salvato)="rinomina($event.cognome, $event.nome)" />
+
+          <div class="pila">
           <div class="riquadro blocco">
-            <h2>{{ 'fornitori.datiAnagrafici' | t }}</h2>
+            <h2>{{ 'utenti.accesso' | t }}</h2>
             <dl>
               <dt>{{ 'utenti.userName' | t }}</dt>
               <dd>{{ s.utente.userName }}</dd>
-              <dt>{{ 'ltl_CodiceFiscale' | t }}</dt>
-              <dd>{{ s.utente.codiceFiscale }}</dd>
-              <dt>{{ 'ltl_PartitaIva' | t }}</dt>
-              <dd>{{ s.utente.partitaIva }}</dd>
               <dt>{{ 'utenti.interno' | t }}</dt>
               <dd>{{ s.utente.interno ? '✓' : '—' }}</dd>
               <dt>{{ 'utenti.attivoDal' | t }}</dt>
               <dd>{{ s.utente.dataInizio | data: 'dd/MM/yyyy' }}</dd>
             </dl>
-            <p class="nota">{{ 'utenti.passwordInLegacy' | t }}</p>
+            @if (password(); as p) {
+              <app-password-mostrata [p]="p" (chiudi)="password.set(null)" />
+            } @else if (s.modifica && s.utente.userName && !riservati().length) {
+              <div class="azioni">
+                <button type="button" id="u-password" class="secondario" [disabled]="generazione()" (click)="nuovaPassword()">{{ 'utenti.generaPassword' | t }}</button>
+              </div>
+            }
           </div>
 
           <form class="riquadro blocco" (ngSubmit)="salva()">
@@ -71,6 +82,7 @@ import { SchedaUtente as Scheda, UtentiService } from './utenti.service';
               }
             </div>
           </form>
+          </div>
         </div>
       } @else if (!errore()) {
         <p>{{ 'app.caricamento' | t }}</p>
@@ -92,12 +104,16 @@ export class SchedaUtente {
   protected readonly salvato = signal(false);
   protected readonly salvataggio = signal(false);
   protected dataFine: string | null = null;
+  protected readonly password = signal<PasswordGenerata | null>(null);
+  protected readonly generazione = signal(false);
+  private readonly i18n = inject(I18nService);
 
   constructor() {
     effect(() => {
       const id = Number(this.id());
       this.errore.set(null);
       this.salvato.set(false);
+      this.password.set(null);
       this.service.leggi(id).subscribe({
         next: (s) => {
           this.ruoli.set(s.utente.ruoli);
@@ -107,6 +123,28 @@ export class SchedaUtente {
         },
         error: (e: unknown) => this.errore.set(messaggio(e)),
       });
+    });
+  }
+
+  protected rinomina(cognome: string | null, nome: string | null): void {
+    const s = this.scheda();
+    if (s) this.scheda.set({ ...s, utente: { ...s.utente, cognome, nome } });
+  }
+
+  protected nuovaPassword(): void {
+    const s = this.scheda();
+    if (!s?.modifica || this.generazione() || !confirm(this.i18n.t('utenti.confermaPassword', s.utente.userName ?? ''))) return;
+    this.generazione.set(true);
+    this.errore.set(null);
+    this.service.reimpostaPassword(s.utente.id).subscribe({
+      next: (p) => {
+        this.generazione.set(false);
+        this.password.set(p);
+      },
+      error: (e: unknown) => {
+        this.generazione.set(false);
+        this.errore.set(messaggio(e));
+      },
     });
   }
 

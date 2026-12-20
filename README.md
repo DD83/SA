@@ -85,16 +85,21 @@ dotnet user-secrets set "ConnectionStrings:SaDatabase" "Server=...;Database=SA_A
 | Cruscotto (numeri della Centrale) | – | ✓ | – |
 | Lingua (it, pt, fr, ro, testi del vecchio sito) | – | ✓ menu in alto | – |
 | Anagrafiche: Tipi rifiuto, Marche e Modelli veicoli, Materiali, Dotazioni | `/api/anagrafiche` | ✓ | – |
-| Fornitori: CLO, Enti, Enti convenzionati, Autorità, Fornitori esterni, Centri liquidazione, Liquidatori, Periti, Commerciali, Referenti, Super partes, Agenzie, Soccorritori, Enti carta servizi (stato, date, IBAN, note; anagrafica/contatti/veicoli in consultazione) | `/api/fornitori` | ✓ | – |
-| Strade e Autostrade (nome/numero; tratte e gestori in consultazione) | `/api/strade` | ✓ | – |
+| Fornitori: CLO, Enti, Enti convenzionati, Autorità, Fornitori esterni, Centri liquidazione, Liquidatori, Periti, Commerciali, Referenti, Super partes, Agenzie, Soccorritori, Enti carta servizi (stato, date, IBAN, note, veicoli) | `/api/fornitori` | ✓ | – |
+| Strade e Autostrade (nuova strada/autostrada, nome/numero, tratte con comune, circoscrizione e gestori in ordine) | `/api/strade` | ✓ | – |
 | Tariffario in vigore (valore, giorni, date, opzioni) | `/api/tariffari` | ✓ | – |
-| Utenti (ruoli per committente, disattivazione accesso; la password non è mai esposta) | `/api/utenti` | ✓ | – |
+| Utenti (nuovo utente, ruoli per committente, disattivazione, nuova password generata e mostrata una volta; la password salvata non è mai letta) | `/api/utenti` | ✓ | – |
 | Compagnie e Gruppi assicurativi (gruppo, codice ANIA, email trasparenza, note) | `/api/assicurazioni` | ✓ | – |
+| Anagrafica, indirizzo e contatti di fornitori, compagnie e utenti (tabelle Utenti, Indirizzi, Contatti) | `/api/soggetti` | ✓ | – |
 | Interventi aperti (pRicercaCOAperti) | `/api/interventi-aperti` | ✓ | – |
 | Centrale Operativa (chi ha "Visualizza" su CentraleOperativa.aspx) | `/api/centrale-operativa` | ✓ | – |
 
 Per far comparire una pagina riscritta nel menu, aggiungi la vecchia pagina .aspx e il nuovo percorso
 in `FunzioniService.PagineMigrate` (backend) e la rotta in `app.routes.ts` (frontend).
+
+Attenzione al database: Pratiche, Tratte, Fornitori, CollegamentiPratiche*, DatiDocumenti e altre tabelle hanno trigger.
+Su queste tabelle gli INSERT usano `OUTPUT ... INTO @tabella`, mai un `OUTPUT INSERTED` diretto (SQL Server lo rifiuta).
+Le password in Logins restano in chiaro perché il vecchio sito (up_Login) le legge così: vanno cifrate quando il vecchio sito si spegne.
 
 ## Test
 

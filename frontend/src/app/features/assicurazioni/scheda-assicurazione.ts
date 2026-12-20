@@ -3,13 +3,14 @@ import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { forkJoin } from 'rxjs';
 import { TPipe } from '../../core/i18n/t.pipe';
+import { SchedaSoggetto } from '../../shared/soggetto/scheda-soggetto';
 import { messaggio } from '../anagrafiche/elenco-anagrafica';
 import { AssicurazioniService, DatiAssicurazione, SchedaAssicurazione as Scheda, TipoAssicurazioni } from './assicurazioni.service';
 
 /** Scheda di una compagnia o di un gruppo assicurativo. */
 @Component({
   selector: 'app-scheda-assicurazione',
-  imports: [FormsModule, RouterLink, TPipe],
+  imports: [FormsModule, RouterLink, TPipe, SchedaSoggetto],
   template: `
     <section class="pagina">
       <header class="testata">
@@ -31,32 +32,9 @@ import { AssicurazioniService, DatiAssicurazione, SchedaAssicurazione as Scheda,
 
       @if (dto(); as d) {
         <div class="colonne">
-          <div class="riquadro blocco">
-            <h2>{{ 'fornitori.datiAnagrafici' | t }}</h2>
-            <dl>
-              <dt>{{ 'ltl_PartitaIva' | t }}</dt>
-              <dd>{{ d.scheda.partitaIva ?? d.scheda.codiceFiscale }}</dd>
-              <dt>{{ 'ltl_Indirizzo' | t }}</dt>
-              <dd>
-                {{ d.scheda.indirizzo }} {{ d.scheda.civico }}<br />
-                {{ d.scheda.cap }} {{ d.scheda.comune }} {{ d.scheda.siglaProvincia ? '(' + d.scheda.siglaProvincia + ')' : '' }}
-              </dd>
-              @for (c of d.scheda.contatti; track $index) {
-                <dt>{{ c.tipo }}</dt>
-                <dd>{{ c.valore }}</dd>
-              }
-            </dl>
-            @if (d.scheda.compagnie.length) {
-              <h2 class="spazio">{{ 'assicurazioni.compagnie' | t }}</h2>
-              <ul class="lista">
-                @for (c of d.scheda.compagnie; track c.id) {
-                  <li><a [routerLink]="['/assicurazioni', 'compagnie', c.id]">{{ c.nome }}</a></li>
-                }
-              </ul>
-            }
-            <p class="nota">{{ 'fornitori.modificaInLegacy' | t }}</p>
-          </div>
+          <app-scheda-soggetto contesto="assicurazioni" [tipo]="tipo()" [id]="d.scheda.id" (salvato)="rinomina($event.cognome)" />
 
+          <div class="pila">
           @if (dati) {
             <form class="riquadro blocco" (ngSubmit)="salva()">
               <h2>{{ 'fornitori.datiOperativi' | t }}</h2>
@@ -102,6 +80,17 @@ import { AssicurazioniService, DatiAssicurazione, SchedaAssicurazione as Scheda,
               </div>
             </form>
           }
+          @if (d.scheda.compagnie.length) {
+            <div class="riquadro blocco">
+              <h2>{{ 'assicurazioni.compagnie' | t }}</h2>
+              <ul class="lista">
+                @for (c of d.scheda.compagnie; track c.id) {
+                  <li><a [routerLink]="['/assicurazioni', 'compagnie', c.id]">{{ c.nome }}</a></li>
+                }
+              </ul>
+            </div>
+          }
+          </div>
         </div>
       } @else if (!errore()) {
         <p>{{ 'app.caricamento' | t }}</p>
@@ -143,6 +132,11 @@ export class SchedaAssicurazione {
         error: (e: unknown) => this.errore.set(messaggio(e)),
       });
     });
+  }
+
+  protected rinomina(denominazione: string | null): void {
+    const d = this.dto();
+    if (d) this.dto.set({ ...d, scheda: { ...d.scheda, denominazione } });
   }
 
   protected salva(): void {

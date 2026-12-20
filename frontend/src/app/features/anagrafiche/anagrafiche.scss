@@ -4,7 +4,7 @@ h1 { margin: 0; font-size: 1.45rem; }
 .briciole { margin: 0 0 0.2rem; font-size: 0.85rem; color: var(--sa-testo-tenue); }
 .briciole a { color: var(--sa-primario); text-decoration: none; }
 
-.pulsante, button[type='submit'], .ricerca button {
+.pulsante, button[type='submit'], button.primario, .ricerca button {
   background: var(--sa-primario);
   color: #fff;
   border: 0;
@@ -16,7 +16,7 @@ h1 { margin: 0; font-size: 1.45rem; }
   text-decoration: none;
   cursor: pointer;
 }
-.pulsante:hover, button[type='submit']:hover { background: var(--sa-primario-scuro); }
+.pulsante:hover, button[type='submit']:hover, button.primario:hover { background: var(--sa-primario-scuro); }
 button:disabled { opacity: 0.6; cursor: default; }
 .secondario {
   background: var(--sa-primario-chiaro);

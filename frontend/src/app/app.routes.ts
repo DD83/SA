@@ -46,6 +46,12 @@ export const routes: Routes = [
         title: 'SA',
       },
       {
+        path: 'strade/:tipo/nuova',
+        canActivate: [stradeGuard],
+        loadComponent: () => import('./features/strade/nuova-strada').then((m) => m.NuovaStrada),
+        title: 'SA',
+      },
+      {
         path: 'strade/:tipo/:id',
         canActivate: [stradeGuard],
         loadComponent: () => import('./features/strade/scheda-strada').then((m) => m.SchedaStrada),
@@ -61,6 +67,12 @@ export const routes: Routes = [
         path: 'utenti',
         canActivate: [paginaGuard('/utenti')],
         loadComponent: () => import('./features/utenti/elenco-utenti').then((m) => m.ElencoUtenti),
+        title: 'SA',
+      },
+      {
+        path: 'utenti/nuovo',
+        canActivate: [paginaGuard('/utenti')],
+        loadComponent: () => import('./features/utenti/nuovo-utente').then((m) => m.NuovoUtente),
         title: 'SA',
       },
       {

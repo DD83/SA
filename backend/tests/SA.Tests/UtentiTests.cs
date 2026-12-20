@@ -95,7 +95,13 @@ public class UtentiServiceTests
         Assert.Equal([5, 8], repo.Nuovo!.Ruoli);
         Assert.Equal("ABC", repo.Nuovo.CodiceFiscale);
 
+        // L'elenco dice quali ruoli si possono dare a un nuovo utente (senza Root).
+        var elenco = (await s.CercaAsync(new FiltriUtenti(), 7, 1)).Valore!;
+        Assert.True(elenco.Inserisci);
+        Assert.Equal([5, 8], elenco.Assegnabili!.Select(r => r.Id));
+
         var (s2, _) = Crea(inserisci: false);
+        Assert.Empty((await s2.CercaAsync(new FiltriUtenti(), 7, 1)).Valore!.Assegnabili!);
         Assert.Equal(TipoErrore.NonAutorizzato, (await s2.NuovoAsync(new NuovoUtente("X", null, null, "x", false, [5]), 7, 1)).Errore);
     }
 

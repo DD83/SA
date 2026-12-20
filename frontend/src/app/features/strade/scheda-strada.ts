@@ -6,12 +6,13 @@ import { forkJoin } from 'rxjs';
 import { I18nService } from '../../core/i18n/i18n.service';
 import { TPipe } from '../../core/i18n/t.pipe';
 import { messaggio } from '../anagrafiche/elenco-anagrafica';
-import { SchedaStrada as Scheda, StradeService, TipoStrade } from './strade.service';
+import { FormTratta } from './form-tratta';
+import { DatiTratta, SchedaStrada as Scheda, StradeService, TipoStrade, TrattaStrada } from './strade.service';
 
-/** Scheda di una strada o autostrada: nome e numero modificabili, tratte e gestori in consultazione. */
+/** Scheda di una strada o autostrada: nome e numero, tratte con comune e gestori (inserimento, modifica, eliminazione). */
 @Component({
   selector: 'app-scheda-strada',
-  imports: [FormsModule, RouterLink, TPipe, DecimalPipe],
+  imports: [FormsModule, RouterLink, TPipe, DecimalPipe, FormTratta],
   template: `
     <section class="pagina">
       <header class="testata">
@@ -55,7 +56,22 @@ import { SchedaStrada as Scheda, StradeService, TipoStrade } from './strade.serv
           </div>
         </form>
 
-        <h2 class="sezione">{{ 'ltl_Tratte' | t }} ({{ s.tratte.length }})</h2>
+        <div class="intestazione">
+          <h2 class="sezione">{{ 'ltl_Tratte' | t }} ({{ s.tratte.length }})</h2>
+          @if (modificabile() && trattaInModifica() === undefined) {
+            <button type="button" id="t-nuova" class="aggiungi" (click)="trattaInModifica.set(null)">+ {{ 'strade.nuovaTratta' | t }}</button>
+          }
+        </div>
+        @if (erroreTratta(); as e) {
+          <div class="alert" role="alert">{{ e | t }}</div>
+        }
+        @if (trattaInModifica() !== undefined) {
+          <div class="riquadro blocco">
+            <h2>{{ (trattaInModifica() ? 'strade.modificaTratta' : 'strade.nuovaTratta') | t }}</h2>
+            <app-form-tratta [tratta]="trattaInModifica() ?? null" [occupato]="salvataggioTratta()"
+                             (salva)="salvaTratta($event)" (annulla)="trattaInModifica.set(undefined)" />
+          </div>
+        }
         <div class="riquadro">
           <table>
             <thead>
@@ -66,6 +82,9 @@ import { SchedaStrada as Scheda, StradeService, TipoStrade } from './strade.serv
                 <th class="num">{{ 'strade.alKm' | t }}</th>
                 <th>{{ 'ltl_Comune' | t }}</th>
                 <th>{{ 'strade.gestori' | t }}</th>
+                @if (modificabile()) {
+                  <th></th>
+                }
               </tr>
             </thead>
             <tbody>
@@ -81,14 +100,21 @@ import { SchedaStrada as Scheda, StradeService, TipoStrade } from './strade.serv
                       <div>{{ g.nominativo }} <small>({{ g.tipoFornitore }})</small></div>
                     }
                   </td>
+                  @if (modificabile()) {
+                    <td class="azioni-riga">
+                      <button type="button" class="link" (click)="modificaTratta(tr)">{{ 'fornitori.modifica' | t }}</button>
+                      @if (s.tratte.length > 1) {
+                        <button type="button" class="link rosso" (click)="eliminaTratta(tr)">{{ 'fornitori.elimina' | t }}</button>
+                      }
+                    </td>
+                  }
                 </tr>
               } @empty {
-                <tr><td colspan="6" class="vuoto">{{ 'app.nessunRisultato' | t }}</td></tr>
+                <tr><td colspan="7" class="vuoto">{{ 'app.nessunRisultato' | t }}</td></tr>
               }
             </tbody>
           </table>
         </div>
-        <p class="nota">{{ 'strade.tratteInLegacy' | t }}</p>
       } @else if (!errore()) {
         <p>{{ 'app.caricamento' | t }}</p>
       }
@@ -97,6 +123,8 @@ import { SchedaStrada as Scheda, StradeService, TipoStrade } from './strade.serv
   styleUrls: ['../anagrafiche/anagrafiche.scss', '../fornitori/fornitori.scss'],
   styles: `
     .sezione { margin: 0.5rem 0 0; font-size: 1.05rem; color: var(--sa-primario); }
+    .intestazione { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .intestazione .aggiungi { margin-top: 0.5rem; }
     tr.fissa { cursor: default; }
   `,
 })
@@ -112,6 +140,10 @@ export class SchedaStrada {
   protected readonly errore = signal<string | null>(null);
   protected readonly salvato = signal(false);
   protected readonly salvataggio = signal(false);
+  /** undefined = nessun form aperto, null = nuova tratta. */
+  protected readonly trattaInModifica = signal<TrattaStrada | null | undefined>(undefined);
+  protected readonly erroreTratta = signal<string | null>(null);
+  protected readonly salvataggioTratta = signal(false);
   protected nome = '';
   protected numero = '';
 
@@ -123,6 +155,7 @@ export class SchedaStrada {
       const id = Number(this.id());
       this.errore.set(null);
       this.salvato.set(false);
+      this.trattaInModifica.set(undefined);
       forkJoin({ tipi: this.service.tipi(), scheda: this.service.leggi(tipo, id) }).subscribe({
         next: ({ tipi, scheda }) => {
           this.info.set(tipi.find((t) => t.codice === tipo) ?? null);
@@ -133,6 +166,42 @@ export class SchedaStrada {
         error: (e: unknown) => this.errore.set(messaggio(e)),
       });
     });
+  }
+
+  protected modificaTratta(t: TrattaStrada): void {
+    this.erroreTratta.set(null);
+    this.trattaInModifica.set(t);
+  }
+
+  protected salvaTratta(d: DatiTratta): void {
+    const t = this.trattaInModifica();
+    if (!this.modificabile() || t === undefined || this.salvataggioTratta()) return;
+    this.salvataggioTratta.set(true);
+    this.erroreTratta.set(null);
+    this.service.salvaTratta(this.tipo(), Number(this.id()), t?.id ?? null, d).subscribe({
+      next: () => {
+        this.salvataggioTratta.set(false);
+        this.trattaInModifica.set(undefined);
+        this.ricarica();
+      },
+      error: (e: unknown) => {
+        this.salvataggioTratta.set(false);
+        this.erroreTratta.set(messaggio(e));
+      },
+    });
+  }
+
+  protected eliminaTratta(t: TrattaStrada): void {
+    if (!this.modificabile() || !confirm(this.i18n.t('strade.confermaEliminaTratta', t.denominazione ?? ''))) return;
+    this.erroreTratta.set(null);
+    this.service.eliminaTratta(this.tipo(), Number(this.id()), t.id).subscribe({
+      next: () => this.ricarica(),
+      error: (e: unknown) => this.erroreTratta.set(messaggio(e)),
+    });
+  }
+
+  private ricarica(): void {
+    this.service.leggi(this.tipo(), Number(this.id())).subscribe((s) => this.scheda.set(s));
   }
 
   protected km(metri: number | null): number | null {

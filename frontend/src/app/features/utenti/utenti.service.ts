@@ -23,6 +23,24 @@ export interface ElencoUtenti {
   elenco: { righe: RigaUtente[]; totale: number; pagina: number; dimensione: number };
   ruoli: Ruolo[];
   modifica: boolean;
+  inserisci: boolean;
+  assegnabili: Ruolo[] | null;
+}
+
+export interface NuovoUtente {
+  cognome: string;
+  nome: string;
+  codiceFiscale: string;
+  userName: string;
+  interno: boolean;
+  ruoli: number[];
+}
+
+/** Password appena generata: si mostra una volta sola all'operatore. */
+export interface PasswordGenerata {
+  idUtente: number;
+  userName: string;
+  password: string;
 }
 
 export interface SchedaUtente {
@@ -67,5 +85,13 @@ export class UtentiService {
 
   aggiorna(id: number, ruoli: number[], dataFine: string | null): Observable<number> {
     return this.http.put<number>(`/api/utenti/${id}`, { ruoli, dataFine });
+  }
+
+  nuovo(dati: NuovoUtente): Observable<PasswordGenerata> {
+    return this.http.post<PasswordGenerata>('/api/utenti', dati);
+  }
+
+  reimpostaPassword(id: number): Observable<PasswordGenerata> {
+    return this.http.post<PasswordGenerata>(`/api/utenti/${id}/password`, {});
   }
 }

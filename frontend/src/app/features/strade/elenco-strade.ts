@@ -17,6 +17,9 @@ import { ElencoStrade as Elenco, RigaStrada, StradeService, TipoStrade } from '.
           <p class="briciole"><a routerLink="/anagrafiche">{{ 'anag.titolo' | t }}</a></p>
           <h1>{{ (info()?.titolo ?? '') | t }}</h1>
         </div>
+        @if (info()?.modifica) {
+          <a class="pulsante" [routerLink]="['/strade', tipo(), 'nuova']">+ {{ (tipo() === 'autostrade' ? 'strade.nuovaAutostrada' : 'strade.nuovaStrada') | t }}</a>
+        }
       </header>
 
       <form class="ricerca" (ngSubmit)="cerca(1)">

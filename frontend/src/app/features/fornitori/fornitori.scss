@@ -15,14 +15,15 @@
 .etichetta { margin-left: 0.4rem; font-size: 0.72rem; padding: 0.1rem 0.45rem; border-radius: 999px; }
 .etichetta.grigia { background: var(--sa-grigio-chiaro); color: var(--sa-testo-tenue); }
 
-.colonne { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 1rem; align-items: start; }
+.colonne { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 1rem; align-items: start; }
 .blocco { padding: 1.1rem 1.25rem; overflow: visible; min-width: 0; }
 .blocco td { overflow-wrap: anywhere; }
 .blocco h2 { margin: 0 0 0.8rem; font-size: 1rem; color: var(--sa-primario); }
 dl { display: grid; grid-template-columns: max-content 1fr; gap: 0.45rem 1rem; margin: 0; font-size: 0.9rem; }
 dt { color: var(--sa-testo-tenue); }
 dd { margin: 0; }
-.griglia { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+.griglia { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.8rem; }
+.griglia input:not([type=checkbox]):not([type=radio]), .griglia select, .griglia textarea { min-width: 0; width: 100%; box-sizing: border-box; }
 .griglia .intera { grid-column: 1 / -1; }
 .griglia label.casella { flex-direction: row; align-items: center; gap: 0.5rem; font-weight: 500; }
 textarea { padding: 0.5rem 0.65rem; border: 1px solid var(--sa-bordo); border-radius: 8px; font: inherit; min-height: 4.5rem; resize: vertical; }
@@ -31,3 +32,16 @@ fieldset:disabled textarea { background: var(--sa-grigio-chiaro); }
 .ok { padding: 0.6rem 0.8rem; border-radius: 8px; background: var(--sa-primario-chiaro); color: var(--sa-primario); }
 .blocco table { font-size: 0.85rem; }
 .blocco tbody tr { cursor: default; }
+
+.pila { display: flex; flex-direction: column; gap: 1rem; min-width: 0; }
+.veicoli { grid-column: 1 / -1; }
+.veicoli small { color: var(--sa-testo-tenue); margin-left: 0.3rem; }
+.form-veicolo { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--sa-bordo); }
+.form-veicolo h3 { margin: 0 0 0.7rem; font-size: 0.9rem; color: var(--sa-primario); }
+.azioni-riga { white-space: nowrap; text-align: right; }
+button.link { background: none; border: 0; padding: 0 0.3rem; color: var(--sa-primario); font: inherit; font-weight: 600; cursor: pointer; }
+button.link.rosso { color: var(--sa-errore); }
+.aggiungi { margin-top: 0.8rem; background: none; border: 1px dashed var(--sa-bordo); border-radius: 8px; padding: 0.35rem 0.8rem;
+            color: var(--sa-primario); font: inherit; font-weight: 600; font-size: 0.85rem; cursor: pointer; }
+.vuoto { color: var(--sa-testo-tenue); text-align: center; }
+select { padding: 0.5rem 0.65rem; border: 1px solid var(--sa-bordo); border-radius: 8px; font: inherit; background: #fff; }
