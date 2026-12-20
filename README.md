@@ -85,6 +85,11 @@ dotnet user-secrets set "ConnectionStrings:SaDatabase" "Server=...;Database=SA_A
 | Cruscotto (numeri della Centrale) | – | ✓ | – |
 | Lingua (it, pt, fr, ro, testi del vecchio sito) | – | ✓ menu in alto | – |
 | Anagrafiche: Tipi rifiuto, Marche e Modelli veicoli, Materiali, Dotazioni | `/api/anagrafiche` | ✓ | – |
+| Fornitori: CLO, Enti, Enti convenzionati, Autorità, Fornitori esterni, Centri liquidazione, Liquidatori, Periti, Commerciali, Referenti, Super partes, Agenzie, Soccorritori, Enti carta servizi (stato, date, IBAN, note; anagrafica/contatti/veicoli in consultazione) | `/api/fornitori` | ✓ | – |
+| Strade e Autostrade (nome/numero; tratte e gestori in consultazione) | `/api/strade` | ✓ | – |
+| Tariffario in vigore (valore, giorni, date, opzioni) | `/api/tariffari` | ✓ | – |
+| Utenti (ruoli per committente, disattivazione accesso; la password non è mai esposta) | `/api/utenti` | ✓ | – |
+| Compagnie e Gruppi assicurativi (gruppo, codice ANIA, email trasparenza, note) | `/api/assicurazioni` | ✓ | – |
 | Interventi aperti (pRicercaCOAperti) | `/api/interventi-aperti` | ✓ | – |
 | Centrale Operativa (chi ha "Visualizza" su CentraleOperativa.aspx) | `/api/centrale-operativa` | ✓ | – |
 

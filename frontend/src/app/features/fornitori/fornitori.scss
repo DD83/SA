@@ -16,7 +16,8 @@
 .etichetta.grigia { background: var(--sa-grigio-chiaro); color: var(--sa-testo-tenue); }
 
 .colonne { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 1rem; align-items: start; }
-.blocco { padding: 1.1rem 1.25rem; overflow: visible; }
+.blocco { padding: 1.1rem 1.25rem; overflow: visible; min-width: 0; }
+.blocco td { overflow-wrap: anywhere; }
 .blocco h2 { margin: 0 0 0.8rem; font-size: 1rem; color: var(--sa-primario); }
 dl { display: grid; grid-template-columns: max-content 1fr; gap: 0.45rem 1rem; margin: 0; font-size: 0.9rem; }
 dt { color: var(--sa-testo-tenue); }
