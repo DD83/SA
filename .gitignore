@@ -21,3 +21,8 @@ docker/backup/*
 .idea/
 .vscode/*
 !.vscode/extensions.json
+
+# Chiavi di firma app (mai su Git)
+*.jks
+*.keystore
+key.properties

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?><!-- res/drawable/rounded_edittext_states.xml -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@drawable/delete_button_selected" android:shadowColor="@android:color/black" android:shadowDx="3" android:shadowDy="2" android:shadowRadius="3" android:state_enabled="true" android:state_pressed="true" />
+
+    <item android:drawable="@drawable/delete_button" android:state_enabled="true" />
+    <item android:drawable="@drawable/delete_button_disabled" android:state_enabled="false" />
+
+</selector>

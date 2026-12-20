@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="fill_parent"
+    android:layout_height="fill_parent"
+    android:orientation="vertical" >
+        <LinearLayout
+            android:id="@+id/LinearLayout1"
+            android:layout_width="fill_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top"
+            android:orientation="vertical" >
+             <LinearLayout
+                android:layout_width="fill_parent"
+                android:layout_height="wrap_content" >
+	            <TextView
+	                android:layout_width="wrap_content"
+	                android:layout_height="wrap_content"
+	                android:text="@string/listaVeicoli"
+	                android:textAppearance="?android:attr/textAppearanceLarge" />
+            </LinearLayout>
+            <LinearLayout
+                android:layout_width="fill_parent"
+                android:layout_height="wrap_content" >
+                 <Button
+			        android:id="@+id/buttonShowCustomDialog"
+			        android:layout_width="wrap_content"
+			        android:layout_height="wrap_content"
+			        android:background="@drawable/button_selector"
+                    android:textColor="#FFFFFF"
+                   style="@style/button_text"
+			        android:text="@string/aggiungiVeicolo"/>
+                 <Button
+                     android:layout_gravity="right"
+			        android:id="@+id/btn_del_veicolo"
+			        android:layout_width="wrap_content"
+			        android:layout_height="wrap_content"
+			        android:background="@drawable/delete_button_selector"
+                   style="@style/button_text_icon"
+			        android:text="@string/EliminaVeicoli"/>
+            </LinearLayout>
+            <ListView android:id="@+id/listaVeicoli"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:background="@color/sa_yellow_trsparenza_row"
+				android:divider="@color/sa_green_divider"
+				android:dividerHeight="1dip"
+				android:scrollbars="vertical"
+				android:scrollbarAlwaysDrawVerticalTrack="true"
+				android:scrollX="0px"
+				android:scrollY="0px"
+				android:scrollbarStyle="outsideOverlay"
+				android:fadeScrollbars="true"
+				android:scrollbarSize="20dip">
+        	</ListView>
+            
+        </LinearLayout>
+</LinearLayout>

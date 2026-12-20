@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+	<item android:state_checked="true">
+	    <shape>
+	        <gradient
+	            android:startColor="@color/sa_yellow"
+	            android:centerColor="@color/sa_yellow_dark"
+	            android:endColor="@color/sa_yellow_dark"
+	            android:angle="270" />
+	        <stroke
+	            android:width="1dp"
+	            android:color="@color/sa_green" />
+	        <corners
+	            android:radius="5dp" />
+	    </shape>
+	</item>	
+	
+	<item android:state_enabled="true">
+	    <shape>
+	        <stroke
+	            android:width="1dp"
+	            android:color="@color/sa_green" />
+	        <corners
+	            android:radius="5dp" />
+	    </shape>
+	</item>	
+	
+	<item android:state_enabled="false">
+	    <shape>
+	        <stroke
+	            android:width="1dp"
+	            android:color="@color/sa_gray" />
+	        <corners
+	            android:radius="5dp" />
+	    </shape>
+	</item>	
+    </selector>

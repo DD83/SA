@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="sa_yellow_trsparenza_row">#eaf9f0</color>
+    <color name="sa_green_trsparenza_row">#77009D00</color>
+    <color name="sa_white_trsparenza">#99ffffff</color>
+    <color name="sa_green_divider">#399629</color>
+    <color name="red">#FF0000</color>
+    <color name="sa_yellow">#fbd010</color>
+    <color name="sa_yellow_dark">#E69806</color>
+    <color name="sa_green">#fbd010</color>
+    <color name="sa_gray">#b4b5af</color>
+    <color name="white">#ffffff</color>
+</resources>

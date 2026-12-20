@@ -1,0 +1,287 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    package="com.org.sappPT"
+    android:versionCode="44"
+    android:versionName="7.1.1">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="com.org.sappPT.permission.C2D_MESSAGE" />
+    <uses-permission android:name="com.google.android.c2dm.permission.RECEIVE" />
+    <!-- App receives GCM messages. -->
+    <uses-permission android:name="android.permission.GET_ACCOUNTS" />
+    <!-- GCM requires a Google account. -->
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <!-- Keeps the processor from sleeping when a message is received. -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+    <permission android:name="com.org.sappPT.permission.C2D_MESSAGE" android:protectionLevel="signature" />
+
+    <uses-feature android:name="android.hardware.camera.autofocus" android:required="false" />
+
+    <!--<supports-screens tools:ignore="ExtraText">
+        android:resizeable="true"
+        android:smallScreens="true"
+        android:normalScreens="true"
+        android:largeScreens="true"
+        android:xlargeScreens="true"
+        android:anyDensity="true"
+    </supports-screens>-->
+
+    <application
+        android:name="com.org.sappPT.system.MySecurityApp"
+        android:icon="@drawable/sa"
+        android:label="@string/title"
+        android:theme="@style/Theme.sa"
+        android:largeHeap="true"
+        android:hardwareAccelerated="false"
+        android:usesCleartextTraffic="true"
+        android:requestLegacyExternalStorage="true"
+        tools:ignore="AllowBackup,GoogleAppIndexingWarning">
+        <activity
+            android:name=".activity.LoadActivity"
+            android:label="@string/menu_title">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".activity.settings.LogOutActivity"
+            android:icon="@drawable/logout_sa"
+            android:label="@string/text_logout">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.INFO" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".activity.LoginActivity"
+            android:label="@string/text_login">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.SAMPLE_CODE" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".activity.SoapCallActivity"
+            android:label="@string/text_login">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.SAMPLE_CODE" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".activity.moduli.PuntoUrto"
+            android:label="@string/text_login">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.SAMPLE_CODE" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".activity.MenuActivity"
+            android:label="@string/menu_title"/>
+
+        <activity
+            android:name=".activity.NotificheActivity"
+            android:icon="@drawable/logo_notifiche"
+            android:label="@string/menu_notifiche">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.APP_BROWSER" />
+            </intent-filter>
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value=".activity.MenuActivity" />
+        </activity>
+
+        <activity
+            android:name=".activity.ListaSversamentoActivity"
+            android:icon="@drawable/logo_sversamento"
+            android:label="@string/menu_modulo_sversamento">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.APP_BROWSER" />
+            </intent-filter>
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value=".activity.MenuActivity" />
+        </activity>
+
+        <activity
+            android:name=".activity.moduli.ModuloSversamentoActivity"
+            android:icon="@drawable/logo_sversamento"
+            android:label="@string/menu_modulo_sversamento">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.OPENABLE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value=".activity.ListaSversamentoActivity" />
+        </activity>
+
+        <activity
+            android:name=".activity.moduli.CaptureSignature"
+            android:label="Signature Confirmation"
+            android:theme="@android:style/Theme.Dialog" />
+
+        <activity
+            android:name=".activity.StatoInviiActivity"
+            android:icon="@drawable/logo_invii"
+            android:label="@string/menu_stato_invii">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.APP_BROWSER" />
+            </intent-filter>
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value=".activity.MenuActivity" />
+        </activity>
+
+        <!--
+        <activity android:label="Operatori"
+            android:icon="@drawable/omino1"
+            android:name=".activity.OperatoriActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.APP_BROWSER"/>
+            </intent-filter>
+            <meta-data android:name="android.support.PARENT_ACTIVITY"
+                       android:value=".activity.MenuActivity" />
+        </activity>-->
+
+        <activity
+            android:name=".activity.settings.UniqueId"
+            android:icon="@drawable/unique_id"
+            android:label="@string/uniqueId">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.INFO" />
+            </intent-filter>
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value=".activity.ImpostazioniActivity" />
+        </activity>
+
+        <activity
+            android:name=".activity.settings.AggiornamentoAnagraficaActivity"
+            android:icon="@drawable/aggiorna_anagrafica"
+            android:label="@string/aggiorna_anagrafica">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.INFO" />
+            </intent-filter>
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value=".activity.ImpostazioniActivity" />
+        </activity>
+
+        <activity
+            android:name=".activity.TestLocation"
+            android:icon="@drawable/gps"
+            android:label="TestLocation">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.INFO" />
+            </intent-filter>
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value=".activity.ImpostazioniActivity" />
+        </activity>
+
+        <activity
+            android:name=".activity.settings.DateTimePhotoActivity"
+            android:icon="@drawable/logo_config"
+            android:label="Configurazione" >
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.INFO" />
+            </intent-filter>
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value=".activity.ImpostazioniActivity" />
+        </activity>
+
+       <activity
+            android:name=".activity.settings.SendLogActivity"
+            android:icon="@drawable/log"
+            android:label="@string/InviaLog" >
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.INFO" />
+            </intent-filter>
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value=".activity.ImpostazioniActivity" />
+        </activity>
+
+        <activity
+            android:name=".activity.ImpostazioniActivity"
+            android:icon="@drawable/logo_settings"
+            android:label="@string/impostazioni">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.APP_BROWSER" />
+            </intent-filter>
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value=".activity.MenuActivity" />
+        </activity>
+
+        <receiver
+            android:name="com.google.android.gcm.GCMBroadcastReceiver"
+            android:permission="com.google.android.c2dm.permission.SEND"
+            tools:ignore="UsingC2DM">
+            <intent-filter>
+                <action android:name="com.google.android.c2dm.intent.RECEIVE" />
+                <action android:name="com.google.android.c2dm.intent.REGISTRATION" />
+
+                <category android:name="com.org.sappPT" />
+            </intent-filter>
+        </receiver>
+
+        <receiver android:name=".services.BootReceiver">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <category android:name="android.intent.category.HOME" />
+            </intent-filter>
+        </receiver>
+
+        <!-- android:process=":SATask_process" android:process=":Location_process" android:enabled="true"    -->
+
+        <service android:name=".GCMIntentService" />
+
+        <!--<service android:name=".services.TaskService" android:enabled="true"  /> Debug attivo WebServiceHelper -->
+
+        <service
+            android:name=".services.TaskService"
+            android:enabled="true"
+            android:process=":SATask_process" />
+        <service
+            android:name=".services.LocationService"
+            android:process=":Location_process" />
+<!--    <receiver android:name=".services.UpgradeBroadcastReceiver">
+         <intent-filter>
+             <action android:name="android.intent.action.PACKAGE_REPLACED" />
+             <action android:name="android.intent.action.PACKAGE_ADDED"/>
+             <action android:name="android.intent.action.PACKAGE_CHANGED"/>
+             <data android:scheme="package" android:path="com.org.sapp" />
+         </intent-filter>
+     </receiver> -->
+        <uses-library android:name ="org.apache.http.legacy" android:required ="false"/>
+    </application>
+</manifest>

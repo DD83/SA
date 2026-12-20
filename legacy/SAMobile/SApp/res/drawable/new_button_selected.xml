@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@drawable/green_button_selected" android:id="@+id/ngreen_button_sel"/>
+    <item ><bitmap android:gravity="left" android:src="@drawable/ic_content_new"/></item>
+</layer-list>

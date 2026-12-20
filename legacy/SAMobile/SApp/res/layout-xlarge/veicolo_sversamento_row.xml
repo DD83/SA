@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="horizontal">
+    <!-- @string/tipoVeicolo -->
+
+    <CheckBox
+        android:id="@+id/chk_sel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@drawable/checkbox_background"
+        android:button="@drawable/checkbox"
+        android:layout_marginLeft="10sp"
+        android:textColor="@color/abs__bright_foreground_disabled_holo_light" />
+
+    <TextView
+        android:id="@+id/targa"
+        android:layout_width="150sp"
+        android:layout_height="wrap_content"
+        android:padding="10dp"
+        android:textAppearance="?android:attr/textAppearanceLarge"
+        android:textColor="@color/abs__bright_foreground_disabled_holo_light" />
+
+    <TextView
+        android:id="@+id/tipoVeicolo"
+        android:layout_width="150sp"
+        android:layout_height="wrap_content"
+        android:padding="10dp"
+        android:textAppearance="?android:attr/textAppearanceLarge"
+        android:textColor="@color/abs__bright_foreground_disabled_holo_light" />
+
+    <TextView
+        android:id="@+id/assicurazione"
+        android:layout_width="400sp"
+        android:layout_height="wrap_content"
+        android:padding="10dp"
+        android:textAppearance="?android:attr/textAppearanceLarge"
+        android:textColor="@color/abs__bright_foreground_disabled_holo_light" />
+
+    <TextView
+        android:id="@+id/marca"
+        android:layout_width="220sp"
+        android:layout_height="wrap_content"
+        android:padding="10dp"
+        android:textAppearance="?android:attr/textAppearanceLarge"
+        android:textColor="@color/abs__bright_foreground_disabled_holo_light" />
+
+    <TextView
+        android:id="@+id/modello"
+        android:layout_width="220sp"
+        android:layout_height="wrap_content"
+        android:padding="10dp"
+        android:textAppearance="?android:attr/textAppearanceLarge"
+        android:textColor="@color/abs__bright_foreground_disabled_holo_light" />
+</LinearLayout>

@@ -1,0 +1,1711 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="fill_parent"
+    android:layout_height="fill_parent">
+
+    <ScrollView
+        android:layout_width="fill_parent"
+        android:layout_height="fill_parent"
+        android:padding="10dp"
+        tools:ignore="UselessParent">
+
+        <LinearLayout
+            android:id="@+id/LinearLayout1"
+            android:layout_width="fill_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:id="@+id/ll_protocollo"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:minWidth="260dp"
+                        android:text="@string/protocollo"
+                        android:textSize="20sp" />
+
+                    <EditText
+                        android:id="@+id/txt_Protocollo"
+                        android:layout_width="wrap_content"
+                        android:layout_height="60dp"
+                        android:layout_marginBottom="5dp"
+                        android:layout_marginRight="5dp"
+                        android:digits="0123456789"
+                        android:inputType="text"
+                        android:maxLength="7"
+                        android:minWidth="300dp"
+                        android:padding="5dip" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:padding="5sp">
+
+                    <Button
+                        android:id="@+id/bt_arrivoSulPosto"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/button_selector"
+                        android:text="@string/arrivoSulPosto" />
+
+                    <CheckBox
+                        android:id="@+id/cb_annullare"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/checkbox_background"
+                        android:button="@drawable/checkbox"
+                        android:paddingLeft="70dp"
+                        android:paddingRight="40dp"
+                        android:text="@string/annullare"
+                        android:visibility="gone" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <View
+                android:id="@+id/line1"
+                android:layout_width="fill_parent"
+                android:layout_height="1dp"
+                android:background="#E5E5E5" />
+
+            <!-- Parte Guidata-->
+            <LinearLayout
+                android:id="@+id/ll_fase1"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:minWidth="260dp"
+                    android:padding="10sp"
+                    android:text="@string/c_da_pulire"
+                    android:textAppearance="?android:attr/textAppearanceLarge" />
+
+                <RadioGroup
+                    android:id="@+id/radioFase1"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingLeft="20sp">
+
+                    <RadioButton
+                        android:id="@+id/radio_si1"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:button="@drawable/radio_btn_selector"
+                        android:checked="true"
+                        android:padding="20sp"
+                        android:text="@string/si" />
+
+                    <RadioButton
+                        android:id="@+id/radio_no1"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:button="@drawable/radio_btn_selector"
+                        android:padding="20sp"
+                        android:text="@string/no" />
+                </RadioGroup>
+
+                <Button
+                    android:id="@+id/bt_Fase1"
+                    style="@style/button_text_grande"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/button_selector"
+                    android:text="@string/btn_avanti" />
+
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tv_praticaAnnullata"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:minWidth="260dp"
+                android:padding="10sp"
+                android:text="@string/pratica_annullata"
+                android:textAppearance="?android:attr/textAppearanceLarge"
+                android:visibility="gone" />
+
+            <LinearLayout
+                android:id="@+id/ll_fase2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:minWidth="260dp"
+                    android:padding="10sp"
+                    android:text="@string/ci_sono_le_forze_di_polizia_sul_posto"
+                    android:textAppearance="?android:attr/textAppearanceLarge" />
+
+                <RadioGroup
+                    android:id="@+id/radioFase2"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingLeft="20sp">
+
+                    <RadioButton
+                        android:id="@+id/radio_si2"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:button="@drawable/radio_btn_selector"
+                        android:checked="true"
+                        android:padding="20sp"
+                        android:text="@string/si" />
+
+                    <RadioButton
+                        android:id="@+id/radio_no2"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:button="@drawable/radio_btn_selector"
+                        android:padding="20sp"
+                        android:text="@string/no" />
+                </RadioGroup>
+
+                <Button
+                    android:id="@+id/bt_Fase2"
+                    style="@style/button_text_grande"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/button_selector"
+                    android:text="@string/btn_avanti" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/ll_fase3Milano"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:minWidth="260dp"
+                    android:padding="10sp"
+                    android:text="Sei stato autorizzato a pulire da uno dei soggetti conivolti?"
+                    android:textAppearance="?android:attr/textAppearanceLarge" />
+
+                <RadioGroup
+                    android:id="@+id/radioFase3Milano"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingLeft="20sp">
+
+                    <RadioButton
+                        android:id="@+id/radio_si3Milano"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:button="@drawable/radio_btn_selector"
+                        android:checked="true"
+                        android:padding="20sp"
+                        android:text="Si" />
+
+                    <RadioButton
+                        android:id="@+id/radio_no3Milano"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:button="@drawable/radio_btn_selector"
+                        android:padding="20sp"
+                        android:text="No" />
+                </RadioGroup>
+
+                <Button
+                    android:id="@+id/bt_Fase3Milano"
+                    style="@style/button_text_grande"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/button_selector"
+                    android:text="@string/btn_avanti" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/ll_faseAutoCert"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:minWidth="260dp"
+                    android:padding="10sp"
+                    android:text="Dati per l'autocertificazione"
+                    android:textAppearance="?android:attr/textAppearanceLarge"
+                    android:textSize="35sp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:minWidth="260dp"
+                    android:padding="10sp"
+                    android:text="Dati Operatore"
+                    android:textAppearance="?android:attr/textAppearanceLarge"
+                    android:textSize="30sp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:minWidth="260dp"
+                    android:padding="10sp"
+                    android:text="Nome e Cognome"
+                    android:textAppearance="?android:attr/textAppearanceLarge" />
+
+                <EditText
+                    android:id="@+id/et_NomeCognome"
+                    android:layout_width="wrap_content"
+                    android:layout_height="60dp"
+                    android:layout_marginBottom="5dp"
+                    android:inputType="text"
+                    android:minWidth="500dp"
+                    android:padding="5dip" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:minWidth="260dp"
+                    android:padding="10sp"
+                    android:text="Luogo di nascita"
+                    android:textAppearance="?android:attr/textAppearanceLarge" />
+
+                <EditText
+                    android:id="@+id/et_luogoNascita"
+                    android:layout_width="wrap_content"
+                    android:layout_height="60dp"
+                    android:layout_marginBottom="5dp"
+                    android:inputType="text"
+                    android:minWidth="500dp"
+                    android:padding="5dip" />
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Data Nascita:"
+                        android:textAppearance="?android:attr/textAppearanceLarge" />
+
+                    <EditText
+                        android:id="@+id/dateDisplayNascita"
+                        android:layout_width="150sp"
+                        android:layout_height="60dp"
+                        android:layout_marginBottom="5dp"
+                        android:enabled="false"
+                        android:inputType="text"
+                        android:paddingLeft="20sp"
+                        android:text="" />
+
+                    <Button
+                        android:id="@+id/bt_dateDisplayNascita"
+                        style="@style/button_text"
+                        android:layout_width="wrap_content"
+                        android:layout_height="60dp"
+                        android:layout_marginLeft="20dp"
+                        android:background="@drawable/button_selector"
+                        android:onClick="showDatePickerDialog"
+                        android:text="@string/imposta_data" />
+
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:minWidth="260dp"
+                    android:padding="10sp"
+                    android:text="Dati conducente"
+                    android:textAppearance="?android:attr/textAppearanceLarge"
+                    android:textSize="30sp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:minWidth="260dp"
+                    android:padding="10sp"
+                    android:text="Nome e Cognome"
+                    android:textAppearance="?android:attr/textAppearanceLarge" />
+
+                <EditText
+                    android:id="@+id/et_NomeCognomeConducente"
+                    android:layout_width="wrap_content"
+                    android:layout_height="60dp"
+                    android:layout_marginBottom="5dp"
+                    android:inputType="text"
+                    android:minWidth="500dp"
+                    android:padding="5dip" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:minWidth="260dp"
+                    android:padding="10sp"
+                    android:text="Targa"
+                    android:textAppearance="?android:attr/textAppearanceLarge" />
+
+                <EditText
+                    android:id="@+id/et_Targa"
+                    android:layout_width="wrap_content"
+                    android:layout_height="60dp"
+                    android:layout_marginBottom="5dp"
+                    android:inputType="text"
+                    android:minWidth="500dp"
+                    android:maxLength="15"
+                    android:padding="5dip" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:minWidth="260dp"
+                    android:padding="10sp"
+                    android:text="Luogo"
+                    android:textAppearance="?android:attr/textAppearanceLarge" />
+
+                <EditText
+                    android:id="@+id/et_LuogoIncidente"
+                    android:layout_width="wrap_content"
+                    android:layout_height="60dp"
+                    android:layout_marginBottom="5dp"
+                    android:inputType="text"
+                    android:minWidth="500dp"
+                    android:padding="5dip" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:minWidth="260dp"
+                    android:padding="10sp"
+                    android:text="Via"
+                    android:textAppearance="?android:attr/textAppearanceLarge" />
+
+                <EditText
+                    android:id="@+id/et_ViaIncidente"
+                    android:layout_width="wrap_content"
+                    android:layout_height="60dp"
+                    android:layout_marginBottom="5dp"
+                    android:inputType="text"
+                    android:minWidth="500dp"
+                    android:padding="5dip" />
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Data Incidente:"
+                        android:textAppearance="?android:attr/textAppearanceLarge" />
+
+                    <EditText
+                        android:id="@+id/dateDisplayIncidente"
+                        android:layout_width="150sp"
+                        android:layout_height="60dp"
+                        android:layout_marginBottom="5dp"
+                        android:enabled="false"
+                        android:inputType="text"
+                        android:paddingLeft="20sp"
+                        android:text="" />
+
+                    <Button
+                        android:id="@+id/bt_dateDisplayIncidente"
+                        style="@style/button_text"
+                        android:layout_width="wrap_content"
+                        android:layout_height="60dp"
+                        android:layout_marginLeft="20dp"
+                        android:background="@drawable/button_selector"
+                        android:onClick="showDatePickerDialog"
+                        android:text="@string/imposta_data" />
+
+                </LinearLayout>
+
+                <Button
+                    android:id="@+id/bt_FaseAutoCert"
+                    style="@style/button_text_grande"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/button_selector"
+                    android:text="@string/btn_avanti" />
+
+            </LinearLayout>
+
+            <!-- Parte Guidata Fine-->
+
+            <LinearLayout
+                android:id="@+id/ll_pratica"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:layout_width="fill_parent"
+                    android:layout_height="wrap_content">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/mod_organoChiamante"
+                        android:textSize="20sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="fill_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:minWidth="260dp"
+                        android:text="@string/modTra_tipoChiamante" />
+
+                    <EditText
+                        android:id="@+id/lb_tipoChiamante"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="5dp"
+                        android:enabled="false"
+                        android:inputType="text"
+                        android:minWidth="500dp"
+                        android:padding="5dip" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="fill_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:minWidth="260dp"
+                        android:text="@string/modTra_denominazioneChiamante" />
+
+                    <EditText
+                        android:id="@+id/lb_tipoDenominazioneChiamante"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="5dp"
+                        android:enabled="false"
+                        android:inputType="text"
+                        android:minWidth="500dp"
+                        android:padding="5dip" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="fill_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:minWidth="260dp"
+                        android:text="@string/modTra_indirizzoChiamante" />
+
+                    <EditText
+                        android:id="@+id/lb_indirizzoChiamante"
+                        android:layout_width="wrap_content"
+                        android:layout_height="60dp"
+                        android:layout_marginBottom="5dp"
+                        android:enabled="false"
+                        android:inputType="text"
+                        android:minWidth="500dp"
+                        android:padding="5dip" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="fill_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="10dp"
+                    android:background="@drawable/frame_vuoto"
+                    android:orientation="vertical"
+                    android:padding="15sp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="10dp"
+                        android:layout_marginTop="10dp"
+                        android:text="@string/CorpoInLoco"
+                        android:textSize="20sp" />
+
+                    <LinearLayout
+                        android:layout_width="fill_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:minWidth="225dp"
+                            android:text="@string/comune" />
+
+                        <EditText
+                            android:id="@+id/txt_comuneCorpoInLoco"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="5dp"
+                            android:inputType="text"
+                            android:minWidth="500dp"
+                            android:padding="5dip" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="fill_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="10dp"
+                            android:minWidth="225dp"
+                            android:text="@string/corpo" />
+
+                        <EditText
+                            android:id="@+id/lb_pattuglia"
+                            android:layout_width="wrap_content"
+                            android:layout_height="60dp"
+                            android:layout_marginBottom="20dp"
+                            android:layout_marginRight="20dp"
+                            android:inputType="text"
+                            android:minWidth="500dp"
+                            android:padding="5dip" />
+
+                        <CheckBox
+                            android:id="@+id/cb_CorpoInLocoNonPresente"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/checkbox_background"
+                            android:button="@drawable/checkbox"
+                            android:paddingLeft="35dp"
+                            android:paddingRight="20dp"
+                            android:tag="3"
+                            android:text="@string/nonPresente" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="fill_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="10dp"
+                    android:background="@drawable/frame_vuoto"
+                    android:orientation="vertical"
+                    android:padding="15sp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="10dp"
+                        android:layout_marginTop="10dp"
+                        android:minWidth="260dp"
+                        android:text="@string/CorpoVerbaleInt"
+                        android:textSize="20sp" />
+
+                    <LinearLayout
+                        android:layout_width="fill_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:minWidth="225dp"
+                            android:text="@string/comune" />
+
+                        <EditText
+                            android:id="@+id/txt_comuneCorpoVerbale"
+                            android:layout_width="wrap_content"
+                            android:layout_height="60dp"
+                            android:layout_marginBottom="5dp"
+                            android:inputType="text"
+                            android:minWidth="500dp"
+                            android:padding="5dip" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="fill_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:minWidth="225dp"
+                            android:text="@string/corpo" />
+
+                        <EditText
+                            android:id="@+id/txt_corpoVerbale"
+                            android:layout_width="wrap_content"
+                            android:layout_height="60dp"
+                            android:layout_marginBottom="20dp"
+                            android:layout_marginRight="20dp"
+                            android:inputType="text"
+                            android:minWidth="500dp"
+                            android:padding="5dip" />
+
+                        <CheckBox
+                            android:id="@+id/cb_CorpoVerbNonPresente"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/checkbox_background"
+                            android:button="@drawable/checkbox"
+                            android:paddingLeft="35dp"
+                            android:paddingRight="20dp"
+                            android:tag="3"
+                            android:text="@string/nonPresente" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <View
+                    android:id="@+id/line2"
+                    android:layout_width="fill_parent"
+                    android:layout_height="1dp"
+                    android:background="#E5E5E5" />
+
+                <LinearLayout
+                    android:layout_width="fill_parent"
+                    android:layout_height="wrap_content">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/modDati_Generali"
+                        android:textSize="20sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="fill_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/modData_Incidente" />
+
+                    <EditText
+                        android:id="@+id/dateDisplay"
+                        android:layout_width="150sp"
+                        android:layout_height="60dp"
+                        android:layout_marginBottom="5dp"
+                        android:enabled="false"
+                        android:inputType="text"
+                        android:paddingLeft="20sp"
+                        android:text="" />
+
+                    <Button
+                        android:id="@+id/bt_dateDisplay"
+                        style="@style/button_text"
+                        android:layout_width="wrap_content"
+                        android:layout_height="60dp"
+                        android:layout_marginLeft="20dp"
+                        android:background="@drawable/button_selector"
+                        android:onClick="showDatePickerDialog"
+                        android:text="@string/imposta_data"
+                        android:visibility="gone" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/modOra_Incidente" />
+
+                    <EditText
+                        android:id="@+id/orarioDisplay"
+                        android:layout_width="100sp"
+                        android:layout_height="60dp"
+                        android:layout_marginBottom="5dp"
+                        android:enabled="false"
+                        android:inputType="text"
+                        android:paddingLeft="20sp"
+                        android:text="" />
+
+                    <Button
+                        android:id="@+id/bt_orarioDisplay"
+                        style="@style/button_text"
+                        android:layout_width="wrap_content"
+                        android:layout_height="60dp"
+                        android:layout_marginLeft="20dp"
+                        android:background="@drawable/button_selector"
+                        android:onClick="showTimePickerDialog"
+                        android:text="@string/imposta_time"
+                        android:visibility="gone" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="fill_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:minWidth="280dp"
+                        android:text="@string/modTra_indirizzoChiamante" />
+
+                    <EditText
+                        android:id="@+id/txt_tipoDenominazioneIncidente"
+                        android:layout_width="wrap_content"
+                        android:layout_height="60dp"
+                        android:layout_marginBottom="5dp"
+                        android:inputType="text"
+                        android:minWidth="500dp"
+                        android:padding="5dip" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="fill_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:minWidth="280dp"
+                        android:text="@string/mod_comune" />
+
+                    <EditText
+                        android:id="@+id/txt_comuneIncidente"
+                        android:layout_width="wrap_content"
+                        android:layout_height="60dp"
+                        android:layout_marginBottom="5dp"
+                        android:enabled="false"
+                        android:inputType="text"
+                        android:minWidth="500dp"
+                        android:padding="5dip" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:minWidth="50dp"
+                        android:text="@string/mod_Pro" />
+
+                    <EditText
+                        android:id="@+id/txt_provinciaIncidente"
+                        android:layout_width="wrap_content"
+                        android:layout_height="60dp"
+                        android:layout_marginBottom="5dp"
+                        android:enabled="false"
+                        android:inputType="text"
+                        android:minWidth="200dp"
+                        android:padding="5dip" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="fill_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:minWidth="280dp"
+                        android:text="@string/coordinate" />
+
+                    <EditText
+                        android:id="@+id/txt_Coordinate"
+                        android:layout_width="wrap_content"
+                        android:layout_height="60dp"
+                        android:layout_marginBottom="5dp"
+                        android:inputType="text"
+                        android:minWidth="500dp"
+                        android:padding="5dip" />
+
+                    <Button
+                        android:id="@+id/bt_vaia"
+                        style="@style/button_text"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="20dp"
+                        android:background="@drawable/button_selector"
+                        android:text="@string/vai_a" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="fill_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingTop="20sp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/mod_meteo"
+                        android:textSize="18sp" />
+
+                    <RadioGroup
+                        android:id="@+id/radioMeteo"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:dividerPadding="10sp"
+                        android:orientation="vertical"
+                        android:padding="10sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="fill_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingTop="20sp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/mod_fondo"
+                        android:textSize="18sp" />
+
+                    <RadioGroup
+                        android:id="@+id/radioFondo"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="10sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="fill_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingTop="20sp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/mod_feriti"
+                        android:textSize="18sp" />
+
+                    <RadioGroup
+                        android:id="@+id/radioFeriti"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="10sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="fill_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="10sp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/IncidenteGravissimo"
+                        android:textSize="18sp" />
+
+                    <RadioGroup
+                        android:id="@+id/radioIncGra"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="10sp" />
+                </LinearLayout>
+
+                <View
+                    android:id="@+id/line31"
+                    android:layout_width="fill_parent"
+                    android:layout_height="1dp"
+                    android:background="#E5E5E5" />
+
+                <RelativeLayout
+                    android:layout_width="fill_parent"
+                    android:layout_height="fill_parent"
+                    android:layout_marginTop="20dp">
+
+                    <LinearLayout
+                        android:id="@+id/ll_segnaletica"
+                        android:layout_width="fill_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="top"
+                        android:orientation="vertical"
+                        android:visibility="gone">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/segnaletica"
+                            android:textSize="25dp" />
+
+                        <LinearLayout
+                            android:layout_width="fill_parent"
+                            android:layout_height="fill_parent"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:layout_width="120dp"
+                                android:layout_height="wrap_content"
+                                android:text="@string/nome" />
+
+                            <EditText
+                                android:id="@+id/et_nomeScaricoSegn"
+                                android:layout_width="wrap_content"
+                                android:layout_height="60dp"
+                                android:layout_marginBottom="5dp"
+                                android:inputType="text"
+                                android:minWidth="500dp"
+                                android:padding="5dip" />
+
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="fill_parent"
+                            android:layout_height="fill_parent"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:layout_width="120dp"
+                                android:layout_height="wrap_content"
+                                android:text="@string/cognome" />
+
+                            <EditText
+                                android:id="@+id/et_cognomeScaricoSegn"
+                                android:layout_width="wrap_content"
+                                android:layout_height="60dp"
+                                android:layout_marginBottom="5dp"
+                                android:inputType="text"
+                                android:minWidth="500dp"
+                                android:padding="5dip" />
+
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:orientation="vertical">
+
+                            <ListView
+                                android:id="@+id/lv_segnaletica"
+                                android:layout_width="fill_parent"
+                                android:layout_height="850dip"
+                                android:background="@color/sa_yellow_trsparenza_row"
+                                android:divider="@color/sa_green_divider"
+                                android:dividerHeight="1dip"
+                                android:fadeScrollbars="true"
+                                android:scrollX="0px"
+                                android:scrollY="0px"
+                                android:scrollbarAlwaysDrawVerticalTrack="true"
+                                android:scrollbarSize="20dip"
+                                android:scrollbarStyle="outsideOverlay"
+                                android:scrollbars="vertical" />
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+                </RelativeLayout>
+
+                <View
+                    android:id="@+id/line32"
+                    android:layout_width="fill_parent"
+                    android:layout_height="1dp"
+                    android:background="#E5E5E5" />
+
+                <LinearLayout
+                    android:layout_width="fill_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/rifiuti"
+                        android:textSize="20sp" />
+                </LinearLayout>
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_marginTop="20dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_margin="15dp"
+                        android:background="@drawable/frame"
+                        android:orientation="vertical">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_margin="15dp"
+                            android:orientation="vertical">
+
+                            <CheckBox
+                                android:id="@+id/cb_rifiuto_p_2"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:background="@drawable/checkbox_background"
+                                android:button="@drawable/checkbox"
+                                android:paddingLeft="35dp"
+                                android:paddingRight="20dp"
+                                android:tag="2"
+                                android:text="15.02.02*"
+                                android:textColor="@color/abs__bright_foreground_disabled_holo_light" />
+
+                            <LinearLayout
+                                android:layout_width="fill_parent"
+                                android:layout_height="fill_parent">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/kg_l" />
+
+                                <EditText
+                                    android:id="@+id/txt_rifiuto_per_2"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginBottom="5dp"
+                                    android:digits="0123456789,"
+                                    android:enabled="false"
+                                    android:minWidth="60dp"
+                                    android:padding="5dip"
+                                    android:background="@drawable/rounded_edittext"
+                                    android:textColor="@color/abs__bright_foreground_disabled_holo_light" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="center_vertical"
+                                    android:gravity="center_vertical"
+                                    android:minWidth="350dp"
+                                    android:singleLine="false"
+                                    android:text="@string/rf15_02_02" />
+
+                            </LinearLayout>
+
+                        </LinearLayout>
+
+                        <View
+                            android:id="@+id/line17"
+                            android:layout_width="fill_parent"
+                            android:layout_height="1dp"
+                            android:layout_margin="10dp"
+                            android:background="#70c656" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_margin="15dp"
+                            android:orientation="vertical">
+
+                            <CheckBox
+                                android:id="@+id/cb_rifiuto_p_4"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:background="@drawable/checkbox_background"
+                                android:button="@drawable/checkbox"
+                                android:paddingLeft="35dp"
+                                android:paddingRight="20dp"
+                                android:tag="4"
+                                android:text="16.03.03*"
+                                android:textColor="@color/abs__bright_foreground_disabled_holo_light" />
+
+                            <LinearLayout
+                                android:layout_width="fill_parent"
+                                android:layout_height="fill_parent">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/kg_l" />
+
+                                <EditText
+                                    android:id="@+id/txt_rifiuto_per_4"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginBottom="5dp"
+                                    android:digits="0123456789,"
+                                    android:enabled="false"
+                                    android:minWidth="60dp"
+                                    android:padding="5dip"
+                                    android:background="@drawable/rounded_edittext"
+                                    android:textColor="@color/abs__bright_foreground_disabled_holo_light" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="center_vertical"
+                                    android:gravity="center_vertical"
+                                    android:minWidth="350dp"
+                                    android:singleLine="false"
+                                    android:text="@string/rf16_03_03" />
+
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <View
+                            android:id="@+id/line11"
+                            android:layout_width="fill_parent"
+                            android:layout_height="1dp"
+                            android:layout_margin="10dp"
+                            android:background="#70c656" />
+
+                        <LinearLayout
+                            android:layout_width="fill_parent"
+                            android:layout_height="fill_parent"
+                            android:layout_margin="15dp"
+                            android:orientation="vertical">
+
+                            <CheckBox
+                                android:id="@+id/cb_rifiuto_p_6"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:background="@drawable/checkbox_background"
+                                android:button="@drawable/checkbox"
+                                android:paddingLeft="35dp"
+                                android:paddingRight="20dp"
+                                android:tag="6"
+                                android:text="16.10.01*"
+                                android:textColor="@color/abs__bright_foreground_disabled_holo_light" />
+
+                            <LinearLayout
+                                android:layout_width="fill_parent"
+                                android:layout_height="fill_parent">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/kg_l" />
+
+                                <EditText
+                                    android:id="@+id/txt_rifiuto_per_6"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginBottom="5dp"
+                                    android:digits="0123456789,"
+                                    android:enabled="false"
+                                    android:minWidth="60dp"
+                                    android:padding="5dip"
+                                    android:background="@drawable/rounded_edittext"
+                                    android:textColor="@color/abs__bright_foreground_disabled_holo_light" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="center_vertical"
+                                    android:gravity="center_vertical"
+                                    android:minWidth="350dp"
+                                    android:singleLine="false"
+                                    android:text="@string/rf16_10_01" />
+                            </LinearLayout>
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="30dp"
+                        android:background="#FFFFCC"
+                        android:padding="7dp"
+                        android:text="@string/rifiutiPericolosi"
+                        android:textColor="#53933f"
+                        android:textStyle="bold" />
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:layout_width="fill_parent"
+                    android:layout_height="fill_parent"
+                    android:layout_marginTop="20dp">
+
+                    <LinearLayout
+                        android:layout_width="fill_parent"
+                        android:layout_height="fill_parent"
+                        android:layout_margin="15dp"
+                        android:background="@drawable/frame"
+                        android:orientation="vertical">
+
+                        <LinearLayout
+                            android:layout_width="fill_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_margin="15dp"
+                            android:orientation="vertical">
+
+                            <CheckBox
+                                android:id="@+id/cb_rifiuto_p_1"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:background="@drawable/checkbox_background"
+                                android:button="@drawable/checkbox"
+                                android:paddingLeft="35dp"
+                                android:paddingRight="20dp"
+                                android:tag="1"
+                                android:text="15.02.03"
+                                android:textColor="@color/abs__bright_foreground_disabled_holo_light" />
+
+                            <LinearLayout
+                                android:layout_width="fill_parent"
+                                android:layout_height="fill_parent">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/kg_l" />
+
+                                <EditText
+                                    android:id="@+id/txt_rifiuto_per_1"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginBottom="5dp"
+                                    android:digits="0123456789,"
+                                    android:enabled="false"
+                                    android:minWidth="60dp"
+                                    android:padding="5dip"
+                                    android:background="@drawable/rounded_edittext"
+                                    android:textColor="@color/abs__bright_foreground_disabled_holo_light" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="center_vertical"
+                                    android:gravity="center_vertical"
+                                    android:minWidth="350dp"
+                                    android:singleLine="false"
+                                    android:text="@string/rf15_02_03" />
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <View
+                            android:id="@+id/line12"
+                            android:layout_width="fill_parent"
+                            android:layout_height="1dp"
+                            android:layout_margin="10dp"
+                            android:background="#70c656" />
+
+                        <LinearLayout
+                            android:layout_width="fill_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_margin="15dp"
+                            android:orientation="vertical">
+
+                            <CheckBox
+                                android:id="@+id/cb_rifiuto_p_3"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:background="@drawable/checkbox_background"
+                                android:button="@drawable/checkbox"
+                                android:paddingLeft="35dp"
+                                android:paddingRight="20dp"
+                                android:tag="3"
+                                android:text="16.03.04"
+                                android:textColor="@color/abs__bright_foreground_disabled_holo_light" />
+
+                            <LinearLayout
+                                android:layout_width="fill_parent"
+                                android:layout_height="fill_parent">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/kg_l" />
+
+                                <EditText
+                                    android:id="@+id/txt_rifiuto_per_3"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginBottom="5dp"
+                                    android:digits="0123456789,"
+                                    android:enabled="false"
+                                    android:minWidth="60dp"
+                                    android:padding="5dip"
+                                    android:background="@drawable/rounded_edittext"
+                                    android:textColor="@color/abs__bright_foreground_disabled_holo_light" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="center_vertical"
+                                    android:gravity="center_vertical"
+                                    android:minWidth="350dp"
+                                    android:singleLine="false"
+                                    android:text="@string/rf16_03_04" />
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <View
+                            android:id="@+id/line13"
+                            android:layout_width="fill_parent"
+                            android:layout_height="1dp"
+                            android:layout_margin="10dp"
+                            android:background="#70c656" />
+
+                        <LinearLayout
+                            android:layout_width="fill_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_margin="15dp"
+                            android:orientation="vertical">
+
+                            <CheckBox
+                                android:id="@+id/cb_rifiuto_p_5"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:background="@drawable/checkbox_background"
+                                android:button="@drawable/checkbox"
+                                android:paddingLeft="35dp"
+                                android:paddingRight="20dp"
+                                android:tag="5"
+                                android:text="16.10.02"
+                                android:textColor="@color/abs__bright_foreground_disabled_holo_light" />
+
+                            <LinearLayout
+                                android:layout_width="fill_parent"
+                                android:layout_height="fill_parent">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/kg_l" />
+
+                                <EditText
+                                    android:id="@+id/txt_rifiuto_per_5"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginBottom="5dp"
+                                    android:digits="0123456789,"
+                                    android:enabled="false"
+                                    android:minWidth="60dp"
+                                    android:padding="5dip"
+                                    android:background="@drawable/rounded_edittext"
+                                    android:textColor="@color/abs__bright_foreground_disabled_holo_light" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="center_vertical"
+                                    android:gravity="center_vertical"
+                                    android:minWidth="350dp"
+                                    android:singleLine="false"
+                                    android:text="@string/rf16_10_02" />
+                            </LinearLayout>
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="30dp"
+                        android:background="#FFFFCC"
+                        android:padding="7dp"
+                        android:text="@string/rifiutiNonPericolosi"
+                        android:textColor="#53933f"
+                        android:textStyle="bold" />
+                </RelativeLayout>
+
+                <View
+                    android:id="@+id/line3"
+                    android:layout_width="fill_parent"
+                    android:layout_height="1dp"
+                    android:background="#E5E5E5" />
+
+                <LinearLayout
+                    android:layout_width="fill_parent"
+                    android:layout_height="wrap_content">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/modDati_Generali"
+                        android:textSize="20sp" />
+                </LinearLayout>
+
+                <RelativeLayout
+                    android:layout_width="fill_parent"
+                    android:layout_height="fill_parent"
+                    android:layout_marginTop="20dp">
+
+                    <LinearLayout
+                        android:layout_width="fill_parent"
+                        android:layout_height="fill_parent"
+                        android:layout_margin="15dp"
+                        android:background="@drawable/frame"
+                        android:orientation="vertical"
+                        android:padding="20dp">
+
+                        <LinearLayout
+                            android:layout_width="fill_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:minWidth="350dp"
+                                android:singleLine="false"
+                                android:text="@string/chiazza" />
+
+                            <EditText
+                                android:id="@+id/txt_liquidi_ChMq"
+                                android:layout_width="fill_parent"
+                                android:layout_height="60dp"
+                                android:layout_marginBottom="5dp"
+                                android:digits="0123456789,"
+                                android:enabled="false"
+                                android:padding="5dip"
+                                android:textColor="@color/abs__bright_foreground_disabled_holo_light" />
+                        </LinearLayout>
+
+                        <View
+                            android:id="@+id/line15"
+                            android:layout_width="fill_parent"
+                            android:layout_height="1dp"
+                            android:layout_margin="10dp"
+                            android:background="#70c656" />
+
+                        <LinearLayout
+                            android:layout_width="fill_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:minWidth="350dp"
+                                android:singleLine="false"
+                                android:text="@string/striscia" />
+
+                            <EditText
+                                android:id="@+id/txt_striscia_Ml"
+                                android:layout_width="fill_parent"
+                                android:layout_height="60dp"
+                                android:layout_marginBottom="5dp"
+                                android:digits="0123456789,"
+                                android:enabled="false"
+                                android:padding="5dip"
+                                android:textColor="@color/abs__bright_foreground_disabled_holo_light" />
+                        </LinearLayout>
+
+                        <View
+                            android:id="@+id/line16"
+                            android:layout_width="fill_parent"
+                            android:layout_height="1dp"
+                            android:layout_margin="10dp"
+                            android:background="#70c656" />
+
+                        <LinearLayout
+                            android:layout_width="fill_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:minWidth="350dp"
+                                android:singleLine="false"
+                                android:text="@string/detriti" />
+
+                            <EditText
+                                android:id="@+id/txt_Detriti_Mq"
+                                android:layout_width="fill_parent"
+                                android:layout_height="60dp"
+                                android:layout_marginBottom="5dp"
+                                android:digits="0123456789,"
+                                android:enabled="false"
+                                android:padding="5dip"
+                                android:textColor="@color/abs__bright_foreground_disabled_holo_light" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="30dp"
+                        android:background="#FFFFCC"
+                        android:padding="7dp"
+                        android:text="@string/sve_liquidi"
+                        android:textColor="#53933f"
+                        android:textStyle="bold" />
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:layout_width="fill_parent"
+                    android:layout_height="fill_parent"
+                    android:layout_marginTop="20dp">
+
+                    <LinearLayout
+                        android:layout_width="fill_parent"
+                        android:layout_height="fill_parent"
+                        android:layout_margin="15dp"
+                        android:background="@drawable/frame"
+                        android:orientation="vertical">
+
+                        <LinearLayout
+                            android:layout_width="fill_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:padding="20dp">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:minWidth="350dp"
+                                android:singleLine="false"
+                                android:text="@string/liquidi" />
+
+                            <EditText
+                                android:id="@+id/txt_Liquidi_lt"
+                                android:layout_width="fill_parent"
+                                android:layout_height="60dp"
+                                android:layout_marginBottom="5dp"
+                                android:digits="0123456789,"
+                                android:enabled="false"
+                                android:padding="5dip"
+                                android:textColor="@color/abs__bright_foreground_disabled_holo_light" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="30dp"
+                        android:background="#FFFFCC"
+                        android:padding="7dp"
+                        android:text="@string/liquidi_usati"
+                        android:textColor="#53933f"
+                        android:textStyle="bold" />
+                </RelativeLayout>
+
+                <LinearLayout
+                    android:layout_width="fill_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingLeft="20sp"
+                    android:paddingTop="20sp">
+
+                    <CheckBox
+                        android:id="@+id/cb_fotoNonPermesse"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/checkbox_background"
+                        android:button="@drawable/checkbox"
+                        android:paddingLeft="40dp"
+                        android:text="@string/fotoNonPermesse" />
+
+                    <CheckBox
+                        android:id="@+id/cb_veicoliNonPresenti"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/checkbox_background"
+                        android:button="@drawable/checkbox"
+                        android:paddingLeft="40dp"
+                        android:text="@string/veicoliRicFFOO" />
+
+                    <CheckBox
+                        android:id="@+id/cb_veicoliIgnoti"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/checkbox_background"
+                        android:button="@drawable/checkbox"
+                        android:paddingLeft="40dp"
+                        android:text="@string/veicoloIgnoto" />
+
+                    <CheckBox
+                        android:id="@+id/cb_InfrastruttureDanneggiate"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/checkbox_background"
+                        android:button="@drawable/checkbox"
+                        android:paddingLeft="40dp"
+                        android:text="@string/infrastruttureDanneggiate" />
+
+                </LinearLayout>
+
+                <View
+                    android:id="@+id/line4"
+                    android:layout_width="fill_parent"
+                    android:layout_height="1dp"
+                    android:background="#E5E5E5" />
+
+                <LinearLayout
+                    android:layout_width="fill_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingTop="20sp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/note" />
+
+                    <EditText
+                        android:id="@+id/note"
+                        android:layout_width="fill_parent"
+                        android:layout_height="200dp"
+                        android:layout_marginBottom="5dp"
+                        android:inputType="textMultiLine"
+                        android:padding="5dip" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="fill_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center_vertical"
+                        android:minWidth="260dp"
+                        android:text="@string/veicolo_sa" />
+
+                    <Spinner
+                        android:id="@+id/spVeicolo"
+                        android:layout_width="wrap_content"
+                        android:layout_height="100dp"
+                        android:layout_marginBottom="5dp"
+                        android:minWidth="500dp"
+                        android:padding="5dip" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="fill_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:minWidth="260dp"
+                        android:padding="5dip"
+                        android:text="@string/operatore_int" />
+
+                    <EditText
+                        android:id="@+id/txtOperatore"
+                        android:layout_width="wrap_content"
+                        android:layout_height="60dp"
+                        android:layout_marginBottom="5dp"
+                        android:minWidth="500dp"
+                        android:padding="5dip" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

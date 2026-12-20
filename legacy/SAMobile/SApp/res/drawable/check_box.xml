@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item android:state_checked="true">
+        <shape android:shape="rectangle">
+            <gradient android:angle="270" android:endColor="@color/sa_yellow_dark" android:startColor="@color/sa_yellow" />
+
+            <stroke android:width="4px" android:color="@color/sa_green" />
+            <corners android:bottomLeftRadius="3dp" android:bottomRightRadius="3dp" android:topLeftRadius="3dp" android:topRightRadius="3dp" />
+            <size android:width="50dp" android:height="50dp" />
+        </shape>
+    </item>
+    <item android:state_checked="false" android:state_enabled="true">
+        <shape android:shape="rectangle">
+
+            <stroke android:width="4px" android:color="@color/sa_green" />
+            <corners android:bottomLeftRadius="3dp" android:bottomRightRadius="3dp" android:topLeftRadius="3dp" android:topRightRadius="3dp" />
+            <size android:width="50dp" android:height="50dp" />
+        </shape>
+    </item>
+    <item android:state_enabled="false">
+        <shape android:shape="rectangle">
+            <stroke android:width="4px" android:color="@color/sa_gray" />
+            <corners android:bottomLeftRadius="3dp" android:bottomRightRadius="3dp" android:topLeftRadius="3dp" android:topRightRadius="3dp" />
+            <size android:width="50dp" android:height="50dp" />
+        </shape>
+    </item>
+
+</selector>

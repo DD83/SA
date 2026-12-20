@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TableLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent" >
+<TableRow
+        android:id="@+id/tableRow0"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content">
+
+       <Button
+                    android:layout_marginRight="60dp"
+                    android:layout_marginTop="50dp"
+			        android:id="@+id/btn_new_modulo"
+			        android:layout_height="wrap_content"
+			        android:layout_width="50dp"
+			        android:background="@drawable/new_button_selector"
+                    style="@style/button_text_icon"
+			        android:text="@string/nuovo_modulo"/>
+    
+        
+    </TableRow>
+    
+    <TableRow
+        android:id="@+id/tableRow1"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content" >
+         
+        <TextView
+            android:id="@+id/txtNuoveTr"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/lista_nuove_trasparenze"
+            android:textAppearance="?android:attr/textAppearanceLarge" />
+       
+
+        <View
+            android:id="@+id/line2"
+            android:layout_width="fill_parent"
+            android:layout_height="1dp"
+            android:background="#E5E5E5" />
+    </TableRow>
+
+    <TableRow
+        android:id="@+id/tableRow2"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content" >
+
+        <ListView
+            android:background="@color/sa_yellow_trsparenza_row"
+            android:layout_marginLeft="20dp"
+			android:layout_marginRight="50dp"
+			android:layout_marginTop="10dp"
+            android:id="@+id/lista1Trasparenza"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" 
+            android:divider="@color/sa_green_divider"
+				android:dividerHeight="1dip"
+				android:scrollbars="vertical"
+				android:scrollbarAlwaysDrawVerticalTrack="true"
+				android:scrollX="0px"
+				android:scrollY="0px"
+				android:scrollbarStyle="outsideOverlay"
+				android:fadeScrollbars="true"
+				android:scrollbarSize="20dip">
+        </ListView>
+    </TableRow>
+
+     <TableRow
+        android:id="@+id/tableRow3"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content" >
+
+        <TextView
+            android:id="@+id/txtSavedTr"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/lista_trasparenze_da_inviare"
+            android:textAppearance="?android:attr/textAppearanceLarge" />
+
+        <View
+            android:id="@+id/line3"
+            android:layout_width="fill_parent"
+            android:layout_height="1dp"
+            android:background="#E5E5E5" />
+    </TableRow>
+
+    <TableRow
+        android:id="@+id/tableRow4"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content" >
+
+        <ListView
+            android:background="@color/sa_green_trsparenza_row"
+            android:layout_marginLeft="20dp"
+			android:layout_marginRight="50dp"
+			android:layout_marginTop="10dp"
+            android:id="@+id/lista2Trasparenza"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" 
+            android:divider="@color/sa_yellow"
+				android:dividerHeight="1dip"
+				android:scrollbars="vertical"
+				android:scrollbarAlwaysDrawVerticalTrack="true"
+				android:scrollX="0px"
+				android:scrollY="0px"
+				android:scrollbarStyle="outsideOverlay"
+				android:fadeScrollbars="true"
+				android:scrollbarSize="20dip">
+        </ListView>
+    </TableRow>
+</TableLayout>

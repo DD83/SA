@@ -4,10 +4,10 @@ Riscrittura del gestionale SA (ripristino post-incidente, pratiche e recupero cr
 
 | Cartella | Contenuto |
 |---|---|
-| `legacy/` | Vecchio codice (SAwebMulti e ServiceWebMulti), solo come riferimento. Password e chiavi sono state rimosse e sostituite da `***RIMOSSO***`. |
+| `legacy/` | Vecchio codice (SAwebMulti, ServiceWebMulti e app SAMobile), solo come riferimento. Password e chiavi sono state rimosse e sostituite da `***RIMOSSO***`. |
 | `backend/` | API in .NET 10 (C#). Progetti: `SA.Api`, `SA.Application`, `SA.Infrastructure`, `SA.Tests`. |
 | `frontend/` | Applicazione web Angular. |
-| `android/` | Nuova app Android (Kotlin), da fare. |
+| `mobile/` | Nuova app Flutter (Android e iOS), vedi `mobile/README.md`. |
 | `docker/` | `docker-compose` per avviare tutto in locale o su un server Linux. |
 
 Il database resta **lo stesso SQL Server di oggi** (`SA_Application_PT`). Il login usa la stessa stored procedure `up_Login` del vecchio sistema.

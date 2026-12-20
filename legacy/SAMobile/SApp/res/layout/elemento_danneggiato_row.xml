@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+	android:layout_width="match_parent"
+	android:layout_height="match_parent"
+	android:orientation="vertical">
+
+	<TextView
+		android:id="@+id/idField"
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		android:text="Small Text"
+		android:textAppearance="?android:attr/textAppearanceSmall" />
+
+
+	<EditText
+		android:id="@+id/txt_codiceElementoDanneggiato"
+		android:layout_width="100sp"
+		android:layout_height="wrap_content"
+		android:inputType="number" />"
+
+	<RadioGroup
+		android:id="@+id/radioGravita"
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		android:orientation="horizontal"
+		android:paddingLeft="20sp">
+
+
+	</RadioGroup>
+
+	<Button
+		android:id="@+id/btn_del_ele"
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		android:layout_gravity="right"
+		android:background="@drawable/delete_button_selector" />
+
+</LinearLayout>

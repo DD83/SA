@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TableLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent" >
+  
+<TableRow android:id="@+id/tableRow1"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content" >
+     <TextView
+        android:id="@+id/txtListaOperatori"
+        android:layout_width="wrap_content"
+		android:layout_height="wrap_content" 
+        android:text="Lista Operatori"  
+        android:textAppearance="?android:attr/textAppearanceLarge"/>
+      <View
+                android:id="@+id/line2"
+                android:layout_width="fill_parent"
+                android:layout_height="1dp"
+                android:background="#E5E5E5" />
+
+       </TableRow>
+   
+
+<TableRow android:id="@+id/tableRow4"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content">
+<ListView android:id="@+id/listaOperatori"
+android:layout_width="wrap_content"
+android:layout_height="wrap_content"
+android:scrollbars="vertical|horizontal"
+android:scrollbarAlwaysDrawVerticalTrack="true"
+android:scrollbarAlwaysDrawHorizontalTrack="true"
+android:scrollX="0px"
+android:scrollY="0px"
+android:scrollbarStyle="outsideOverlay"
+android:fadeScrollbars="true"
+android:scrollbarSize="20dip"
+>
+</ListView>
+</TableRow>
+<TableRow android:id="@+id/tableRow5"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content">
+ <Button
+          android:id="@+id/btAddOperatore"
+          android:layout_width="wrap_content"
+          android:maxWidth="200dp"
+          android:layout_height="60dp"
+          android:text="Aggiungi Nuovo" 
+          android:onClick="addNuovo"/>
+</TableRow>
+  
+
+</TableLayout >

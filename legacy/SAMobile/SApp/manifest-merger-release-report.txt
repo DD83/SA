@@ -1,0 +1,320 @@
+-- Merging decision tree log ---
+manifest
+ADDED from AndroidManifest.xml:1:1
+	xmlns:android
+		ADDED from AndroidManifest.xml:1:11
+	package
+		ADDED from AndroidManifest.xml:2:5
+	android:versionName
+		ADDED from AndroidManifest.xml:4:5
+	android:versionCode
+		ADDED from AndroidManifest.xml:3:5
+		INJECTED from AndroidManifest.xml:0:0
+		INJECTED from AndroidManifest.xml:0:0
+uses-sdk
+ADDED from AndroidManifest.xml:6:5
+MERGED from SAMobile:library:unspecified:7:5
+MERGED from com.android.support:support-v4:21.0.0:15:5
+	android:targetSdkVersion
+		ADDED from AndroidManifest.xml:8:9
+	android:minSdkVersion
+		ADDED from AndroidManifest.xml:7:9
+uses-permission#android.permission.INTERNET
+ADDED from AndroidManifest.xml:10:5
+	android:name
+		ADDED from AndroidManifest.xml:10:22
+uses-permission#android.permission.GET_TASKS
+ADDED from AndroidManifest.xml:11:5
+	android:name
+		ADDED from AndroidManifest.xml:11:22
+uses-permission#android.permission.CAMERA
+ADDED from AndroidManifest.xml:12:5
+	android:name
+		ADDED from AndroidManifest.xml:12:22
+uses-permission#android.permission.WRITE_EXTERNAL_STORAGE
+ADDED from AndroidManifest.xml:13:5
+	android:name
+		ADDED from AndroidManifest.xml:13:22
+uses-permission#android.permission.READ_PHONE_STATE
+ADDED from AndroidManifest.xml:14:5
+	android:name
+		ADDED from AndroidManifest.xml:14:22
+uses-permission#android.permission.ACCESS_NETWORK_STATE
+ADDED from AndroidManifest.xml:15:5
+	android:name
+		ADDED from AndroidManifest.xml:15:22
+uses-permission#android.permission.ACCESS_FINE_LOCATION
+ADDED from AndroidManifest.xml:16:5
+	android:name
+		ADDED from AndroidManifest.xml:16:22
+uses-permission#android.permission.ACCESS_COARSE_LOCATION
+ADDED from AndroidManifest.xml:17:5
+	android:name
+		ADDED from AndroidManifest.xml:17:22
+uses-permission#android.permission.VIBRATE
+ADDED from AndroidManifest.xml:18:5
+	android:name
+		ADDED from AndroidManifest.xml:18:22
+uses-permission#com.org.sappPT.permission.C2D_MESSAGE
+ADDED from AndroidManifest.xml:19:5
+	android:name
+		ADDED from AndroidManifest.xml:19:22
+uses-permission#com.google.android.c2dm.permission.RECEIVE
+ADDED from AndroidManifest.xml:20:5
+	android:name
+		ADDED from AndroidManifest.xml:20:22
+uses-permission#android.permission.GET_ACCOUNTS
+ADDED from AndroidManifest.xml:22:5
+	android:name
+		ADDED from AndroidManifest.xml:22:22
+uses-permission#android.permission.WAKE_LOCK
+ADDED from AndroidManifest.xml:24:5
+	android:name
+		ADDED from AndroidManifest.xml:24:22
+uses-permission#android.permission.RECEIVE_BOOT_COMPLETED
+ADDED from AndroidManifest.xml:26:5
+	android:name
+		ADDED from AndroidManifest.xml:26:22
+permission#com.org.sappPT.permission.C2D_MESSAGE
+ADDED from AndroidManifest.xml:28:5
+	android:protectionLevel
+		ADDED from AndroidManifest.xml:28:68
+	android:name
+		ADDED from AndroidManifest.xml:28:17
+uses-feature#android.hardware.camera.autofocus
+ADDED from AndroidManifest.xml:30:5
+	android:required
+		ADDED from AndroidManifest.xml:30:68
+	android:name
+		ADDED from AndroidManifest.xml:30:19
+supports-screens
+ADDED from AndroidManifest.xml:32:5
+application
+ADDED from AndroidManifest.xml:41:5
+MERGED from com.android.support:support-v4:21.0.0:16:5
+	android:label
+		ADDED from AndroidManifest.xml:44:9
+	android:icon
+		ADDED from AndroidManifest.xml:43:9
+	android:theme
+		ADDED from AndroidManifest.xml:45:9
+	android:name
+		ADDED from AndroidManifest.xml:42:9
+activity#com.org.sappPT.activity.LoadActivity
+ADDED from AndroidManifest.xml:46:9
+	android:label
+		ADDED from AndroidManifest.xml:48:13
+	android:name
+		ADDED from AndroidManifest.xml:47:13
+intent-filter#android.intent.action.MAIN+android.intent.category.LAUNCHER
+ADDED from AndroidManifest.xml:49:13
+action#android.intent.action.MAIN
+ADDED from AndroidManifest.xml:50:17
+	android:name
+		ADDED from AndroidManifest.xml:50:25
+category#android.intent.category.LAUNCHER
+ADDED from AndroidManifest.xml:51:17
+	android:name
+		ADDED from AndroidManifest.xml:51:27
+activity#com.org.sappPT.activity.settings.LogOutActivity
+ADDED from AndroidManifest.xml:55:9
+	android:label
+		ADDED from AndroidManifest.xml:58:13
+	android:icon
+		ADDED from AndroidManifest.xml:57:13
+	android:name
+		ADDED from AndroidManifest.xml:56:13
+intent-filter#android.intent.action.MAIN+android.intent.category.INFO
+ADDED from AndroidManifest.xml:59:13
+category#android.intent.category.INFO
+ADDED from AndroidManifest.xml:61:17
+	android:name
+		ADDED from AndroidManifest.xml:61:27
+activity#com.org.sappPT.activity.LoginActivity
+ADDED from AndroidManifest.xml:65:9
+	android:screenOrientation
+		ADDED from AndroidManifest.xml:67:13
+	android:label
+		ADDED from AndroidManifest.xml:68:13
+	android:name
+		ADDED from AndroidManifest.xml:66:13
+intent-filter#android.intent.action.MAIN+android.intent.category.SAMPLE_CODE
+ADDED from AndroidManifest.xml:69:13
+category#android.intent.category.SAMPLE_CODE
+ADDED from AndroidManifest.xml:71:17
+	android:name
+		ADDED from AndroidManifest.xml:71:27
+activity#com.org.sappPT.activity.SoapCallActivity
+ADDED from AndroidManifest.xml:75:9
+	android:label
+		ADDED from AndroidManifest.xml:77:13
+	android:name
+		ADDED from AndroidManifest.xml:76:13
+activity#com.org.sappPT.activity.moduli.PuntoUrto
+ADDED from AndroidManifest.xml:84:9
+	android:label
+		ADDED from AndroidManifest.xml:86:13
+	android:name
+		ADDED from AndroidManifest.xml:85:13
+activity#com.org.sappPT.activity.MenuActivity
+ADDED from AndroidManifest.xml:93:9
+	android:screenOrientation
+		ADDED from AndroidManifest.xml:95:13
+	android:label
+		ADDED from AndroidManifest.xml:96:13
+	android:name
+		ADDED from AndroidManifest.xml:94:13
+activity#com.org.sappPT.activity.NotificheActivity
+ADDED from AndroidManifest.xml:98:9
+	android:screenOrientation
+		ADDED from AndroidManifest.xml:100:13
+	android:label
+		ADDED from AndroidManifest.xml:102:13
+	android:icon
+		ADDED from AndroidManifest.xml:101:13
+	android:name
+		ADDED from AndroidManifest.xml:99:13
+intent-filter#android.intent.action.MAIN+android.intent.category.APP_BROWSER
+ADDED from AndroidManifest.xml:103:13
+category#android.intent.category.APP_BROWSER
+ADDED from AndroidManifest.xml:105:17
+	android:name
+		ADDED from AndroidManifest.xml:105:27
+meta-data#android.support.PARENT_ACTIVITY
+ADDED from AndroidManifest.xml:107:13
+	android:name
+		ADDED from AndroidManifest.xml:108:17
+	android:value
+		ADDED from AndroidManifest.xml:109:17
+activity#com.org.sappPT.activity.ListaSversamentoActivity
+ADDED from AndroidManifest.xml:112:9
+	android:screenOrientation
+		ADDED from AndroidManifest.xml:114:13
+	android:label
+		ADDED from AndroidManifest.xml:116:13
+	android:icon
+		ADDED from AndroidManifest.xml:115:13
+	android:name
+		ADDED from AndroidManifest.xml:113:13
+activity#com.org.sappPT.activity.moduli.ModuloSversamentoActivity
+ADDED from AndroidManifest.xml:126:9
+	android:screenOrientation
+		ADDED from AndroidManifest.xml:129:13
+	android:label
+		ADDED from AndroidManifest.xml:130:13
+	android:icon
+		ADDED from AndroidManifest.xml:128:13
+	android:name
+		ADDED from AndroidManifest.xml:127:13
+intent-filter#android.intent.action.MAIN+android.intent.category.OPENABLE
+ADDED from AndroidManifest.xml:131:13
+category#android.intent.category.OPENABLE
+ADDED from AndroidManifest.xml:133:17
+	android:name
+		ADDED from AndroidManifest.xml:133:27
+activity#com.org.sappPT.activity.moduli.CaptureSignature
+ADDED from AndroidManifest.xml:140:9
+	android:label
+		ADDED from AndroidManifest.xml:142:13
+	android:theme
+		ADDED from AndroidManifest.xml:143:13
+	android:name
+		ADDED from AndroidManifest.xml:141:13
+activity#com.org.sappPT.activity.StatoInviiActivity
+ADDED from AndroidManifest.xml:145:9
+	android:screenOrientation
+		ADDED from AndroidManifest.xml:147:13
+	android:label
+		ADDED from AndroidManifest.xml:149:13
+	android:icon
+		ADDED from AndroidManifest.xml:148:13
+	android:name
+		ADDED from AndroidManifest.xml:146:13
+activity#com.org.sappPT.activity.settings.UniqueId
+ADDED from AndroidManifest.xml:171:9
+	android:label
+		ADDED from AndroidManifest.xml:174:13
+	android:icon
+		ADDED from AndroidManifest.xml:173:13
+	android:name
+		ADDED from AndroidManifest.xml:172:13
+activity#com.org.sappPT.activity.settings.AggiornamentoAnagraficaActivity
+ADDED from AndroidManifest.xml:184:9
+	android:screenOrientation
+		ADDED from AndroidManifest.xml:186:13
+	android:label
+		ADDED from AndroidManifest.xml:188:13
+	android:icon
+		ADDED from AndroidManifest.xml:187:13
+	android:name
+		ADDED from AndroidManifest.xml:185:13
+activity#com.org.sappPT.activity.TestLocation
+ADDED from AndroidManifest.xml:198:9
+	android:label
+		ADDED from AndroidManifest.xml:201:13
+	android:icon
+		ADDED from AndroidManifest.xml:200:13
+	android:name
+		ADDED from AndroidManifest.xml:199:13
+activity#com.org.sappPT.activity.ImpostazioniActivity
+ADDED from AndroidManifest.xml:224:9
+	android:screenOrientation
+		ADDED from AndroidManifest.xml:226:13
+	android:label
+		ADDED from AndroidManifest.xml:228:13
+	android:icon
+		ADDED from AndroidManifest.xml:227:13
+	android:name
+		ADDED from AndroidManifest.xml:225:13
+receiver#com.google.android.gcm.GCMBroadcastReceiver
+ADDED from AndroidManifest.xml:238:9
+	android:permission
+		ADDED from AndroidManifest.xml:240:13
+	android:name
+		ADDED from AndroidManifest.xml:239:13
+intent-filter#com.google.android.c2dm.intent.RECEIVE+com.google.android.c2dm.intent.REGISTRATION+com.org.sapp
+ADDED from AndroidManifest.xml:241:13
+action#com.google.android.c2dm.intent.RECEIVE
+ADDED from AndroidManifest.xml:242:17
+	android:name
+		ADDED from AndroidManifest.xml:242:25
+action#com.google.android.c2dm.intent.REGISTRATION
+ADDED from AndroidManifest.xml:243:17
+	android:name
+		ADDED from AndroidManifest.xml:243:25
+category#com.org.sapp
+ADDED from AndroidManifest.xml:245:17
+	android:name
+		ADDED from AndroidManifest.xml:245:27
+receiver#com.org.sappPT.services.BootReceiver
+ADDED from AndroidManifest.xml:249:9
+	android:name
+		ADDED from AndroidManifest.xml:249:19
+intent-filter#android.intent.action.BOOT_COMPLETED+android.intent.category.HOME
+ADDED from AndroidManifest.xml:250:13
+action#android.intent.action.BOOT_COMPLETED
+ADDED from AndroidManifest.xml:251:17
+	android:name
+		ADDED from AndroidManifest.xml:251:25
+category#android.intent.category.HOME
+ADDED from AndroidManifest.xml:252:17
+	android:name
+		ADDED from AndroidManifest.xml:252:27
+service#com.org.sappPT.GCMIntentService
+ADDED from AndroidManifest.xml:258:9
+	android:name
+		ADDED from AndroidManifest.xml:258:18
+service#com.org.sappPT.services.TaskService
+ADDED from AndroidManifest.xml:262:9
+	android:process
+		ADDED from AndroidManifest.xml:265:13
+	android:enabled
+		ADDED from AndroidManifest.xml:264:13
+	android:name
+		ADDED from AndroidManifest.xml:263:13
+service#com.org.sappPT.services.LocationService
+ADDED from AndroidManifest.xml:266:9
+	android:process
+		ADDED from AndroidManifest.xml:268:13
+	android:name
+		ADDED from AndroidManifest.xml:267:13

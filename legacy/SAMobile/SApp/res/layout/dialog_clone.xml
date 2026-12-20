@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:minWidth="300dp" 
+  	android:minHeight="400dp"
+    android:orientation="vertical" >
+    <RadioGroup
+        android:id="@+id/rg_tipoModulo"
+        android:layout_width="wrap_content"
+        android:layout_margin="20dp"
+        android:layout_height="wrap_content"  android:orientation="horizontal">
+        <RadioButton
+            android:id="@+id/rd_Trasparenza"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:checked="true"
+            android:paddingLeft="60dp"
+            android:layout_marginRight="30dp"
+            android:button="@drawable/radio_btn_selector"
+            android:tag="com.org.sappPT.entities.moduli.ModuloTrasparenza"
+            android:text="@string/Modulo_Trasparenza" />
+        <RadioButton
+            android:id="@+id/rd_Sversamento"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingLeft="60dp"
+            android:layout_marginRight="30dp"
+            android:button="@drawable/radio_btn_selector"
+            android:tag="com.org.sappPT.entities.moduli.ModuloSversamento"
+            android:text="@string/Modulo_Sversamento" />
+    </RadioGroup>
+    <TextView
+        android:id="@+id/textView1"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/ProtocolloNuovoModulo"
+        android:textAppearance="?android:attr/textAppearanceLarge" />
+    <EditText
+        android:id="@+id/txt_Protocollo"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:layout_margin="20dp"
+        android:digits="0123456789"
+	    android:background="@drawable/rounded_edittext_required"
+	    android:inputType="text"
+	    android:minWidth="500dp"
+	    android:padding="5dip"
+	    android:textAppearance="?android:attr/textAppearanceLarge" >
+        <requestFocus />
+    </EditText>
+    <Button
+        android:id="@+id/bt_clona"
+        android:text="@string/btn_copiamodulo"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        style="@style/button_text"
+        android:layout_margin="20dp"
+        android:background="@drawable/yellow_button" />
+</LinearLayout>
