@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
-import { anagraficaGuard, authGuard, fornitoreGuard, paginaGuard, stradeGuard } from './core/auth/auth.guard';
+import { anagraficaGuard, assicurazioniGuard, authGuard, fornitoreGuard, paginaGuard, stradeGuard } from './core/auth/auth.guard';
 import { Shell } from './layout/shell';
 
 export const routes: Routes = [
@@ -67,6 +67,18 @@ export const routes: Routes = [
         path: 'utenti/:id',
         canActivate: [paginaGuard('/utenti')],
         loadComponent: () => import('./features/utenti/scheda-utente').then((m) => m.SchedaUtente),
+        title: 'SA',
+      },
+      {
+        path: 'assicurazioni/:tipo',
+        canActivate: [assicurazioniGuard],
+        loadComponent: () => import('./features/assicurazioni/elenco-assicurazioni').then((m) => m.ElencoAssicurazioni),
+        title: 'SA',
+      },
+      {
+        path: 'assicurazioni/:tipo/:id',
+        canActivate: [assicurazioniGuard],
+        loadComponent: () => import('./features/assicurazioni/scheda-assicurazione').then((m) => m.SchedaAssicurazione),
         title: 'SA',
       },
       {

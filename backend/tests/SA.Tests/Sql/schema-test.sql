@@ -36,7 +36,7 @@ CREATE TABLE Indirizzi (IDIndirizzo int PRIMARY KEY, Indirizzo nvarchar(200), Ci
 GO
 CREATE VIEW VistaIndirizzi AS SELECT * FROM Indirizzi;
 GO
-CREATE TABLE ContattiTest (idutente int, TipoContatto nvarchar(50), Valore nvarchar(200), Referente nvarchar(100), predefinito bit NOT NULL);
+CREATE TABLE ContattiTest (idutente int, TipoContatto nvarchar(50), Valore nvarchar(200), Referente nvarchar(100), predefinito bit NOT NULL, Codice nvarchar(10) NULL);
 GO
 CREATE VIEW VistaContattiUtenti AS SELECT * FROM ContattiTest;
 GO
@@ -136,4 +136,11 @@ CREATE TABLE DettagliTariffari (IDDettaglioTariffario int IDENTITY PRIMARY KEY, 
     Valore decimal(18, 4) NOT NULL, ValoreMinimo decimal(18, 4) NOT NULL DEFAULT 0, GiorniPagamento int NOT NULL DEFAULT 0,
     DataInizio datetime NOT NULL, DataFine datetime NULL, IDUtenteOperatore int NOT NULL DEFAULT 0, DataOperazione datetime NOT NULL DEFAULT GETDATE(),
     Cancellato bit NOT NULL DEFAULT 0);
+GO
+
+CREATE TABLE TipiAssicurazioni (IDTipoAssicurazione int PRIMARY KEY, Codice varchar(50), TipoAssicurazione varchar(50));
+GO
+CREATE TABLE Assicurazioni (IDAssicurazione int PRIMARY KEY, IDUtente int, Note varchar(500) NULL, IDTipoAssicurazione int, IDAssicurazionePadre int NULL,
+    IDUtenteOperatore int NULL, DataOperazione datetime NULL, Cancellato bit NULL, InvioMailTrasparenza bit NULL, EmailTrasparenza varchar(100) NULL,
+    EmailResocontiTrasparenza varchar(100) NULL, CodiceAnia int NULL);
 GO

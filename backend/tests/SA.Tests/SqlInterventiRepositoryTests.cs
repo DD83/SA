@@ -45,7 +45,7 @@ public sealed class SqlInterventiRepositoryTests : IAsyncLifetime
             INSERT Fornitori (IDFornitore, IDUtente, IDTipoFornitore, Abilitato) VALUES (1, 10, 1, 1), (2, 20, 1, 0), (3, 10, 3, 1), (4, 30, 2, 1);
             INSERT Indirizzi VALUES (1, 'Rua Augusta', '10', '1100-053', 'Lisboa', 'Lisboa', 'LX', 'Lisboa');
             UPDATE Fornitori SET IDIndirizzoResidenza = 1, IBAN = 'PT50000201231234567890154' WHERE IDFornitore = 1;
-            INSERT ContattiTest VALUES (10, 'Telefono', '+351 210 000 000', NULL, 1);
+            INSERT ContattiTest (idutente, TipoContatto, Valore, Referente, predefinito) VALUES (10, 'Telefono', '+351 210 000 000', NULL, 1);
             INSERT VeicoliTest VALUES (1, 'AA-00-BB', NULL, NULL, 'Iveco', NULL, 'Daily', 1, 'GPS1', NULL, NULL),
                                       (1, 'CC-11-DD', NULL, NULL, 'Fiat', NULL, 'Ducato', 0, NULL, NULL, '2026-01-01');
             INSERT CollegamentiPraticheFornitori(IDDatiDocPratica, IDFornitore) VALUES (900, 1);
@@ -329,6 +329,37 @@ public sealed class SqlInterventiRepositoryTests : IAsyncLifetime
         Assert.Null(s.DataFine);
         await using var c2 = new SqlConnection(_cs);
         Assert.Equal("segreta", await c2.ExecuteScalarAsync<string>("SELECT Password FROM Logins WHERE IDUtente = 20"));
+    }
+
+    [SkippableSqlFact]
+    public async Task Assicurazioni_su_sql_server()
+    {
+        await using (var c = new SqlConnection(_cs))
+            await c.ExecuteAsync("""
+                INSERT Utenti (IDUtente, Nome, Cognome) VALUES (40, NULL, 'Fidelidade'), (41, NULL, 'Grupo Fosun'), (42, NULL, 'Tranquilidade');
+                INSERT TipiAssicurazioni VALUES (1, 'Ass', 'Seguradora'), (2, 'GrupAss', 'Grupo');
+                INSERT Assicurazioni (IDAssicurazione, IDUtente, IDTipoAssicurazione, IDAssicurazionePadre, Cancellato) VALUES
+                    (1, 40, 1, 2, 0), (2, 41, 2, NULL, 0), (3, 42, 1, NULL, 1);
+                INSERT ContattiTest VALUES (40, 'Email', 'info@fidelidade.pt', NULL, 1, 'Email');
+                """);
+        var repo = new SA.Infrastructure.Assicurazioni.SqlAssicurazioniRepository(new Factory(_cs));
+
+        var compagnie = await repo.CercaAsync("Ass", null, 1, 50, default);
+        var r = Assert.Single(compagnie.Righe);
+        Assert.Equal("Fidelidade", r.Denominazione);
+        Assert.Equal("Grupo Fosun", r.Gruppo);
+        Assert.Equal("info@fidelidade.pt", r.Email);
+        Assert.Equal("Grupo Fosun", Assert.Single(await repo.GruppiAsync(default)).Nome);
+
+        var g = await repo.LeggiAsync(2, default);
+        Assert.Equal("GrupAss", g!.CodiceTipo);
+        Assert.Equal("Fidelidade", Assert.Single(g.Compagnie).Nome);
+
+        Assert.True(await repo.AggiornaAsync(1, new SA.Application.Assicurazioni.DatiAssicurazione { Note = "Prova", IdGruppo = null, CodiceAnia = 123 }, 7, new DateTime(2026, 12, 20), default));
+        var s = await repo.LeggiAsync(1, default);
+        Assert.Null(s!.Dati.IdGruppo);
+        Assert.Equal(123, s.Dati.CodiceAnia);
+        Assert.Null(await repo.LeggiAsync(3, default));
     }
 
     [SkippableSqlFact]

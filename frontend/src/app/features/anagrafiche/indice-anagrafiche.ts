@@ -9,6 +9,8 @@ import { Anagrafica, AnagraficheService } from './anagrafiche.service';
 const ALTRE = [
   { percorso: '/tariffari', titolo: 'tariffari.titolo' },
   { percorso: '/utenti', titolo: 'utenti.titolo' },
+  { percorso: '/assicurazioni/compagnie', titolo: 'assicurazioni.compagnie' },
+  { percorso: '/assicurazioni/gruppi', titolo: 'assicurazioni.gruppi' },
 ];
 
 /** Elenco delle anagrafiche che l'utente può aprire. */

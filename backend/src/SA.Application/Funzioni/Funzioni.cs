@@ -80,6 +80,7 @@ public sealed class FunzioniService(IFunzioniRepository repo)
             .Concat(Strade.CatalogoStrade.Tutti.Select(t => (t.CodiceFunzione, Percorso: "/strade/" + t.Codice)))
             .Append((Tariffari.CatalogoTariffari.CodiceFunzione, Percorso: "/tariffari"))
             .Append((Utenti.CatalogoUtenti.CodiceFunzione, Percorso: "/utenti"))
+            .Concat(Assicurazioni.CatalogoAssicurazioni.Tutti.Select(t => (t.CodiceFunzione, Percorso: "/assicurazioni/" + t.Codice)))
             .ToDictionary(x => x.CodiceFunzione, x => x.Percorso, StringComparer.OrdinalIgnoreCase);
 
     public static string? Percorso(string? pagina) =>

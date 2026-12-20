@@ -44,3 +44,11 @@ export const stradeGuard: CanActivateFn = (route) => {
     .puo('/strade/' + route.paramMap.get('tipo'))
     .pipe(map((ok) => (ok ? true : router.createUrlTree(['/anagrafiche']))));
 };
+
+/** Compagnie e Gruppi assicurativi: voce /assicurazioni/<tipo> del menu. */
+export const assicurazioniGuard: CanActivateFn = (route) => {
+  const router = inject(Router);
+  return inject(MenuService)
+    .puo('/assicurazioni/' + route.paramMap.get('tipo'))
+    .pipe(map((ok) => (ok ? true : router.createUrlTree(['/anagrafiche']))));
+};
