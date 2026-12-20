@@ -108,7 +108,7 @@ public sealed class SqlInterventiRepositoryTests : IAsyncLifetime
         await using (var c = new SqlConnection(_cs))
             await c.ExecuteAsync("""
                 INSERT DocumentiStati VALUES (1, '1', 'Aperta'), (2, '2', 'Chiusa');
-                INSERT Tratte (IDTratta, Comune, Circoscrizione, Provincia, Regione) VALUES (1, 'Lisboa', 'Belém', 'Lisboa', 'Lisboa');
+                SET IDENTITY_INSERT Tratte ON; INSERT Tratte (IDTratta, Comune, Circoscrizione, Provincia, Regione) VALUES (1, 'Lisboa', 'Belém', 'Lisboa', 'Lisboa'); SET IDENTITY_INSERT Tratte OFF;
                 UPDATE DatiDocumenti SET IDStatoDocumento = 1, DataCreazione = '2026-12-19 08:00';
                 UPDATE Pratiche SET IDTratta = 1;
                 UPDATE CollegamentiPraticheFornitori SET DataChiamata = '2026-12-19 08:05';
@@ -250,10 +250,19 @@ public sealed class SqlInterventiRepositoryTests : IAsyncLifetime
         await using (var c = new SqlConnection(_cs))
             await c.ExecuteAsync("""
                 INSERT TipiStrade VALUES (1, 'A', 'Autoestrada'), (2, 'N', 'Nacional');
-                INSERT Strade VALUES (10, 1, 'A1', 'Autoestrada do Norte'), (11, 2, 'N6', 'Marginal'), (12, 1, 'A2', 'Autoestrada do Sul');
-                INSERT Tratte (IDTratta, IDStrada, DenominazioneTratta, DirezioneTratta, DalKm, AlKm, Comune)
-                    VALUES (101, 10, 'Lisboa - Vila Franca', 'Norte', 0, 30000, 'Lisboa'), (102, 10, 'Vila Franca - Aveiras', 'Norte', 30000, 50000, NULL);
-                INSERT FornitoriZoneTest VALUES (101, 10, 1, 'Rossi Mario', 'CLO', 1), (101, 10, 1, 'Rossi Mario', 'CLO', 1);
+                SET IDENTITY_INSERT Strade ON;
+                INSERT Strade (IDStrada, IDTipoStrada, NumeroStrada, NomeStrada) VALUES (10, 1, 'A1', 'Autoestrada do Norte'), (11, 2, 'N6', 'Marginal'), (12, 1, 'A2', 'Autoestrada do Sul');
+                SET IDENTITY_INSERT Strade OFF;
+                INSERT Regioni VALUES (1, 'Lisboa', 'LIS');
+                INSERT Province VALUES (1, 1, 'LX', 'Lisboa');
+                INSERT Comuni VALUES (100, 1, 'Lisboa', '1000');
+                INSERT Circoscrizioni VALUES (9, 100, 'Belém');
+                SET IDENTITY_INSERT Tratte ON;
+                INSERT Tratte (IDTratta, IDStrada, Denominazione, Direzione, Dal, Al, IDComune)
+                    VALUES (101, 10, 'Lisboa - Vila Franca', 'Norte', 0, 30000, 100), (102, 10, 'Vila Franca - Aveiras', 'Norte', 30000, 50000, NULL);
+                SET IDENTITY_INSERT Tratte OFF;
+                INSERT CollegamentiFornitoriZone (IDFornitore, IDTratta, Ordine) VALUES (1, 101, 1);
+                INSERT Pratiche (IDDatiDocumento, IDTratta) VALUES (901, 101);
                 """);
         var repo = new SA.Infrastructure.Strade.SqlStradeRepository(new Factory(_cs));
 
@@ -267,10 +276,30 @@ public sealed class SqlInterventiRepositoryTests : IAsyncLifetime
         Assert.Equal("A", s!.CodiceTipoStrada);
         Assert.Equal([101, 102], s.Tratte.Select(t => t.Id));
         Assert.Equal(30000, s.Tratte[0].AlMetri);
+        Assert.Equal("Lisboa", s.Tratte[0].Regione);
         Assert.Equal("Rossi Mario", Assert.Single(s.Tratte[0].Gestori).Nominativo);
 
         Assert.True(await repo.AggiornaAsync(11, new SA.Application.Strade.DatiStrada("Marginal Lisboa-Cascais", null), default));
         Assert.Null((await repo.LeggiAsync(11, default))!.NumeroStrada);
+
+        // Tratte: inserimento con gestori ordinati, modifica, uso nelle pratiche, eliminazione.
+        Assert.Equal("Belém", Assert.Single(await repo.CircoscrizioniAsync(100, default)).Nome);
+        Assert.True(await repo.ComuneEsisteAsync(100, default));
+        Assert.Equal(2, (await repo.CercaGestoriAsync(null, [1, 2], default)).Count);
+        Assert.Contains(await repo.CercaGestoriAsync("ross", null, default), g => g.IdFornitore == 1);
+        var nuova = await repo.InserisciTrattaAsync(10, new SA.Application.Strade.TrattaDb("Aveiras - Santarém", "Norte", 50000, 70000, 100, 9, null, null, null, [2, 1]), default);
+        s = await repo.LeggiAsync(10, default);
+        Assert.Equal([2, 1], s!.Tratte.Single(t => t.Id == nuova).Gestori.Select(g => g.IdFornitore));
+        Assert.Equal("Belém", s.Tratte.Single(t => t.Id == nuova).Circoscrizione);
+        Assert.True(await repo.AggiornaTrattaAsync(10, nuova, new SA.Application.Strade.TrattaDb("Aveiras - Santarém", "Sul", 50000, 71000, null, null, null, null, null, []), default));
+        Assert.Empty((await repo.LeggiAsync(10, default))!.Tratte.Single(t => t.Id == nuova).Gestori);
+        Assert.True(await repo.TrattaUsataAsync(101, default));
+        Assert.False(await repo.TrattaUsataAsync(nuova, default));
+        await repo.EliminaTrattaAsync(10, nuova, default);
+        Assert.Equal(2, (await repo.LeggiAsync(10, default))!.Tratte.Count);
+
+        var idStrada = await repo.InserisciStradaAsync(2, "Avenida", null, new SA.Application.Strade.TrattaDb("Avenida", null, null, null, 100, null, null, null, null, []), default);
+        Assert.Equal("Avenida", Assert.Single((await repo.LeggiAsync(idStrada, default))!.Tratte).Denominazione);
     }
 
     [SkippableSqlFact]

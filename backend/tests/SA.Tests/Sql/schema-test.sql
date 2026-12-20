@@ -74,16 +74,21 @@ END
 GO
 CREATE TABLE DocumentiStati (IDStatoDocumento int PRIMARY KEY, Codice nvarchar(10), Stato nvarchar(100));
 GO
-CREATE TABLE Tratte (IDTratta int PRIMARY KEY, Comune nvarchar(100), Circoscrizione nvarchar(100), Provincia nvarchar(100), Regione nvarchar(100),
-    IDStrada int NULL, DenominazioneTratta varchar(900) NULL, DirezioneTratta varchar(40) NULL, DalKm int NULL, AlKm int NULL);
+CREATE TABLE Tratte (IDTratta int IDENTITY PRIMARY KEY, Comune nvarchar(100), Circoscrizione nvarchar(100), Provincia nvarchar(100), Regione nvarchar(100),
+    IDStrada int NULL, Denominazione varchar(900) NULL, Direzione varchar(40) NULL, Dal int NULL, Al int NULL, IDComune int NULL, IDCircoscrizione int NULL,
+    Inizio varchar(250) NULL, Fine varchar(250) NULL, CAP char(5) NULL);
 GO
 CREATE TABLE TipiStrade (IDTipoStrada int PRIMARY KEY, Codice varchar(50) NOT NULL, TipoStrada varchar(50) NOT NULL);
 GO
-CREATE TABLE Strade (IDStrada int PRIMARY KEY, IDTipoStrada int NOT NULL, NumeroStrada varchar(50) NULL, NomeStrada varchar(250) NOT NULL);
+CREATE TABLE Strade (IDStrada int IDENTITY PRIMARY KEY, IDTipoStrada int NOT NULL, NumeroStrada varchar(50) NULL, NomeStrada varchar(250) NOT NULL);
 GO
-CREATE TABLE FornitoriZoneTest (IDTratta int, IDStrada int, IDFornitore int, Nominativo nvarchar(200), TipoFornitore nvarchar(50), Ordine int NULL);
+CREATE TABLE CollegamentiFornitoriZone (IDCollegamentoFornitoreZona int IDENTITY PRIMARY KEY, IDFornitore int NOT NULL, IDTratta int NULL, Ordine int NULL);
 GO
-CREATE VIEW VistaFornitoriPerZona AS SELECT * FROM FornitoriZoneTest;
+CREATE TABLE Trasparenza (ID int IDENTITY PRIMARY KEY, IDTratta int NULL);
+GO
+CREATE TABLE Regioni (IDRegione int PRIMARY KEY, Regione varchar(30), Sigla char(3));
+GO
+CREATE TABLE Circoscrizioni (IDCircoscrizione int PRIMARY KEY, IDComune int, Circoscrizione varchar(50));
 GO
 CREATE VIEW VistaGeografia AS SELECT * FROM Tratte;
 GO
