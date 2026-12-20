@@ -2,19 +2,25 @@
 -- con i nomi del database SA. Non è lo schema reale completo e non va mai eseguito sul DB vero.
 CREATE TABLE DatiDocumenti (
     IDDatiDocumento int IDENTITY PRIMARY KEY, Numero nvarchar(50), DataDocumento datetime,
-    DataOperazione datetime NULL, IDUtenteOperazione int NULL);
+    DataOperazione datetime NULL, IDUtenteOperazione int NULL, DataCreazione datetime NULL, IDStatoDocumento int NULL);
 GO
-CREATE TABLE Pratiche (IDDatiDocumento int PRIMARY KEY, DataPresaInCarico datetime NULL);
+CREATE TABLE Pratiche (IDDatiDocumento int PRIMARY KEY, DataPresaInCarico datetime NULL, DataAcquisizioneFoto datetime NULL,
+    IDTratta int NULL, DataChiusura datetime NULL);
 GO
 CREATE VIEW VistaPratiche AS SELECT d.IDDatiDocumento, d.Numero FROM DatiDocumenti d INNER JOIN Pratiche p ON p.IDDatiDocumento = d.IDDatiDocumento;
 GO
-CREATE TABLE Fornitori (IDFornitore int PRIMARY KEY, IDUtente int, CodiceTipoFornitore nvarchar(10));
+CREATE TABLE TipiFornitori (IDTipoFornitore int PRIMARY KEY, Codice nvarchar(10));
 GO
-CREATE VIEW VistaFornitori AS SELECT * FROM Fornitori;
+CREATE TABLE Utenti (IDUtente int PRIMARY KEY, Nome nvarchar(100), Cognome nvarchar(100));
+GO
+CREATE TABLE Fornitori (IDFornitore int PRIMARY KEY, IDUtente int, IDTipoFornitore int);
+GO
+CREATE VIEW VistaFornitori AS
+    SELECT f.*, tf.Codice AS CodiceTipoFornitore FROM Fornitori f INNER JOIN TipiFornitori tf ON tf.IDTipoFornitore = f.IDTipoFornitore;
 GO
 CREATE TABLE CollegamentiPraticheFornitori (
     IDCollegamentoPraticaFornitore int IDENTITY PRIMARY KEY, IDDatiDocPratica int, IDFornitore int,
-    IDTipoIntervento int NULL, DataCancellazione datetime NULL, DataArrivo datetime NULL,
+    IDTipoIntervento int NULL, DataCancellazione datetime NULL, DataChiamata datetime NULL, DataArrivo datetime NULL,
     CoordinataX float NULL, CoordinataY float NULL, DataTermineLavori datetime NULL,
     LatitudineTermine float NULL, LongitudineTermine float NULL, DataOperazione datetime NULL);
 GO
@@ -22,4 +28,32 @@ CREATE TABLE Notifiche (
     IDNotifica int IDENTITY PRIMARY KEY, IDOggetto int, TipoNotifica nvarchar(50), Protocollo nvarchar(50),
     IDUtenteNotifica int, Descrizione nvarchar(500) NULL, DataInserimento datetime NULL,
     SNDispositivo nvarchar(100) NULL, DataInvio datetime NULL);
+GO
+CREATE TABLE CollegamentiDocumenti (
+    IDCollegamentoDocumenti int IDENTITY PRIMARY KEY, IDDatiDocumento int, Chiave nvarchar(100), Descrizione nvarchar(500),
+    NomeAllegato nvarchar(500), IDTipoCollegamentoDocumenti int, IDUtenteInserimento int, DataInserimento datetime,
+    DataCancellazione datetime NULL);
+GO
+CREATE SCHEMA varie;
+GO
+CREATE TABLE varie.RisorseImmaginiTest (
+    IDRisorsaImmagine int IDENTITY(1000,1) PRIMARY KEY, Chiave1 nvarchar(50), Chiave2 nvarchar(50), Chiave3 nvarchar(50),
+    Chiave4 nvarchar(50), NomeFile nvarchar(500), Versione int);
+GO
+-- Simula la stored procedure del DB reale (stessi parametri, restituisce il nuovo ID).
+CREATE PROCEDURE varie.InsertRisorseImmagini @Chiave1 nvarchar(50), @Chiave2 nvarchar(50), @Chiave3 nvarchar(50),
+    @Chiave4 nvarchar(50), @NomeFile nvarchar(500), @Versione int AS
+BEGIN
+    INSERT varie.RisorseImmaginiTest (Chiave1, Chiave2, Chiave3, Chiave4, NomeFile, Versione)
+    VALUES (@Chiave1, @Chiave2, @Chiave3, @Chiave4, @NomeFile, @Versione);
+    SELECT CAST(SCOPE_IDENTITY() AS int);
+END
+GO
+CREATE TABLE DocumentiStati (IDStatoDocumento int PRIMARY KEY, Codice nvarchar(10), Stato nvarchar(100));
+GO
+CREATE TABLE Tratte (IDTratta int PRIMARY KEY, Comune nvarchar(100), Circoscrizione nvarchar(100), Provincia nvarchar(100), Regione nvarchar(100));
+GO
+CREATE VIEW VistaGeografia AS SELECT * FROM Tratte;
+GO
+CREATE TABLE CollegamentiPraticheVeicoli (ID int IDENTITY PRIMARY KEY, IDDatiDocPratica int, DataCancellazione datetime NULL);
 GO

@@ -22,6 +22,9 @@ class InterventiApi {
   Future<void> termineLavori(String protocollo, DateTime quando, Coordinate? pos) =>
       _api.post('/api/interventi/termine-lavori', _tappa(protocollo, quando, pos));
 
+  Future<void> caricaFoto(String protocollo, String percorso) =>
+      _api.postFile('/api/allegati/sversamento', {'protocollo': protocollo}, percorso);
+
   static Map<String, dynamic> _tappa(String protocollo, DateTime quando, Coordinate? pos) => {
         'protocollo': protocollo,
         // Ora locale del dispositivo, senza fuso: come la salvava la vecchia app.

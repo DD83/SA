@@ -9,7 +9,7 @@ using SA.Infrastructure;
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddApplication();
-builder.Services.AddInfrastructure();
+builder.Services.AddInfrastructure(builder.Configuration);
 
 builder.Services.AddOptions<JwtOptions>()
     .Bind(builder.Configuration.GetSection(JwtOptions.Section))
@@ -37,7 +37,11 @@ builder.Services.AddOptions<JwtBearerOptions>(JwtBearerDefaults.AuthenticationSc
             ClockSkew = TimeSpan.FromMinutes(1),
         };
     });
-builder.Services.AddAuthorization();
+builder.Services.AddAuthorization(o =>
+{
+    // Pagine di back-office (Centrale Operativa): solo utenti interni, come il flag "Interno" del vecchio login.
+    o.AddPolicy(SA.Api.Auth.Policies.Interni, p => p.RequireClaim(SaClaims.Interno, "true"));
+});
 
 builder.Services.AddRateLimiter(o =>
 {

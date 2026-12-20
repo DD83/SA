@@ -26,3 +26,6 @@ docker/backup/*
 *.jks
 *.keystore
 key.properties
+
+# File caricati in sviluppo
+backend/src/SA.Api/storage/

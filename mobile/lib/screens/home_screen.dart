@@ -157,6 +157,28 @@ class _CardIntervento extends StatelessWidget {
                 if (i.termine != null) 'Fine lavori ${_ora(i.termine!)}',
               ].join(' · '),
             ),
+            Row(
+              children: [
+                OutlinedButton.icon(
+                  key: Key('foto-${i.notifica.idNotifica}'),
+                  onPressed: () => stato._azione(() => c.scattaEInvia(i), 'Foto inviata.'),
+                  icon: const Icon(Icons.photo_camera),
+                  label: const Text('Foto'),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Text(
+                    'Inviate: ${i.fotoInviate}${i.fotoDaInviare.isEmpty ? '' : ' · da inviare: ${i.fotoDaInviare.length}'}',
+                  ),
+                ),
+                if (i.fotoDaInviare.isNotEmpty)
+                  TextButton(
+                    key: Key('riprova-${i.notifica.idNotifica}'),
+                    onPressed: () => stato._azione(() => c.inviaFotoInSospeso(i), 'Foto inviate.'),
+                    child: const Text('Riprova'),
+                  ),
+              ],
+            ),
             const SizedBox(height: 8),
             if (i.arrivo == null)
               FilledButton.icon(
@@ -173,7 +195,7 @@ class _CardIntervento extends StatelessWidget {
                 label: const Text('Fine lavori'),
               )
             else
-              const Row(children: [Icon(Icons.check, color: Colors.green), SizedBox(width: 8), Text('Concluso')]),
+              const Row(children: [Icon(Icons.check, color: Colors.green), SizedBox(width: 8), Text('Lavori terminati')]),
           ],
         ),
       ),

@@ -6,16 +6,19 @@ import '../api/api_client.dart';
 import 'archivio_locale.dart';
 import 'interventi_api.dart';
 import 'modelli.dart';
+import 'foto.dart';
 import 'posizione.dart';
 
 /// Stato della schermata interventi: nuove notifiche dal server e interventi presi in carico.
 class InterventiController extends ChangeNotifier {
-  InterventiController(this._api, this._archivio, this._posizione, {DateTime Function()? adesso})
-      : _adesso = adesso ?? DateTime.now;
+  InterventiController(this._api, this._archivio, this._posizione, {ScattaFoto? scattaFoto, DateTime Function()? adesso})
+      : _scattaFoto = scattaFoto ?? scattaFotoFotocamera,
+        _adesso = adesso ?? DateTime.now;
 
   final InterventiApi _api;
   final ArchivioLocale _archivio;
   final LeggiPosizione _posizione;
+  final ScattaFoto _scattaFoto;
   final DateTime Function() _adesso;
 
   List<Notifica> nuove = [];
@@ -73,6 +76,37 @@ class InterventiController extends ChangeNotifier {
         i.termine = ora;
         await _archivio.salvaInterventi(attivi);
       });
+
+  /// Scatta una foto e la invia. Senza rete la foto resta in coda e si può reinviare dopo.
+  Future<String?> scattaEInvia(InterventoAttivo i) async {
+    final percorso = await _scattaFoto();
+    if (percorso == null) return 'Nessuna foto scattata.';
+    i.fotoDaInviare.add(percorso);
+    await _archivio.salvaInterventi(attivi);
+    return inviaFotoInSospeso(i);
+  }
+
+  Future<String?> inviaFotoInSospeso(InterventoAttivo i) async {
+    String? errore;
+    for (final percorso in List.of(i.fotoDaInviare)) {
+      try {
+        await _api.caricaFoto(i.notifica.protocollo, percorso);
+        i.fotoDaInviare.remove(percorso);
+        i.fotoInviate++;
+      } on ApiException catch (e) {
+        if (e.isRete) {
+          errore = 'Nessuna rete: ${i.fotoDaInviare.length} foto restano da inviare.';
+          break;
+        }
+        // Errore definitivo (es. file non valido): la foto viene scartata.
+        i.fotoDaInviare.remove(percorso);
+        errore = e.message;
+      }
+    }
+    await _archivio.salvaInterventi(attivi);
+    notifyListeners();
+    return errore;
+  }
 
   /// Toglie dalla lista gli interventi conclusi.
   Future<void> archiviaConclusi() async {

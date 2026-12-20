@@ -1,5 +1,7 @@
 using Microsoft.Extensions.DependencyInjection;
+using SA.Application.Allegati;
 using SA.Application.Auth;
+using SA.Application.CentraleOperativa;
 using SA.Application.Common;
 using SA.Application.Interventi;
 
@@ -11,6 +13,8 @@ public static class DependencyInjection
     {
         services.AddScoped<IAuthService, AuthService>();
         services.AddScoped<InterventiService>();
+        services.AddScoped<AllegatiService>();
+        services.AddScoped<CentraleOperativaService>();
         return services;
     }
 }

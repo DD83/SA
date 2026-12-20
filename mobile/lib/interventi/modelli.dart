@@ -36,24 +36,33 @@ class Notifica {
 
 /// Intervento preso in carico da questo dispositivo, con le tappe già segnate.
 class InterventoAttivo {
-  InterventoAttivo({required this.notifica, this.arrivo, this.termine});
+  InterventoAttivo({required this.notifica, this.arrivo, this.termine, List<String>? fotoDaInviare, this.fotoInviate = 0})
+      : fotoDaInviare = fotoDaInviare ?? [];
 
   final Notifica notifica;
   DateTime? arrivo;
   DateTime? termine;
 
-  bool get concluso => termine != null;
+  /// Foto scattate ma non ancora arrivate al server (percorsi sul telefono).
+  final List<String> fotoDaInviare;
+  int fotoInviate;
+
+  bool get concluso => termine != null && fotoDaInviare.isEmpty;
 
   factory InterventoAttivo.fromJson(Map<String, dynamic> j) => InterventoAttivo(
         notifica: Notifica.fromJson(j['notifica'] as Map<String, dynamic>),
         arrivo: j['arrivo'] == null ? null : DateTime.parse(j['arrivo'] as String),
         termine: j['termine'] == null ? null : DateTime.parse(j['termine'] as String),
+        fotoDaInviare: (j['fotoDaInviare'] as List<dynamic>? ?? []).cast<String>(),
+        fotoInviate: (j['fotoInviate'] as num?)?.toInt() ?? 0,
       );
 
   Map<String, dynamic> toJson() => {
         'notifica': notifica.toJson(),
         'arrivo': arrivo?.toIso8601String(),
         'termine': termine?.toIso8601String(),
+        'fotoDaInviare': fotoDaInviare,
+        'fotoInviate': fotoInviate,
       };
 }
 

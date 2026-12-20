@@ -8,3 +8,7 @@ export const authGuard: CanActivateFn = (_route, state) => {
     ? true
     : inject(Router).createUrlTree(['/login'], { queryParams: { returnUrl: state.url } });
 };
+
+/** Solo utenti interni (back-office). */
+export const interniGuard: CanActivateFn = () =>
+  inject(AuthService).user()?.interno ? true : inject(Router).createUrlTree(['/']);

@@ -3,6 +3,9 @@ using Microsoft.Data.SqlClient;
 using SA.Application.Interventi;
 using SA.Infrastructure.Data;
 using SA.Infrastructure.Interventi;
+using SA.Infrastructure.Allegati;
+using SA.Application.CentraleOperativa;
+using SA.Infrastructure.CentraleOperativa;
 
 namespace SA.Tests;
 
@@ -36,8 +39,10 @@ public sealed class SqlInterventiRepositoryTests : IAsyncLifetime
             SET IDENTITY_INSERT DatiDocumenti ON;
             INSERT DatiDocumenti(IDDatiDocumento, Numero, DataDocumento) VALUES (900, 'PT-1', '2026-12-19');
             SET IDENTITY_INSERT DatiDocumenti OFF;
-            INSERT Pratiche VALUES (900, NULL);
-            INSERT Fornitori VALUES (1, 10, 'CLO'), (2, 20, 'CLO'), (3, 10, 'ALTRO');
+            INSERT Pratiche (IDDatiDocumento) VALUES (900);
+            INSERT TipiFornitori VALUES (1, 'CLO'), (2, 'enti'), (3, 'ALTRO');
+            INSERT Utenti VALUES (10, 'Mario', 'Rossi'), (20, 'Ana', 'Silva'), (30, NULL, N'Câmara de Lisboa');
+            INSERT Fornitori VALUES (1, 10, 1), (2, 20, 1), (3, 10, 3), (4, 30, 2);
             INSERT CollegamentiPraticheFornitori(IDDatiDocPratica, IDFornitore) VALUES (900, 1);
             INSERT Notifiche(IDOggetto, TipoNotifica, Protocollo, IDUtenteNotifica, Descrizione, DataInserimento)
                 VALUES (900, 'sversamento', 'PT-1', 10, 'Lisboa A1', '2026-12-19 08:00');
@@ -88,6 +93,59 @@ public sealed class SqlInterventiRepositoryTests : IAsyncLifetime
 
         await repo.AnnullaPresaInCaricoAsync(n.IdNotifica, default);
         Assert.Single(await repo.NotificheDaPrendereAsync(10, default));
+    }
+
+    [SkippableSqlFact]
+    public async Task Centrale_operativa_con_filtri()
+    {
+        await using (var c = new SqlConnection(_cs))
+            await c.ExecuteAsync("""
+                INSERT DocumentiStati VALUES (1, '1', 'Aperta'), (2, '2', 'Chiusa');
+                INSERT Tratte VALUES (1, 'Lisboa', 'Belém', 'Lisboa', 'Lisboa');
+                UPDATE DatiDocumenti SET IDStatoDocumento = 1, DataCreazione = '2026-12-19 08:00';
+                UPDATE Pratiche SET IDTratta = 1;
+                UPDATE CollegamentiPraticheFornitori SET DataChiamata = '2026-12-19 08:05';
+                INSERT CollegamentiPraticheFornitori(IDDatiDocPratica, IDFornitore) VALUES (900, 4);
+                INSERT CollegamentiPraticheVeicoli(IDDatiDocPratica) VALUES (900), (900);
+                """);
+        var repo = new SqlCentraleOperativaRepository(new Factory(_cs));
+
+        var r = Assert.Single(await repo.CercaAsync(new FiltriCentrale(), 500, default));
+        Assert.Equal("PT-1", r.Numero);
+        Assert.Equal("Rossi Mario", r.Clo);
+        Assert.Equal("Câmara de Lisboa", r.Gestore);
+        Assert.Equal(2, r.QtaVeicoli);
+        Assert.Equal("Belém", r.Circoscrizione);
+        Assert.Null(r.DataArrivo);
+
+        Assert.Empty(await repo.CercaAsync(new FiltriCentrale { Stato = StatoRicerca.Chiuse }, 500, default));
+        Assert.Single(await repo.CercaAsync(new FiltriCentrale { Stato = StatoRicerca.Tutte, Clo = "ross", Comune = "Lisboa" }, 500, default));
+        Assert.Empty(await repo.CercaAsync(new FiltriCentrale { Clo = "%" }, 500, default));
+        Assert.Empty(await repo.CercaAsync(new FiltriCentrale { Numero = "' OR 1=1 --" }, 500, default));
+    }
+
+    [SkippableSqlFact]
+    public async Task Allegato_registrato_e_annullato_se_il_file_non_si_salva()
+    {
+        var repo = new SqlAllegatiRepository(new Factory(_cs));
+        var ora = new DateTime(2026, 12, 20, 9, 30, 0);
+        int? salvato = null;
+
+        var id = await repo.AggiungiAsync(900, "Allegati Sversamento", "foto1.jpg", 10, ora, r => { salvato = r; return Task.CompletedTask; }, default);
+        Assert.Equal(1000, id);
+        Assert.Equal(1000, salvato);
+
+        await Assert.ThrowsAsync<IOException>(() =>
+            repo.AggiungiAsync(900, "Allegati Sversamento", "foto2.jpg", 10, ora.AddHours(1), _ => throw new IOException("blob giù"), default));
+
+        await using var c = new SqlConnection(_cs);
+        var coll = await c.QuerySingleAsync("SELECT IDCollegamentoDocumenti, Chiave, NomeAllegato, IDTipoCollegamentoDocumenti FROM CollegamentiDocumenti");
+        Assert.Equal("foto1.jpg", (string)coll.NomeAllegato);
+        Assert.Equal(3, (int)coll.IDTipoCollegamentoDocumenti);
+        var ris = await c.QuerySingleAsync("SELECT Chiave1, Chiave2, Chiave3, Chiave4 FROM varie.RisorseImmaginiTest");
+        Assert.Equal("CollegamentiDocumenti", (string)ris.Chiave2);
+        Assert.Equal(((int)coll.IDCollegamentoDocumenti).ToString(), (string)ris.Chiave4);
+        Assert.Equal(ora, await c.ExecuteScalarAsync<DateTime>("SELECT DataAcquisizioneFoto FROM Pratiche"));
     }
 }
 

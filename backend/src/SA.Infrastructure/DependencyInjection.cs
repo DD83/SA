@@ -1,4 +1,9 @@
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using SA.Application.Allegati;
+using SA.Infrastructure.Allegati;
+using SA.Application.CentraleOperativa;
+using SA.Infrastructure.CentraleOperativa;
 using SA.Application.Auth;
 using SA.Infrastructure.Auth;
 using SA.Infrastructure.Data;
@@ -9,11 +14,21 @@ namespace SA.Infrastructure;
 
 public static class DependencyInjection
 {
-    public static IServiceCollection AddInfrastructure(this IServiceCollection services)
+    public static IServiceCollection AddInfrastructure(this IServiceCollection services, IConfiguration configuration)
     {
         services.AddSingleton<ISqlConnectionFactory, SqlConnectionFactory>();
         services.AddScoped<ILoginRepository, SqlLoginRepository>();
         services.AddScoped<IInterventiRepository, SqlInterventiRepository>();
+        services.AddScoped<IAllegatiRepository, SqlAllegatiRepository>();
+        services.AddScoped<ICentraleOperativaRepository, SqlCentraleOperativaRepository>();
+
+        var allegati = configuration.GetSection(AllegatiOptions.Section).Get<AllegatiOptions>() ?? new AllegatiOptions();
+        services.AddSingleton(allegati);
+        if (string.Equals(allegati.Archivio, "Cartella", StringComparison.OrdinalIgnoreCase))
+            services.AddSingleton<IArchivioFile, ArchivioCartella>();
+        else
+            services.AddSingleton<IArchivioFile, ArchivioAzure>();
+
         return services;
     }
 }

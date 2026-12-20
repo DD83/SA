@@ -69,12 +69,33 @@ cd backend/src/SA.Api
 dotnet user-secrets set "ConnectionStrings:SaDatabase" "Server=...;Database=SA_Application_PT;User Id=...;Password=...;TrustServerCertificate=True"
 ```
 
+## Moduli disponibili
+
+| Modulo | API | Web (Angular) | App (Flutter) |
+|---|---|---|---|
+| Login | `/api/auth` | ✓ | ✓ |
+| Interventi squadre (notifiche, presa in carico, arrivo, fine lavori) | `/api/interventi` | – | ✓ |
+| Foto e allegati | `/api/allegati` | – | ✓ (con coda senza rete) |
+| Centrale Operativa (solo utenti interni) | `/api/centrale-operativa` | ✓ | – |
+
 ## Test
 
 ```bash
 cd backend && dotnet test
 cd frontend && npm test
+cd mobile && flutter test
 ```
+
+I test sulle query SQL partono solo se indichi un SQL Server **di prova** (creano e cancellano un database temporaneo, mai quello vero):
+
+```bash
+SA_TEST_SQL="Server=localhost,1433;Database=master;User Id=sa;Password=...;TrustServerCertificate=True" dotnet test
+```
+
+## Foto e allegati
+
+- In sviluppo i file finiscono nella cartella `backend/src/SA.Api/storage` (`Allegati:Archivio = Cartella`).
+- In produzione vanno su Azure Blob, nel container e con le credenziali che il vecchio sistema legge da `varie.AppConfig_Keys` (plugin `SaApplication`). In alternativa si possono indicare `Allegati__AzureConnectionString` e `Allegati__AzureContainer`.
 
 ## Configurazione in produzione
 
@@ -84,6 +105,7 @@ Nessun segreto nel codice: tutto arriva da variabili d'ambiente.
 |---|---|
 | `ConnectionStrings__SaDatabase` | Stringa di connessione SQL Server |
 | `Jwt__Key` | Chiave di firma dei token (min. 32 caratteri casuali) |
+| `Sa__FusoOrario` | Fuso orario delle date nel database (default `Europe/Lisbon`) |
 
 ## Note sul login
 

@@ -1,0 +1,74 @@
+<section class="pagina">
+  <header class="testata">
+    <h1>Centrale Operativa</h1>
+    @if (ultimoAggiornamento(); as t) {
+      <span class="aggiornato">Aggiornato alle {{ t | date: 'HH:mm:ss' }} · si aggiorna ogni minuto</span>
+    }
+  </header>
+
+  <form class="filtri" [formGroup]="form" (ngSubmit)="cerca()">
+    <label>
+      Stato
+      <select formControlName="stato">
+        <option value="Aperte">Aperte</option>
+        <option value="Chiuse">Chiuse</option>
+        <option value="Tutte">Tutte</option>
+      </select>
+    </label>
+    <label>N. sinistro <input formControlName="numero" /></label>
+    <label>CLO <input formControlName="clo" /></label>
+    <label>Comune <input formControlName="comune" /></label>
+    <label>Provincia <input formControlName="provincia" /></label>
+    <label>Regione <input formControlName="regione" /></label>
+    <div class="azioni">
+      <button type="submit" [disabled]="caricamento()">Cerca</button>
+      <button type="button" class="secondario" (click)="azzera()">Azzera</button>
+    </div>
+  </form>
+
+  @if (errore(); as e) {
+    <div class="alert" role="alert">{{ e }}</div>
+  }
+
+  <p class="conteggio">
+    {{ pratiche().length === 1 ? 'Trovata 1 pratica' : 'Trovate ' + pratiche().length + ' pratiche' }}
+  </p>
+
+  <div class="tabella">
+    <table>
+      <thead>
+        <tr>
+          <th>N. sinistro</th>
+          <th>Creata il</th>
+          <th>Luogo</th>
+          <th>Stato</th>
+          <th>Gestore</th>
+          <th>Veicoli</th>
+          <th>CLO</th>
+          <th>Chiamata</th>
+          <th>Arrivo</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (p of pratiche(); track p.idPratica) {
+          <tr [class.ritardo]="p.inRitardo">
+            <td>{{ p.numero }}</td>
+            <td>{{ p.dataCreazione | date: 'dd/MM/yyyy HH:mm' }}</td>
+            <td>{{ p.comune }}@if (p.circoscrizione) { · {{ p.circoscrizione }} }</td>
+            <td>{{ p.stato }}</td>
+            <td>{{ p.gestore }}</td>
+            <td class="num">{{ p.qtaVeicoli }}</td>
+            <td class="clo">{{ p.clo ?? '—' }}</td>
+            <td class="clo">{{ p.dataChiamata | date: 'dd/MM HH:mm' }}</td>
+            <td>{{ p.dataArrivo | date: 'dd/MM HH:mm' }}</td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="9" class="vuoto">{{ caricamento() ? 'Caricamento…' : 'Nessuna pratica trovata.' }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  <p class="legenda"><span class="pallino"></span> CLO chiamato da almeno 30 minuti e non ancora arrivato</p>
+</section>
