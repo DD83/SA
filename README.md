@@ -83,6 +83,9 @@ dotnet user-secrets set "ConnectionStrings:SaDatabase" "Server=...;Database=SA_A
 | Foto e allegati | `/api/allegati` | – | ✓ (con coda senza rete) |
 | Menu e permessi (tabelle Funzioni/RuoliFunzioni del vecchio sito) | `/api/menu` | ✓ menu laterale | – |
 | Cruscotto (numeri della Centrale) | – | ✓ | – |
+| Lingua (it, pt, fr, ro, testi del vecchio sito) | – | ✓ menu in alto | – |
+| Anagrafiche: Tipi rifiuto, Marche e Modelli veicoli, Materiali, Dotazioni | `/api/anagrafiche` | ✓ | – |
+| Interventi aperti (pRicercaCOAperti) | `/api/interventi-aperti` | ✓ | – |
 | Centrale Operativa (chi ha "Visualizza" su CentraleOperativa.aspx) | `/api/centrale-operativa` | ✓ | – |
 
 Per far comparire una pagina riscritta nel menu, aggiungi la vecchia pagina .aspx e il nuovo percorso
@@ -123,3 +126,16 @@ Nessun segreto nel codice: tutto arriva da variabili d'ambiente.
 - **Rimossa la "password passepartout"**: nel vecchio codice la password dell'utente `root` permetteva di entrare come qualsiasi utente.
 - Massimo 10 tentativi di login al minuto per indirizzo IP.
 - Le password nel database sono ancora in chiaro (vincolo del DB attuale): da migrare a hash in un passo successivo.
+
+## Traduzioni
+
+I testi tradotti vengono dal vecchio sito (`legacy/.../App_GlobalResources/*.resx`).
+Quelli nuovi si aggiungono in `frontend/src/i18n/<lingua>.json`; poi si rigenera con:
+
+```bash
+python3 tools/resx2json.py
+```
+
+## Struttura del database di produzione
+
+In `/mnt/project-files/analisi/db/` (fuori dal repository): schema, chiavi esterne, menu/ricerche e codice delle stored procedure.

@@ -1,0 +1,61 @@
+<section class="pagina">
+  <header class="testata">
+    <div>
+      <p class="briciole">
+        <a routerLink="/anagrafiche">{{ 'anag.titolo' | t }}</a> ›
+        <a [routerLink]="['/anagrafiche', codice()]">{{ titolo() }}</a>
+      </p>
+      <h1>{{ (nuovo() ? 'anag.nuovo' : 'anag.scheda') | t: titolo() }}</h1>
+    </div>
+  </header>
+
+  @if (errore(); as e) {
+    <div class="alert" role="alert">{{ e | t }}</div>
+  }
+
+  @if (definizione(); as d) {
+    <form class="riquadro scheda" (ngSubmit)="salva()">
+      <fieldset [disabled]="!modificabile()">
+        @for (c of d.campi; track c.nome) {
+          @if (c.tipo === 'SiNo') {
+            <label class="casella">
+              <input type="checkbox" [id]="'campo-' + c.nome" [name]="c.nome" [(ngModel)]="valori[c.nome]" />
+              {{ c.etichetta | t }}
+            </label>
+          } @else {
+            <label>
+              <span>{{ c.etichetta | t }}@if (c.obbligatorio) {<b class="obbl" aria-hidden="true"> *</b>}</span>
+              @if (c.tipo === 'Riferimento') {
+                <select [id]="'campo-' + c.nome" [name]="c.nome" [(ngModel)]="valori[c.nome]" [required]="c.obbligatorio">
+                  <option [ngValue]="null">—</option>
+                  @for (o of opzioni()[c.nome] ?? []; track o.id) {
+                    <option [ngValue]="o.id">{{ o.nome }}</option>
+                  }
+                </select>
+              } @else {
+                <input
+                  [id]="'campo-' + c.nome"
+                  [type]="tipoInput(c)"
+                  [name]="c.nome"
+                  [(ngModel)]="valori[c.nome]"
+                  [required]="c.obbligatorio"
+                  [attr.maxlength]="c.lunghezza"
+                  [attr.step]="c.tipo === 'Decimale' ? '0.01' : null"
+                />
+              }
+            </label>
+          }
+        }
+      </fieldset>
+
+      <div class="azioni">
+        <a class="secondario" [routerLink]="['/anagrafiche', codice()]">{{ 'ltl_Indietro' | t }}</a>
+        @if (modificabile()) {
+          <button type="submit" [disabled]="salvataggio()">{{ 'ltl_Salva' | t }}</button>
+        }
+      </div>
+    </form>
+  } @else if (!errore()) {
+    <p>{{ 'app.caricamento' | t }}</p>
+  }
+</section>

@@ -67,3 +67,27 @@ CREATE TABLE RuoliFunzioni (IDRuolo int, IDFunzione int, Visualizza bit, Modific
 GO
 CREATE TABLE UtentiCommittenti (IDUtenteCommittente int IDENTITY PRIMARY KEY, IDUtente int, IDCommittente int, IDRuolo int);
 GO
+
+-- Anagrafiche (solo le colonne usate dal catalogo, più quelle di servizio).
+CREATE TABLE TipiRifiuti (IDTipoRifiuto int IDENTITY PRIMARY KEY, CodiceRifiuto nvarchar(50), DescrizioneRifiuto nvarchar(500),
+    Pericoloso bit NULL, Ordine int NULL, VisibileDaCLO bit NULL);
+GO
+CREATE TABLE MarcheVeicoli (IDMarcaVeicolo int IDENTITY PRIMARY KEY, Marca nvarchar(100), DataOperazione datetime NULL, IDUtenteOperatore int NULL);
+GO
+CREATE TABLE ModelliVeicoli (IDModelloVeicolo int IDENTITY PRIMARY KEY, IDMarcaVeicolo int, Modello nvarchar(100),
+    DataInserimento datetime NULL, IDUtenteInserimento int NULL, DataOperazione datetime NULL, IDUtenteOperatore int NULL);
+GO
+-- Interventi aperti: versioni ridotte di pRicercaCOAperti e VistaFornitoriPratiche (stesse colonne in uscita).
+CREATE VIEW VistaFornitoriPratiche AS
+SELECT pf.IDDatiDocPratica, pf.DataChiamata, pf.DataArrivo, f.IDTipoFornitore, u.Cognome + ISNULL(' ' + u.Nome, '') AS Nominativo
+FROM CollegamentiPraticheFornitori pf
+INNER JOIN Fornitori f ON pf.IDFornitore = f.IDFornitore
+INNER JOIN Utenti u ON f.IDUtente = u.IDUtente
+WHERE pf.DataCancellazione IS NULL;
+GO
+CREATE PROCEDURE pRicercaCOAperti AS
+SELECT 1 AS ID WHERE 1 = 0;
+SELECT dd.IDDatiDocumento AS ID, dd.Numero, dd.DataCreazione, 'Câmara' AS Gestore, 'Lisboa' AS Comune, '' AS Circoscrizione,
+    'Aberto' AS Stato, 2 AS QtaVeicoli, 3 AS [Qtà Foto], 'Derrame' AS [Tipo Intervento]
+FROM DatiDocumenti dd ORDER BY dd.IDDatiDocumento DESC;
+GO

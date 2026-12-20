@@ -9,6 +9,10 @@ using SA.Infrastructure.Auth;
 using SA.Infrastructure.Data;
 using SA.Application.Funzioni;
 using SA.Infrastructure.Funzioni;
+using SA.Application.Anagrafiche;
+using SA.Infrastructure.Anagrafiche;
+using SA.Application.InterventiAperti;
+using SA.Infrastructure.InterventiAperti;
 using SA.Application.Interventi;
 using SA.Infrastructure.Interventi;
 
@@ -25,6 +29,8 @@ public static class DependencyInjection
         services.AddScoped<ICentraleOperativaRepository, SqlCentraleOperativaRepository>();
         services.AddMemoryCache();
         services.AddScoped<IFunzioniRepository, SqlFunzioniRepository>();
+        services.AddScoped<IAnagraficheRepository, SqlAnagraficheRepository>();
+        services.AddScoped<IInterventiApertiRepository, SqlInterventiApertiRepository>();
 
         var allegati = configuration.GetSection(AllegatiOptions.Section).Get<AllegatiOptions>() ?? new AllegatiOptions();
         services.AddSingleton(allegati);

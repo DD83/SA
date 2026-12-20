@@ -54,6 +54,9 @@ public sealed class FunzioniService(IFunzioniRepository repo)
             ["welcome.aspx"] = "/",
             ["default.aspx"] = "/",
             ["CentraleOperativa.aspx"] = "/centrale-operativa",
+            // Nel menu di produzione la Centrale è CentraleOperativa1.aspx (Pratiche aperte/chiuse).
+            ["CentraleOperativa1.aspx"] = "/centrale-operativa",
+            ["COInterventiAperti.aspx"] = "/interventi-aperti",
         };
 
     public static string? NomePagina(string? linkUrl)
@@ -67,8 +70,18 @@ public sealed class FunzioniService(IFunzioniRepository repo)
         return s.Length == 0 ? null : s;
     }
 
+    /// <summary>
+    /// Funzioni che nel vecchio sito aprono una pagina generica (es. Ricerche/ListeDinamiche.aspx?CodFun=...):
+    /// si riconoscono dal codice funzione. Le anagrafiche riscritte si aggiungono da sole.
+    /// </summary>
+    public static readonly IReadOnlyDictionary<string, string> FunzioniMigrate =
+        Anagrafiche.CatalogoAnagrafiche.Tutte.ToDictionary(d => d.CodiceFunzione, d => "/anagrafiche/" + d.Codice, StringComparer.OrdinalIgnoreCase);
+
     public static string? Percorso(string? pagina) =>
         pagina is not null && PagineMigrate.TryGetValue(pagina, out var p) ? p : null;
+
+    public static string? Percorso(FunzioneUtente f) =>
+        FunzioniMigrate.TryGetValue(f.Codice, out var p) ? p : Percorso(f.Pagina);
 
     public async Task<MenuUtente> MenuAsync(int idUtente, int idCommittente, CancellationToken ct = default)
     {
@@ -79,7 +92,7 @@ public sealed class FunzioniService(IFunzioniRepository repo)
         IEnumerable<FunzioneUtente> Ordina(IEnumerable<FunzioneUtente> l) => l.OrderBy(f => f.Ordine ?? int.MaxValue).ThenBy(f => f.Nome);
 
         VoceMenu Voce(FunzioneUtente f, bool conFigli) => new(
-            f.Codice, f.Nome.Trim(), f.Descrizione?.Trim(), f.Pagina, Percorso(f.Pagina),
+            f.Codice, f.Nome.Trim(), f.Descrizione?.Trim(), f.Pagina, Percorso(f),
             conFigli ? Ordina(figli[f.Id]).Select(c => Voce(c, false)).ToList() : []);
 
         // Barra in alto del vecchio sito: figli della funzione "Menu" con Visibile=1; box a sinistra: i loro figli.
@@ -87,8 +100,21 @@ public sealed class FunzioniService(IFunzioniRepository repo)
             ? Ordina(figli[radice].Where(f => f.Visibile)).Select(f => Voce(f, true)).ToList()
             : [];
 
-        var percorsi = visibili.Select(f => Percorso(f.Pagina)).OfType<string>().Distinct().Order().ToList();
+        var percorsi = visibili.Select(Percorso).OfType<string>().Distinct().Order().ToList();
         return new MenuUtente(voci, percorsi);
+    }
+
+    /// <summary>
+    /// Permessi su una funzione per codice (CodFun), come FunzioneController.getOggetto.
+    /// Inserisci/Modifica valgono anche se concessi su una funzione figlia (la pagina di modifica dell'elenco).
+    /// </summary>
+    public async Task<Anagrafiche.PermessiAnagrafica> PermessiFunzioneAsync(int idUtente, int idCommittente, string codice, CancellationToken ct = default)
+    {
+        var permessi = await repo.PerUtenteAsync(idUtente, idCommittente, ct);
+        var f = permessi.Funzioni.FirstOrDefault(x => string.Equals(x.Codice, codice, StringComparison.OrdinalIgnoreCase));
+        if (f is null || !f.Visualizza) return new(false, false, false);
+        var figlie = permessi.Funzioni.Where(x => x.IdPadre == f.Id).ToList();
+        return new(true, f.Inserisci || figlie.Any(x => x.Inserisci), f.Modifica || figlie.Any(x => x.Modifica));
     }
 
     /// <summary>Come PaginaBase del vecchio sito: si può aprire una pagina se una funzione che la punta ha Visualizza.</summary>

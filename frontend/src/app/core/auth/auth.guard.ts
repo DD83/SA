@@ -20,3 +20,11 @@ export const paginaGuard =
       .puo(percorso)
       .pipe(map((ok) => (ok ? true : router.createUrlTree(['/']))));
   };
+
+/** Anagrafiche: si aprono se il menu del vecchio sito dà "Visualizza" sulla funzione dell'elenco. */
+export const anagraficaGuard: CanActivateFn = (route) => {
+  const router = inject(Router);
+  return inject(MenuService)
+    .puo('/anagrafiche/' + route.paramMap.get('codice'))
+    .pipe(map((ok) => (ok ? true : router.createUrlTree(['/anagrafiche']))));
+};

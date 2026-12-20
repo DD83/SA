@@ -42,7 +42,9 @@ builder.Services.AddAuthorization(o =>
 {
     // Permessi per pagina come nel vecchio sito (Funzioni/RuoliFunzioni), non per ruolo fisso.
     o.AddPolicy(Policies.CentraleOperativa, p => p.RequireAuthenticatedUser()
-        .AddRequirements(new PaginaLegacyRequirement("CentraleOperativa.aspx")));
+        .AddRequirements(new PaginaLegacyRequirement("CentraleOperativa.aspx", "CentraleOperativa1.aspx")));
+    o.AddPolicy(Policies.InterventiAperti, p => p.RequireAuthenticatedUser()
+        .AddRequirements(new PaginaLegacyRequirement("COInterventiAperti.aspx")));
 });
 builder.Services.AddScoped<Microsoft.AspNetCore.Authorization.IAuthorizationHandler, PaginaLegacyHandler>();
 

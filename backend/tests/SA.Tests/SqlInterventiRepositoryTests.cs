@@ -181,6 +181,61 @@ public sealed class SqlInterventiRepositoryTests : IAsyncLifetime
         var menu = await servizio.MenuAsync(10, 1);
         Assert.Equal("Centrale Operativa", Assert.Single(Assert.Single(menu.Voci).Voci).Nome);
     }
+
+    [SkippableSqlFact]
+    public async Task Anagrafiche_su_sql_server()
+    {
+        var cache = new Microsoft.Extensions.Caching.Memory.MemoryCache(new Microsoft.Extensions.Caching.Memory.MemoryCacheOptions());
+        var repo = new SA.Infrastructure.Anagrafiche.SqlAnagraficheRepository(new Factory(_cs), cache);
+        var marche = SA.Application.Anagrafiche.CatalogoAnagrafiche.Trova("marche-veicoli")!;
+        var modelli = SA.Application.Anagrafiche.CatalogoAnagrafiche.Trova("modelli-veicoli")!;
+        var rifiuti = SA.Application.Anagrafiche.CatalogoAnagrafiche.Trova("tipi-rifiuto")!;
+        var ora = new DateTime(2026, 12, 20, 22, 0, 0);
+        static SA.Application.Anagrafiche.ValoriDb V(params (string, object?)[] v) => new(v.ToDictionary(x => x.Item1, x => x.Item2));
+
+        var fiat = await repo.InserisciAsync(marche, V(("Marca", "Fiat")), 7, ora, default);
+        await repo.InserisciAsync(marche, V(("Marca", "Alfa_Romeo")), 7, ora, default);
+        var panda = await repo.InserisciAsync(modelli, V(("IDMarcaVeicolo", fiat), ("Modello", "Panda")), 7, ora, default);
+        await repo.InserisciAsync(rifiuti, V(("CodiceRifiuto", "B"), ("DescrizioneRifiuto", "Olio"), ("Pericoloso", true), ("Ordine", 2), ("VisibileDaCLO", null)), 7, ora, default);
+        await repo.InserisciAsync(rifiuti, V(("CodiceRifiuto", "A"), ("DescrizioneRifiuto", "Vetro 100%"), ("Pericoloso", false), ("Ordine", 1), ("VisibileDaCLO", true)), 7, ora, default);
+
+        // Colonne di servizio scritte solo dove esistono
+        await using (var c = new SqlConnection(_cs))
+        {
+            var m = await c.QuerySingleAsync("SELECT IDUtenteInserimento, DataOperazione FROM ModelliVeicoli WHERE IDModelloVeicolo = @panda", new { panda });
+            Assert.Equal(7, (int)m.IDUtenteInserimento);
+            Assert.Equal(ora, (DateTime)m.DataOperazione);
+        }
+
+        var elenco = await repo.CercaAsync(rifiuti, null, 1, 50, default);
+        Assert.Equal(2, elenco.Totale);
+        Assert.Equal("A", elenco.Righe[0]["codice"]);   // ordinati per Ordine
+        Assert.Equal(1, (await repo.CercaAsync(rifiuti, "100%", 1, 50, default)).Totale);   // % cercato come testo
+        Assert.Equal(1, (await repo.CercaAsync(marche, "_", 1, 50, default)).Totale);
+        Assert.Single((await repo.CercaAsync(rifiuti, null, 2, 1, default)).Righe);
+
+        var letto = await repo.LeggiAsync(modelli, panda, default);
+        Assert.Equal("Fiat", letto!["marcaNome"]);
+        Assert.Null(await repo.LeggiAsync(modelli, 12345, default));
+
+        Assert.True(await repo.AggiornaAsync(marche, fiat, V(("Marca", "FIAT")), 8, ora.AddHours(1), default));
+        Assert.False(await repo.AggiornaAsync(marche, 12345, V(("Marca", "X")), 8, ora, default));
+        Assert.Equal(["Alfa_Romeo", "FIAT"], (await repo.OpzioniAsync(marche, default)).Select(o => o.Nome));
+        Assert.True(await repo.EsisteAsync(marche, fiat, default));
+    }
+
+    [SkippableSqlFact]
+    public async Task Interventi_aperti_su_sql_server()
+    {
+        var repo = new SA.Infrastructure.InterventiAperti.SqlInterventiApertiRepository(new Factory(_cs));
+        var aperti = await repo.ApertiAsync(default);
+        var p = Assert.Single(aperti);
+        Assert.Equal(900, p.Id);
+        Assert.Equal(3, p.QtaFoto);
+        Assert.Equal("Derrame", p.TipoIntervento);
+        var clo = await repo.CloAsync([900], default);
+        Assert.Equal("Rossi Mario", Assert.Single(clo).Nominativo);
+    }
 }
 
 public sealed class SkippableSqlFactAttribute : FactAttribute

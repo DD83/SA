@@ -8,14 +8,20 @@ namespace SA.Api.Auth;
 /// Permesso come nel vecchio sito: l'utente deve avere "Visualizza" su una funzione
 /// (Funzioni/RuoliFunzioni) che punta alla pagina indicata.
 /// </summary>
-public sealed record PaginaLegacyRequirement(string Pagina) : IAuthorizationRequirement;
+public sealed record PaginaLegacyRequirement(params string[] Pagine) : IAuthorizationRequirement;
 
 public sealed class PaginaLegacyHandler(FunzioniService funzioni) : AuthorizationHandler<PaginaLegacyRequirement>
 {
     protected override async Task HandleRequirementAsync(AuthorizationHandlerContext context, PaginaLegacyRequirement requirement)
     {
         if (context.User.Identity?.IsAuthenticated != true) return;
-        if (await funzioni.PuoVisualizzareAsync(context.User.IdUtente(), context.User.IdCommittente(), requirement.Pagina))
-            context.Succeed(requirement);
+        foreach (var pagina in requirement.Pagine)
+        {
+            if (await funzioni.PuoVisualizzareAsync(context.User.IdUtente(), context.User.IdCommittente(), pagina))
+            {
+                context.Succeed(requirement);
+                return;
+            }
+        }
     }
 }

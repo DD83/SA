@@ -12,4 +12,8 @@ public static class EsitoHttp
         TipoErrore.NonAutorizzato => c.Problem(statusCode: StatusCodes.Status403Forbidden, title: esito.Messaggio),
         _ => c.Problem(statusCode: StatusCodes.Status422UnprocessableEntity, title: esito.Messaggio),
     };
+
+    public static ActionResult<T> ToHttp<T>(this ControllerBase c, Esito<T> esito) => esito.Errore is null
+        ? c.Ok(esito.Valore)
+        : (ActionResult)c.ToHttp(esito.SenzaValore());
 }

@@ -5,6 +5,8 @@ using SA.Application.CentraleOperativa;
 using SA.Application.Common;
 using SA.Application.Interventi;
 using SA.Application.Funzioni;
+using SA.Application.Anagrafiche;
+using SA.Application.InterventiAperti;
 
 namespace SA.Application;
 
@@ -17,6 +19,8 @@ public static class DependencyInjection
         services.AddScoped<AllegatiService>();
         services.AddScoped<CentraleOperativaService>();
         services.AddScoped<FunzioniService>();
+        services.AddScoped<AnagraficheService>();
+        services.AddScoped<InterventiApertiService>();
         return services;
     }
 }

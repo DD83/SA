@@ -1,0 +1,78 @@
+<section class="pagina">
+  <header class="testata">
+    <div>
+      <h1>{{ 'ltl_InterventiAperti' | t }}</h1>
+      @if (ultimoAggiornamento(); as u) {
+        <p class="sotto">{{ 'interventi.ultimi5giorni' | t }} · {{ 'centrale.aggiornato' | t: (u | data: 'HH:mm:ss') }}</p>
+      }
+    </div>
+    <div class="comandi">
+      <label class="casella"><input type="checkbox" [(ngModel)]="autoAggiornamento" /> {{ 'interventi.auto' | t }}</label>
+      <button type="button" (click)="carica()">{{ 'ltl_Cerca' | t }}</button>
+    </div>
+  </header>
+
+  @if (errore()) {
+    <div class="alert" role="alert">{{ 'app.erroreCaricamento' | t }}</div>
+  }
+
+  @if (interventi(); as lista) {
+    <p class="conteggio">{{ 'app.trovati' | t: lista.length }}</p>
+    @for (g of gruppi(); track g.tipo) {
+      <div class="riquadro">
+        <h2>{{ g.tipo }}</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>{{ 'ltl_NumeroSinistro' | t }}</th>
+              <th>{{ 'centrale.creataIl' | t }}</th>
+              <th>{{ 'ltl_Gestore' | t }}</th>
+              <th>{{ 'ltl_Comune' | t }}</th>
+              <th>{{ 'ltl_Stato' | t }}</th>
+              <th class="num">{{ 'ltl_Veicoli' | t }}</th>
+              <th class="num">{{ 'interventi.foto' | t }}</th>
+              <th>CLO</th>
+              <th>{{ 'ltl_Chiamata' | t }}</th>
+              <th>{{ 'ltl_Arrivo' | t }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (i of g.righe; track i.id) {
+              <tr>
+                <td><strong>{{ i.numero }}</strong></td>
+                <td>{{ i.dataCreazione | data: 'dd/MM HH:mm' }}</td>
+                <td>{{ i.gestore }}</td>
+                <td>{{ i.comune }}@if (i.circoscrizione) { · {{ i.circoscrizione }} }</td>
+                <td>{{ i.stato }}</td>
+                <td class="num">{{ i.qtaVeicoli }}</td>
+                <td class="num">{{ i.qtaFoto }}</td>
+                <td class="clo">
+                  @for (c of i.clo; track $index) {
+                    <div [class.ritardo]="c.inRitardo">{{ c.nominativo }}</div>
+                  } @empty {
+                    —
+                  }
+                </td>
+                <td class="clo">
+                  @for (c of i.clo; track $index) {
+                    <div [class.ritardo]="c.inRitardo">{{ c.dataChiamata | data: 'HH:mm:ss' }}</div>
+                  }
+                </td>
+                <td class="clo">
+                  @for (c of i.clo; track $index) {
+                    <div>{{ c.dataArrivo | data: 'HH:mm:ss' }}&nbsp;</div>
+                  }
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    } @empty {
+      <div class="riquadro vuoto">{{ 'app.nessunRisultato' | t }}</div>
+    }
+    <p class="legenda"><span class="pallino"></span> {{ 'centrale.legenda' | t }}</p>
+  } @else if (!errore()) {
+    <p>{{ 'app.caricamento' | t }}</p>
+  }
+</section>

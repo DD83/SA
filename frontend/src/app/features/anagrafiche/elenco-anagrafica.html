@@ -1,0 +1,76 @@
+<section class="pagina">
+  <header class="testata">
+    <div>
+      <p class="briciole"><a routerLink="/anagrafiche">{{ 'anag.titolo' | t }}</a></p>
+      <h1>{{ (definizione()?.titolo ?? '') | t }}</h1>
+    </div>
+    @if (definizione()?.permessi?.inserisci) {
+      <a class="pulsante" [routerLink]="['/anagrafiche', codice(), 'nuovo']">+ {{ 'ltl_AggiungiNuovo' | t }}</a>
+    }
+  </header>
+
+  <form class="ricerca" (ngSubmit)="cerca(1)">
+    <input name="testo" [(ngModel)]="testo" [placeholder]="'ltl_Cerca' | t" [attr.aria-label]="'ltl_Cerca' | t" />
+    <button type="submit">{{ 'ltl_Cerca' | t }}</button>
+  </form>
+
+  @if (errore(); as e) {
+    <div class="alert" role="alert">{{ e | t }}</div>
+  }
+
+  <div class="riquadro">
+    <table>
+      <thead>
+        <tr>
+          @for (c of colonne(); track c.nome) {
+            <th [class.num]="c.tipo === 'Intero' || c.tipo === 'Decimale'">{{ c.etichetta | t }}</th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @for (r of pagina()?.righe ?? []; track r.id) {
+          <tr tabindex="0" (click)="apri(r)" (keydown.enter)="apri(r)">
+            @for (c of colonne(); track c.nome) {
+              @switch (c.tipo) {
+                @case ('SiNo') {
+                  <td>{{ valore(r, c) ? '✓' : '' }}</td>
+                }
+                @case ('Data') {
+                  <td>{{ $any(valore(r, c)) | data: 'dd/MM/yyyy' }}</td>
+                }
+                @case ('Intero') {
+                  <td class="num">{{ valore(r, c) }}</td>
+                }
+                @case ('Decimale') {
+                  <td class="num">{{ valore(r, c) }}</td>
+                }
+                @default {
+                  <td>{{ valore(r, c) }}</td>
+                }
+              }
+            }
+          </tr>
+        } @empty {
+          <tr>
+            <td [attr.colspan]="colonne().length || 1" class="vuoto">
+              {{ (caricamento() || !pagina() ? 'app.caricamento' : 'app.nessunRisultato') | t }}
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  @if (pagina(); as p) {
+    <footer class="piede">
+      <span>{{ 'app.trovati' | t: p.totale }}</span>
+      @if (pagine() > 1) {
+        <span class="paginazione">
+          <button type="button" [disabled]="p.pagina <= 1" (click)="cerca(p.pagina - 1)">‹</button>
+          {{ p.pagina }} / {{ pagine() }}
+          <button type="button" [disabled]="p.pagina >= pagine()" (click)="cerca(p.pagina + 1)">›</button>
+        </span>
+      }
+    </footer>
+  }
+</section>

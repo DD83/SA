@@ -25,7 +25,7 @@
 
     <select class="lingua" [value]="i18n.lingua()" (change)="cambiaLingua($event)" [attr.aria-label]="'app.lingua' | t">
       @for (l of lingue; track l.codice) {
-        <option [value]="l.codice">{{ l.nome }}</option>
+        <option [value]="l.codice" [selected]="l.codice === i18n.lingua()">{{ l.nome }}</option>
       }
     </select>
   </form>
