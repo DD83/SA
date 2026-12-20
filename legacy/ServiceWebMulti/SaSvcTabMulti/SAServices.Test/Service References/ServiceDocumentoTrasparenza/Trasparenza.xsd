@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/SAServices.Entity.Model.ComponentiDocumenti" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/SAServices.Entity.Model.ComponentiDocumenti" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="http://localhost/SAServices/Svc/Trasparenza.svc?xsd=xsd8" namespace="http://schemas.datacontract.org/2004/07/SAServices.Entity.Model.Anagrafica" />
+  <xs:import schemaLocation="http://localhost/SAServices/Svc/Trasparenza.svc?xsd=xsd5" namespace="http://schemas.datacontract.org/2004/07/SAServices.Entity.Base" />
+  <xs:complexType name="ArrayOfVeicoloTrasparenza">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="VeicoloTrasparenza" nillable="true" type="tns:VeicoloTrasparenza" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfVeicoloTrasparenza" nillable="true" type="tns:ArrayOfVeicoloTrasparenza" />
+  <xs:complexType name="VeicoloTrasparenza">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q1="http://schemas.datacontract.org/2004/07/SAServices.Entity.Base" base="q1:EntityBase">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="AirBagEsplosi" nillable="true" type="xs:boolean" />
+          <xs:element minOccurs="0" name="Ciclomotore" nillable="true" type="xs:boolean" />
+          <xs:element minOccurs="0" name="IDDatiDocumento" nillable="true" type="xs:int" />
+          <xs:element minOccurs="0" name="ListaElementiDanneggiati" nillable="true" type="tns:ArrayOfElementoDanneggiato" />
+          <xs:element minOccurs="0" name="NumeroOccupanti" nillable="true" type="xs:int" />
+          <xs:element minOccurs="0" name="NumeroOccupantiRichiesto" nillable="true" type="xs:boolean" />
+          <xs:element minOccurs="0" name="NumeroOccupantiVerificato" nillable="true" type="xs:boolean" />
+          <xs:element minOccurs="0" name="NumeroTestimoni" nillable="true" type="xs:int" />
+          <xs:element minOccurs="0" name="NumeroTestimoniRichiesto" nillable="true" type="xs:boolean" />
+          <xs:element minOccurs="0" name="NumeroTestimoniVerificato" nillable="true" type="xs:boolean" />
+          <xs:element minOccurs="0" name="Protocollo" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="TrasportoCarroattrezzi" nillable="true" type="xs:boolean" />
+          <xs:element xmlns:q2="http://schemas.datacontract.org/2004/07/SAServices.Entity.Model.Anagrafica" minOccurs="0" name="Veicolo" nillable="true" type="q2:Veicolo" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="VeicoloTrasparenza" nillable="true" type="tns:VeicoloTrasparenza" />
+  <xs:complexType name="ArrayOfElementoDanneggiato">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="ElementoDanneggiato" nillable="true" type="tns:ElementoDanneggiato" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfElementoDanneggiato" nillable="true" type="tns:ArrayOfElementoDanneggiato" />
+  <xs:complexType name="ElementoDanneggiato">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q3="http://schemas.datacontract.org/2004/07/SAServices.Entity.Base" base="q3:EntityBase">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="CodiceElemento" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="GradoDanno" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="IDVeicoloTrasparenza" nillable="true" type="xs:int" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="ElementoDanneggiato" nillable="true" type="tns:ElementoDanneggiato" />
+</xs:schema>

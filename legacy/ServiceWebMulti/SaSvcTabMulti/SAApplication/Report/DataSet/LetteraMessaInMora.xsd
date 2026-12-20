@@ -1,0 +1,60 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="LetteraMessaInMora" targetNamespace="http://tempuri.org/LetteraMessaInMora.xsd" xmlns:mstns="http://tempuri.org/LetteraMessaInMora.xsd" xmlns="http://tempuri.org/LetteraMessaInMora.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections />
+        <Tables />
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="LetteraMessaInMora" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:Generator_UserDSName="LetteraMessaInMora" msprop:Generator_DataSetName="LetteraMessaInMora">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+		  <xs:element name="LetteraMessaInMora">
+			  <xs:complexType>
+				  <xs:sequence>
+
+                      
+                      <xs:element name="Assicurazione" type="xs:string" minOccurs="0" />
+					  <xs:element name="IndirizzoAssicurazione" type="xs:string" minOccurs="0" />
+					  <xs:element name="CapAssicurazione" type="xs:string" minOccurs="0" />
+					  <xs:element name="ComuneAssicurazione" type="xs:string" minOccurs="0" />
+					  <xs:element name="ProvinciaAssicurazione" type="xs:string" minOccurs="0" />
+                      <xs:element name="IndirizzoPecAssicurazione" type="xs:string" minOccurs="0" />
+                      
+                      <xs:element name="Marca" type="xs:string" minOccurs="0" />
+                      <xs:element name="Modello" type="xs:string" minOccurs="0" />
+                      <xs:element name="Targa" type="xs:string" minOccurs="0" />
+                      <xs:element name="NumeroPolizza" type="xs:string" minOccurs="0" />
+                      
+                      <xs:element name="EnteGestore" type="xs:string" minOccurs="0" />
+                      <xs:element name="IndirizzoEnteGestore" type="xs:string" minOccurs="0" />
+                      <xs:element name="CapEnteGestore" type="xs:string" minOccurs="0" />
+                      <xs:element name="ComuneEnteGestore" type="xs:string" minOccurs="0" />
+                      <xs:element name="ProvinciaEnteGestore" type="xs:string" minOccurs="0" />
+                      <xs:element name="IndirizzoPecEnteGestore" type="xs:string" minOccurs="0" />
+                      <xs:element name="ReferentePecEnteGestore" type="xs:string" minOccurs="0" />
+
+                      <xs:element name="NumeroPratica" type="xs:string" minOccurs="0" />
+                      <xs:element name="DataSinistro" type="xs:dateTime" minOccurs="0" />
+                      <xs:element name="ComuneIncidente" type="xs:string" minOccurs="0" />
+                      <xs:element name="IndirizzoIncidente" type="xs:string" minOccurs="0" />
+                      <xs:element name="OggettoLettera" type="xs:string" minOccurs="0" />
+                      <xs:element name="TestoLettera" type="xs:string" minOccurs="0" />
+                      
+                  </xs:sequence>
+			  </xs:complexType>
+		  </xs:element>
+          <xs:element name="Allegati">
+              <xs:complexType>
+                  <xs:sequence>
+                      <xs:element name="Allegato" type="xs:base64Binary" minOccurs="0" />
+                  </xs:sequence>
+              </xs:complexType>
+          </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

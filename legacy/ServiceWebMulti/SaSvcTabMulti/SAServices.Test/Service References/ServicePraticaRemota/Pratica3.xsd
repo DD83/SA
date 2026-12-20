@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/SAServices.Entity.Model.Documenti" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/SAServices.Entity.Model.Documenti" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="http://2.228.12.74:82/svc/Pratica.svc?xsd=xsd7" namespace="http://schemas.datacontract.org/2004/07/SAServices.Entity.Model.Anagrafica" />
+  <xs:import schemaLocation="http://2.228.12.74:82/svc/Pratica.svc?xsd=xsd5" namespace="http://schemas.datacontract.org/2004/07/SAServices.Entity.Base" />
+  <xs:complexType name="Pratica">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q1="http://schemas.datacontract.org/2004/07/SAServices.Entity.Base" base="q1:EntityBase">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="DescrizioneIncidente" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="DirezioneAutostrada" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="Dm460" nillable="true" type="xs:decimal" />
+          <xs:element minOccurs="0" name="IdCircoscrizione" nillable="true" type="xs:int" />
+          <xs:element minOccurs="0" name="IdComune" nillable="true" type="xs:int" />
+          <xs:element minOccurs="0" name="IdCorpoChiamante" nillable="true" type="xs:int" />
+          <xs:element minOccurs="0" name="IdTipoStrada" nillable="true" type="xs:int" />
+          <xs:element minOccurs="0" name="IncidenteConFeriti" nillable="true" type="xs:boolean" />
+          <xs:element minOccurs="0" name="IncidenteMortale" nillable="true" type="xs:boolean" />
+          <xs:element minOccurs="0" name="Indirizzo" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="KmAutostrada" nillable="true" type="xs:decimal" />
+          <xs:element xmlns:q2="http://schemas.datacontract.org/2004/07/SAServices.Entity.Model.Anagrafica" minOccurs="0" name="ListaCLO" nillable="true" type="q2:ArrayOfCentroLogisticoOperativo" />
+          <xs:element xmlns:q3="http://schemas.datacontract.org/2004/07/SAServices.Entity.Model.Anagrafica" minOccurs="0" name="ListaVeicoli" nillable="true" type="q3:ArrayOfVeicolo" />
+          <xs:element minOccurs="0" name="MlStriscia" nillable="true" type="xs:decimal" />
+          <xs:element minOccurs="0" name="MqChiazza" nillable="true" type="xs:decimal" />
+          <xs:element minOccurs="0" name="MqDetriti" nillable="true" type="xs:decimal" />
+          <xs:element minOccurs="0" name="NomeAutostrada" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="Pratica" nillable="true" type="tns:Pratica" />
+</xs:schema>

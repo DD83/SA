@@ -1,0 +1,38 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="LettereRC" targetNamespace="http://tempuri.org/LettereRC.xsd" xmlns:mstns="http://tempuri.org/LettereRC.xsd" xmlns="http://tempuri.org/LettereRC.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections />
+        <Tables />
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="LettereRC" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:Generator_UserDSName="LettereRC" msprop:Generator_DataSetName="LettereRC">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+		  <xs:element name="LetteraRC">
+			  <xs:complexType>
+				  <xs:sequence>
+					  <xs:element name="Assicurazione" type="xs:string" minOccurs="0" />
+					  <xs:element name="Indirizzo" type="xs:string" minOccurs="0" />
+					  <xs:element name="Cap" type="xs:string" minOccurs="0" />
+					  <xs:element name="Comune" type="xs:string" minOccurs="0" />
+					  <xs:element name="Provincia" type="xs:string" minOccurs="0" />
+                      <xs:element name="Marca" type="xs:string" minOccurs="0" />
+                      <xs:element name="Modello" type="xs:string" minOccurs="0" />
+                      <xs:element name="Targa" type="xs:string" minOccurs="0" />
+                      <xs:element name="Telaio" type="xs:string" minOccurs="0" />
+                      <xs:element name="NumeroPolizza" type="xs:string" minOccurs="0" />
+                      <xs:element name="NumeroSinistro" type="xs:string" minOccurs="0" />
+                      <xs:element name="ResponsabileCivile" type="xs:string" minOccurs="0" />
+                      <xs:element name="PercentualeResponsabilità" type="xs:decimal" minOccurs="0" />
+                      <xs:element name="DataInvioLetteraRC" type="xs:date" minOccurs="0" />
+                  </xs:sequence>
+			  </xs:complexType>
+		  </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

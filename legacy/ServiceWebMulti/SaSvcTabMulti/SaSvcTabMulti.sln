@@ -1,0 +1,83 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 2012
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MultiPartParser", "MultiPartParser\MultiPartParser.csproj", "{FB01EE2C-5B96-41A3-A3E9-2BF5102BA9B3}"
+EndProject
+Project("{F184B08F-C81C-45F6-A57F-5ABD9991F28F}") = "SAServices.Entity", "SAServices.Entity\SAServices.Entity.vbproj", "{F28F5775-C6A1-4679-827B-4E6C3BD199FB}"
+EndProject
+Project("{F184B08F-C81C-45F6-A57F-5ABD9991F28F}") = "SAServices.Host", "SAServices.Host\SAServices.Host.vbproj", "{667DD6D2-F9FA-44D2-A980-CF3F101C5AAD}"
+EndProject
+Project("{F184B08F-C81C-45F6-A57F-5ABD9991F28F}") = "SAServices.ServiceEntity", "SAServices.ServiceEntity\SAServices.ServiceEntity.vbproj", "{E70F5F8E-56E5-44C2-B035-DC04CEB1B2AA}"
+EndProject
+Project("{F184B08F-C81C-45F6-A57F-5ABD9991F28F}") = "SAServices.ServiceInterface", "SAServices.ServiceInterface\SAServices.ServiceInterface.vbproj", "{9ABE8FBE-7D05-4D43-A5B1-99A814F8906A}"
+EndProject
+Project("{F184B08F-C81C-45F6-A57F-5ABD9991F28F}") = "SAServices.ServiceManager", "SAServices.ServiceManager\SAServices.ServiceManager.vbproj", "{DBE0DE76-66BF-4ECB-910A-30990B77F18F}"
+EndProject
+Project("{F184B08F-C81C-45F6-A57F-5ABD9991F28F}") = "SAApplication", "..\SAWebMulti\SAApplication\SAApplication.vbproj", "{21957954-89F8-46FA-A3D7-3FD53B42225D}"
+EndProject
+Global
+	GlobalSection(TeamFoundationVersionControl) = preSolution
+		SccNumberOfProjects = 8
+		SccEnterpriseProvider = {4CA58AB2-18FA-4F8D-95D4-32DDF27D184C}
+		SccTeamFoundationServer = https://saweb.visualstudio.com/defaultcollection
+		SccLocalPath0 = .
+		SccProjectUniqueName1 = MultiPartParser\\MultiPartParser.csproj
+		SccProjectName1 = MultiPartParser
+		SccLocalPath1 = MultiPartParser
+		SccProjectUniqueName2 = SAServices.Entity\\SAServices.Entity.vbproj
+		SccProjectName2 = SAServices.Entity
+		SccLocalPath2 = SAServices.Entity
+		SccProjectUniqueName3 = SAServices.Host\\SAServices.Host.vbproj
+		SccProjectName3 = SAServices.Host
+		SccLocalPath3 = SAServices.Host
+		SccProjectUniqueName4 = SAServices.ServiceEntity\\SAServices.ServiceEntity.vbproj
+		SccProjectName4 = SAServices.ServiceEntity
+		SccLocalPath4 = SAServices.ServiceEntity
+		SccProjectUniqueName5 = SAServices.ServiceInterface\\SAServices.ServiceInterface.vbproj
+		SccProjectName5 = SAServices.ServiceInterface
+		SccLocalPath5 = SAServices.ServiceInterface
+		SccProjectUniqueName6 = SAServices.ServiceManager\\SAServices.ServiceManager.vbproj
+		SccProjectName6 = SAServices.ServiceManager
+		SccLocalPath6 = SAServices.ServiceManager
+		SccProjectUniqueName7 = ..\\SAWebMulti\\SAApplication\\SAApplication.vbproj
+		SccProjectName7 = ../SAWebMulti/SAApplication
+		SccLocalPath7 = ..\\SAWebMulti\\SAApplication
+	EndGlobalSection
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{FB01EE2C-5B96-41A3-A3E9-2BF5102BA9B3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FB01EE2C-5B96-41A3-A3E9-2BF5102BA9B3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FB01EE2C-5B96-41A3-A3E9-2BF5102BA9B3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FB01EE2C-5B96-41A3-A3E9-2BF5102BA9B3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F28F5775-C6A1-4679-827B-4E6C3BD199FB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F28F5775-C6A1-4679-827B-4E6C3BD199FB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F28F5775-C6A1-4679-827B-4E6C3BD199FB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F28F5775-C6A1-4679-827B-4E6C3BD199FB}.Release|Any CPU.Build.0 = Release|Any CPU
+		{667DD6D2-F9FA-44D2-A980-CF3F101C5AAD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{667DD6D2-F9FA-44D2-A980-CF3F101C5AAD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{667DD6D2-F9FA-44D2-A980-CF3F101C5AAD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{667DD6D2-F9FA-44D2-A980-CF3F101C5AAD}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E70F5F8E-56E5-44C2-B035-DC04CEB1B2AA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E70F5F8E-56E5-44C2-B035-DC04CEB1B2AA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E70F5F8E-56E5-44C2-B035-DC04CEB1B2AA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E70F5F8E-56E5-44C2-B035-DC04CEB1B2AA}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9ABE8FBE-7D05-4D43-A5B1-99A814F8906A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9ABE8FBE-7D05-4D43-A5B1-99A814F8906A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9ABE8FBE-7D05-4D43-A5B1-99A814F8906A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9ABE8FBE-7D05-4D43-A5B1-99A814F8906A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DBE0DE76-66BF-4ECB-910A-30990B77F18F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DBE0DE76-66BF-4ECB-910A-30990B77F18F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DBE0DE76-66BF-4ECB-910A-30990B77F18F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DBE0DE76-66BF-4ECB-910A-30990B77F18F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{21957954-89F8-46FA-A3D7-3FD53B42225D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{21957954-89F8-46FA-A3D7-3FD53B42225D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{21957954-89F8-46FA-A3D7-3FD53B42225D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{21957954-89F8-46FA-A3D7-3FD53B42225D}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

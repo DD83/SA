@@ -1,0 +1,75 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="DsCLO" targetNamespace="http://tempuri.org/DsCLO.xsd" xmlns:mstns="http://tempuri.org/DsCLO.xsd" xmlns="http://tempuri.org/DsCLO.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections />
+        <Tables />
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="DsCLO" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:Generator_UserDSName="DsCLO" msprop:Generator_DataSetName="DsCLO">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="Fattura">
+              <xs:complexType>
+                  <xs:sequence>
+                 <xs:element name="IdRataFaornitore" type="xs:int" minOccurs="0" />
+                 <xs:element name="IdUtenteAgente" type="xs:int" minOccurs="0" />
+                 <xs:element name="IdAgCliente" type="xs:int" minOccurs="0" />
+                 <xs:element name="TotFattura" type="xs:decimal" minOccurs="0" />
+                 <xs:element name="ImponibileFattura" type="xs:decimal" minOccurs="0" />
+                 <xs:element name="IVA" type="xs:decimal" minOccurs="0" />
+                 <xs:element name="DataFattura" type="xs:date" minOccurs="0" />
+                 <xs:element name="NumFattura" type="xs:string" minOccurs="0" />
+                 <xs:element name="TipoVeicTariffa" type="xs:string" minOccurs="0" />
+                 <xs:element name="Agenzia" type="xs:string" minOccurs="0" />
+                 <xs:element name="Nominativo" type="xs:string" minOccurs="0" />
+                 <xs:element name="Email" type="xs:string" minOccurs="0" />
+                 <xs:element name="TelefonoFisso" type="xs:string" minOccurs="0" />
+                 <xs:element name="Cellulare" type="xs:string" minOccurs="0" />
+                 <xs:element name="DataNascita" type="xs:date" minOccurs="0" />
+                 <xs:element name="LuogoNascita" type="xs:string" minOccurs="0" />
+                 <xs:element name="LuogoResidenza" type="xs:string" minOccurs="0" />
+                 <xs:element name="IndirizzoResidenza" type="xs:string" minOccurs="0" />
+                 <xs:element name="DataInserimento" type="xs:date" minOccurs="0" />
+                 <xs:element name="CodFiscale" type="xs:string" minOccurs="0" />
+					  <xs:element name="PartitaIVA" type="xs:string" minOccurs="0" />
+					  <xs:element name="DescrizioneFattura" type="xs:string" minOccurs="0" />
+					  <xs:element name="ProvinciaResidenza" type="xs:string" minOccurs="0" />
+                 <xs:element name="idAgVeicolo" type="xs:int" minOccurs="0" />
+                 <xs:element name="idAgTipoVeicTariffe" type="xs:int" minOccurs="0" />
+                 <xs:element name="Targa" type="xs:string" minOccurs="0" />
+                 <xs:element name="Marca" type="xs:string" minOccurs="0" />
+                 <xs:element name="Modello" type="xs:string" minOccurs="0" />
+                 <xs:element name="Scadenza" type="xs:date" minOccurs="0" />
+                    <xs:element name="CAP" type="xs:string" minOccurs="0" />
+                    <xs:element name="DataNotaDiCredito" type="xs:date" minOccurs="0" />
+                    <xs:element name="NumNotaDiCredito" type="xs:string" minOccurs="0" />
+                    <xs:element name="DescrizionePagamento" type="xs:string" minOccurs="0" />
+                  </xs:sequence>
+              </xs:complexType>
+          </xs:element>
+        <xs:element name="Bonifici">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="IDFornitore" type="xs:int" minOccurs="0" />
+              <xs:element name="IDDatiDocumento" type="xs:int" minOccurs="0" />
+              <xs:element name="Nominativo" type="xs:string" minOccurs="0" />
+              <xs:element name="CompetenzaDal" type="xs:date" minOccurs="0" />
+              <xs:element name="CompetenzaAl" type="xs:date" minOccurs="0" />
+              <xs:element name="IBAN" type="xs:string" minOccurs="0" />
+              <xs:element name="IntestazioneCC" type="xs:string" minOccurs="0" />
+              <xs:element name="Maturato" type="xs:decimal" minOccurs="0" />
+              <xs:element name="Attrezzature" type="xs:decimal" minOccurs="0" />
+              <xs:element name="Acconti" type="xs:decimal" minOccurs="0" />
+              <xs:element name="importoBonifico" type="xs:decimal" minOccurs="0" />
+              <xs:element name="databonifico" type="xs:date" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="5874ec54-db11-45b3-afaa-409ae0fdbddf" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings>
+      <CollectionMapping TypeName="System.Collections.Generic.List`1" Category="List" />
+    </CollectionMappings>
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://localhost/SAServices/Svc/Pratica.svc" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="Pratica1.disco" MetadataType="Disco" ID="a6fccd58-3f25-4802-9563-5794b069ce22" SourceId="1" SourceUrl="http://localhost/SAServices/Svc/Pratica.svc?disco" />
+    <MetadataFile FileName="Pratica10.xsd" MetadataType="Schema" ID="ad824d59-8436-4bfe-9d08-71f8ab0b29e2" SourceId="1" SourceUrl="http://localhost/SAServices/Svc/Pratica.svc?xsd=xsd4" />
+    <MetadataFile FileName="Pratica101.xsd" MetadataType="Schema" ID="426d27ed-12ed-41c3-9e2f-9da5ba9f9241" SourceId="1" SourceUrl="http://localhost/SAServices/Svc/Pratica.svc?xsd=xsd6" />
+    <MetadataFile FileName="Pratica102.xsd" MetadataType="Schema" ID="7df92b04-9521-4e2a-b014-64d47e0ac2f5" SourceId="1" SourceUrl="http://localhost/SAServices/Svc/Pratica.svc?xsd=xsd9" />
+    <MetadataFile FileName="Pratica103.xsd" MetadataType="Schema" ID="ca1c280f-ce02-4d42-a984-a4c0fad38da9" SourceId="1" SourceUrl="http://localhost/SAServices/Svc/Pratica.svc?xsd=xsd2" />
+    <MetadataFile FileName="ServicePratica1.wsdl" MetadataType="Wsdl" ID="3c3f4316-5630-4905-8106-65551e7cacec" SourceId="1" SourceUrl="http://localhost/SAServices/Svc/Pratica.svc?wsdl" />
+    <MetadataFile FileName="Pratica104.xsd" MetadataType="Schema" ID="346c225a-0f07-41cb-b58b-bacdda81217b" SourceId="1" SourceUrl="http://localhost/SAServices/Svc/Pratica.svc?xsd=xsd3" />
+    <MetadataFile FileName="Pratica105.xsd" MetadataType="Schema" ID="3c235dc3-ead1-47f0-9329-a01e33f453e0" SourceId="1" SourceUrl="http://localhost/SAServices/Svc/Pratica.svc?xsd=xsd0" />
+    <MetadataFile FileName="Pratica106.xsd" MetadataType="Schema" ID="9b5d7ff7-1544-451d-bb69-a5cdfee4bc19" SourceId="1" SourceUrl="http://localhost/SAServices/Svc/Pratica.svc?xsd=xsd8" />
+    <MetadataFile FileName="Pratica107.xsd" MetadataType="Schema" ID="6e0ab54a-666c-4e77-bbea-aa727071699f" SourceId="1" SourceUrl="http://localhost/SAServices/Svc/Pratica.svc?xsd=xsd7" />
+    <MetadataFile FileName="Pratica108.xsd" MetadataType="Schema" ID="4ac78fe2-e3d3-44a4-8431-65e1ee309b5f" SourceId="1" SourceUrl="http://localhost/SAServices/Svc/Pratica.svc?xsd=xsd1" />
+    <MetadataFile FileName="Pratica109.xsd" MetadataType="Schema" ID="d0b7297e-1f67-4d52-99a6-59bfd0086025" SourceId="1" SourceUrl="http://localhost/SAServices/Svc/Pratica.svc?xsd=xsd5" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

@@ -1,0 +1,199 @@
+﻿body,html					{color:#696a6a}
+
+div.Obbligatorio,
+textarea.Obbligatorio,
+input.Obbligatorio,			
+select.Obbligatorio,			
+select.Obbligatorio option	{background-color:#e9f3f4}
+hr							{color:#bdbfbe;height:1px;background-color:#bdbfbe;border:none}
+
+a							{color:#002b27; text-decoration:none; font-weight:300;}
+a:hover						{color:#3E5445}
+
+.Bordo						{border-color:#046737}
+
+/*-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.*/
+
+div#Testata ul li			{color:#bdbfbe}
+div#Testata a				{color:#696a6a}
+div#Testata a:hover			{color:#42665c}
+
+div#Utente a				{color:#696a6a}
+div#Utente a:hover			{color:#42665c}
+          
+/*Box*/
+div.Box table.Box td.Testa2	 {color:#f5fbf9}
+div.Box table.Box td.Testa1  {background-image:url(images/Box/TopLeft.png)}
+div.Box table.Box td.Testa2  {background-image:url(images/Box/Top.png)}
+div.Box table.Box td.Testa3  {background-image:url(images/Box/TopRight.png)}
+
+div.Box table.Box td.Centro1 {background-image:url(images/Box/Left.png)}
+div.Box table.Box td.Centro2 {background-image:url(images/Box/Fondo.png)}
+div.Box table.Box td.Centro3 {background-image:url(images/Box/Right.png)}
+
+div.Box table.Box td.Piede1  {background-image:url(images/Box/BottomLeft.png)}
+div.Box table.Box td.Piede2  {background-image:url(images/Box/Bottom.png)}
+div.Box table.Box td.Piede3  {background-image:url(images/Box/BottomRight.png)}
+/*-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.*/
+
+/*BoxCentrale*/
+div.Box table.BoxCentrale td.Testa2	 {color:#f5fbf9}
+div.Box table.BoxCentrale td.Testa1  {background-image:url(images/BoxCentrale/TopLeft.png)}
+div.Box table.BoxCentrale td.Testa2  {background-image:url(images/BoxCentrale/Top.png)}
+div.Box table.BoxCentrale td.Testa3  {background-image:url(images/BoxCentrale/TopRight.png)}
+
+div.Box table.BoxCentrale td.Centro1 {background-image:url(images/BoxCentrale/Left.png)}
+div.Box table.BoxCentrale td.Centro2 {background-image:url(images/BoxCentrale/Fondo.png)}
+div.Box table.BoxCentrale td.Centro3 {background-image:url(images/BoxCentrale/Right.png)}
+
+div.Box table.BoxCentrale td.Piede1  {background-image:url(images/BoxCentrale/BottomLeft.png)}
+div.Box table.BoxCentrale td.Piede2  {background-image:url(images/BoxCentrale/Bottom.png)}
+div.Box table.BoxCentrale td.Piede3  {background-image:url(images/BoxCentrale/BottomRight.png)}
+/*-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.*/
+
+/*Window Panel */
+.confirm-dialog			{background-color:#e9f9f1;border-color:#046737;}
+.confirm-dialog .base	{border-top-color:#bdbfbe;background-color:#9ec4ba;}
+/*-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.*/
+
+/*Sezione*/
+div.Sezione					{}
+div.Sezione fieldset		{border-color:#bdbfbe}
+div.Sezione legend			{color:#696a6a}
+/*-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.*/
+
+/*Footer*/
+div#Footer a				{color:#42665c}
+div#Footer div.Indirizzo	{border-bottom:solid 1px #bdbfbe;}
+div#Footer ul li			{border-right-color:#bdbfbe;}
+/*-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.*/
+
+/*menu*/
+.GretaMenu .AspNet-Menu-Horizontal			{border-top-color:#527F73;}
+
+.GretaMenu ul.AspNet-Menu li a,
+.GretaMenu ul.AspNet-Menu li span,
+.GretaMenu ul.AspNet-Menu li:hover ul a, 
+.GretaMenu ul.AspNet-Menu li:hover ul span, 
+.GretaMenu ul.AspNet-Menu li.AspNet-Menu-Hover ul a,
+.GretaMenu ul.AspNet-Menu li.AspNet-Menu-Hover ul span,
+.GretaMenu ul.AspNet-Menu li:hover li:hover ul a, 
+.GretaMenu ul.AspNet-Menu li:hover li:hover ul span, 
+.GretaMenu ul.AspNet-Menu li.AspNet-Menu-Hover li.AspNet-Menu-Hover ul a,
+.GretaMenu ul.AspNet-Menu li.AspNet-Menu-Hover li.AspNet-Menu-Hover ul span {color:#797979;}
+
+.GretaMenu ul.AspNet-Menu li:hover a, 
+.GretaMenu ul.AspNet-Menu li:hover span, 
+.GretaMenu ul.AspNet-Menu li.AspNet-Menu-Hover a,
+.GretaMenu ul.AspNet-Menu li.AspNet-Menu-Hover span,
+.GretaMenu ul.AspNet-Menu li:hover li:hover a, 
+.GretaMenu ul.AspNet-Menu li:hover li:hover span, 
+.GretaMenu ul.AspNet-Menu li.AspNet-Menu-Hover li.AspNet-Menu-Hover a,
+.GretaMenu ul.AspNet-Menu li.AspNet-Menu-Hover li.AspNet-Menu-Hover span,
+.GretaMenu ul.AspNet-Menu li:hover li:hover ul a:hover, 
+.GretaMenu ul.AspNet-Menu li:hover li:hover ul span.Asp-Menu-Hover, 
+.GretaMenu ul.AspNet-Menu li.AspNet-Menu-Hover li.AspNet-Menu-Hover ul a:hover,
+.GretaMenu ul.AspNet-Menu li.AspNet-Menu-Hover li.AspNet-Menu-Hover ul span.Asp-Menu-Hover,
+.GretaMenu ul.AspNet-Menu li a:hover,
+.GretaMenu ul.AspNet-Menu li span.Asp-Menu-Hover,
+.GretaMenu ul.AspNet-Menu li.AspNet-Menu-Leaf a:hover		{color:#42665c;}
+
+.GretaMenu .AspNet-Menu-Horizontal ul.AspNet-Menu ul li span,
+.GretaMenu .AspNet-Menu-Horizontal ul.AspNet-Menu ul li a	{border-left-color:#527F73;}
+
+.GretaMenu .AspNet-Menu-Horizontal ul.AspNet-Menu li p.Home {background-image:url(Images/Home.png);}
+/*-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.*/
+
+/*GridView*/
+.GridViewStyle					{border-color:#71afa0;}
+.GridViewHeaderStyle,			
+.GridViewHeaderStyle th			{background-color:#9ec4ba;border-color:#71afa0;}
+
+.GridViewFooterStyle,
+.GridViewFooterStyle td			{background-color:#9ec4ba;border-color:#71afa0;}
+
+.GridViewRowStyle,
+.GridViewRowStyle td			{background-color:#f5fbf9;border-color:#bdbfbe;} 
+
+.GridViewAlternatingRowStyle,	
+.GridViewAlternatingRowStyle td	{background-color:#ebfdf7;border-color:#bdbfbe;}
+
+.GridViewSelectedRowStyle,
+.GridViewSelectedRowStyle td	{background-color:#C2EFDF;border-color:#bdbfbe;}
+/*-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.*/
+
+/*Tabelle*/
+table.ListaAttivita th			{background-color:#9ec4ba}
+
+table.Tabella1					{border-color:#71afa0;}
+table.Tabella1 th				{background-color:#9ec4ba;border-color:#71afa0;}
+table.Tabella1 td				{background-color:#f5fbf9;border-color:#bdbfbe;}
+
+table.Tabella2					{border-color:#71afa0;}
+table.Tabella2 th				{background-color:#9ec4ba;border-color:#71afa0;}
+table.Tabella2 td				{background-color:Transparent;border-color:#e0e1e1;}
+/*-.-.-.-.-.-.-.-.-.-.*/
+
+/*FormView*/
+.FormView 			{border-color:#71afa0}
+/*-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.*/
+
+/*Accordion*/
+.AccordionHeader			{border-color:#bdbfbe;color:#FFFFFF;background-color:#5ea891;}
+.AccordionHeader a			{color:#FFFFFF;}
+.AccordionHeader a:hover	{}
+
+.AccordionHeaderSelected			{border-color:#bdbfbe;color:#115648;background-color:#8fcbb8;}
+.AccordionHeaderSelected a			{}
+.AccordionHeaderSelected a:hover	{}
+ 
+.AccordionContent			{border-color:#bdbfbe;}
+/*-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.*/
+
+/*Calendar*/
+.Calendario .ajax__calendar_container	{background-color:#FFFFFF;border-color:#bdbfbe;}
+.Calendario .ajax__calendar_header		{background-color:#9ec4ba;}
+
+.Calendario .ajax__calendar_title		{}
+.Calendario .ajax__calendar_dayname		{border-bottom-color:#bdbfbe;}
+
+.Calendario .ajax__calendar_hover .ajax__calendar_day, 
+.Calendario .ajax__calendar_hover .ajax__calendar_month, 
+.Calendario .ajax__calendar_hover .ajax__calendar_year	{color:#42665c;}
+
+.Calendario .ajax__calendar_other .ajax__calendar_day, 
+.Calendario .ajax__calendar_other .ajax__calendar_year {color:#bdbfbe;}
+.Calendario .ajax__calendar_active .ajax__calendar_day {color:#42665c;}
+/*-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.*/
+
+/*PopUp Hover*/
+.popupHover {border-color:#51786c;background-color:#f6fafa;}
+
+/*Menu*/
+div#MenuSA table.Menu {border-top:solid 4px #527F73;}
+div#MenuSA table.Menu td a.Home {background:url(Images/Home.png) no-repeat left top;}
+div#MenuSA table.Menu td a.HomeSelezionata {background:url(Images/Home.png) no-repeat left top;}
+div#MenuSA table.Menu td a:Hover {color:#3E5445;}
+div#MenuSA table.Menu td a.Selezionata {color:#3E5445;}
+div#MenuSA table.Menu td a.HomeSelezionata {color:#3E5445;}
+
+/*Menu Laterale*/
+ul.Grafico li a.Plus	{color:#3E5445;}
+
+/* TabControl*/
+.Tab .ajax__tab_body					{/*background-color:#fff;border:1px solid #eeeeee;border-top:none;*/}
+.Tab .ajax__tab_header					{border-bottom-color:#149978;}
+.Tab .ajax__tab_header .ajax__tab_tab	{color:#fff;background:url(images/Tab/bg.gif) repeat-x;}
+.Tab .ajax__tab_header .ajax__tab_outer {/* 2 pixel horizontal space between tabs */
+                                         margin-right:2px;
+                                         background:url(images/Tab/right.gif) no-repeat right top;}
+.Tab .ajax__tab_header .ajax__tab_inner {background:url(images/Tab/left.gif) no-repeat left top;}
+/*			active/hover headers styles */
+.Tab .ajax__tab_active .ajax__tab_tab, 
+.Tab .ajax__tab_hover .ajax__tab_tab	{color:#696a6a;
+                                    	 background:url(images/Tab/bg.gif) repeat-x 0pt -48px;}
+.Tab .ajax__tab_active .ajax__tab_outer,
+.Tab .ajax__tab_hover .ajax__tab_outer	{background:url(images/Tab/right.gif) no-repeat 100% -48px;}
+
+.Tab .ajax__tab_active .ajax__tab_inner,
+.Tab .ajax__tab_hover .ajax__tab_inner  {background:url(images/Tab/left.gif) no-repeat 0pt -48px;}

@@ -1,0 +1,119 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<xs:schema id="StatisticheentiGestori"
+                  targetNamespace="http://tempuri.org/StatisticheentiGestori.xsd"
+                  elementFormDefault="qualified"
+                  attributeFormDefault="qualified"
+                  xmlns="http://tempuri.org/StatisticheentiGestori.xsd"
+                  xmlns:mstns="http://tempuri.org/StatisticheentiGestori.xsd"
+                  xmlns:xs="http://www.w3.org/2001/XMLSchema"
+                  xmlns:msdata="urn:schemas-microsoft-com:xml-msdata"
+                  xmlns:msprop="urn:schemas-microsoft-com:xml-msprop">
+	<xs:element name="StatisticheentiGestori" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:EnableTableAdapterManager="true">
+		<xs:complexType>
+			<xs:choice minOccurs="0" maxOccurs="unbounded">
+				<xs:element name="Pratiche">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="IDDatiDocPratica" type="xs:int" minOccurs="0" />
+							<xs:element name="NumeroPratica" type="xs:string" minOccurs="0" />
+							<xs:element name="DataSinistro" type="xs:date" minOccurs="0" />
+                            <xs:element name="StatoPratica" type="xs:date" minOccurs="0" />
+							<xs:element name="IDDatiDocProforma" type="xs:int" minOccurs="0" />
+							<xs:element name="NumeroProforma" type="xs:string" minOccurs="0" />
+							<xs:element name="DataProforma" type="xs:date" minOccurs="0" />
+                            <xs:element name="StatoProforma" type="xs:date" minOccurs="0" />
+							<xs:element name="TotaleProforma" type="xs:decimal" minOccurs="0" />
+							<xs:element name="TotaleLiquidato" type="xs:decimal" minOccurs="0" />
+							<xs:element name="TotaleNonLiquidato" type="xs:decimal" minOccurs="0" />
+                            <xs:element name="Gestore" type="xs:decimal" minOccurs="0" />
+                            <xs:element name="ConVeicoli" type="xs:boolean" minOccurs="0" />
+                            <xs:element name="Conteggio" type="xs:int" minOccurs="0" />
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+				<xs:element name="Veicoli">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="IDDatiDocPratica" type="xs:int" minOccurs="0" />
+							<xs:element name="Marca" type="xs:string" minOccurs="0" />
+							<xs:element name="Modello" type="xs:string" minOccurs="0" />
+							<xs:element name="Targa" type="xs:string" minOccurs="0" />
+							<xs:element name="Telaio" type="xs:string" minOccurs="0" />
+							<xs:element name="Assicurazione" type="xs:string" minOccurs="0" />
+							<xs:element name="NumeroSinistro" type="xs:string" minOccurs="0" />
+							<xs:element name="PercentualeResponsabilità" type="xs:decimal" minOccurs="0" />
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+				<xs:element name="Liquidazioni">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="IDDatiDocProforma" type="xs:int" minOccurs="0" />
+							<xs:element name="Assicurazione" type="xs:string" minOccurs="0" />
+							<xs:element name="ImportoLiquidato" type="xs:string" minOccurs="0" />
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+				<xs:element name="Totali">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="NumeroPratiche" type="xs:int" minOccurs="0" />
+                            <xs:element name="NumeroPraticheConVeicoli" type="xs:int" minOccurs="0" />
+                            <xs:element name="NumeroPraticheLiquidate" type="xs:int" minOccurs="0" />
+                            <xs:element name="NumeroPraticheAnnullate" type="xs:int" minOccurs="0" />
+                            <xs:element name="TotaleProforme" type="xs:decimal" minOccurs="0" />
+							<xs:element name="TotaleLiquidato" type="xs:decimal" minOccurs="0" />
+							<xs:element name="TotaleNonLiquidato" type="xs:decimal" minOccurs="0" />
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+				<xs:element name="Parametri">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="DallaData" type="xs:date" minOccurs="0" />
+							<xs:element name="AllaData" type="xs:date" minOccurs="0" />
+							<xs:element name="Gestore" type="xs:string" minOccurs="0" />
+                            <xs:element name="Veicoli" type="xs:string" minOccurs="0" />
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+                <xs:element name="PraticheVeicoli">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="IDDatiDocPratica" type="xs:int" minOccurs="0" />
+                            <xs:element name="NumeroPratica" type="xs:string" minOccurs="0" />
+                            <xs:element name="DataSinistro" type="xs:date" minOccurs="0" />
+                            <xs:element name="StatoPratica" type="xs:date" minOccurs="0" />
+                            <xs:element name="IDDatiDocProforma" type="xs:int" minOccurs="0" />
+                            <xs:element name="NumeroProforma" type="xs:string" minOccurs="0" />
+                            <xs:element name="DataProforma" type="xs:date" minOccurs="0" />
+                            <xs:element name="StatoProforma" type="xs:date" minOccurs="0" />
+                            <xs:element name="TotaleProforma" type="xs:decimal" minOccurs="0" />
+                            <xs:element name="TotaleLiquidato" type="xs:decimal" minOccurs="0" />
+                            <xs:element name="TotaleNonLiquidato" type="xs:decimal" minOccurs="0" />
+                            <xs:element name="Gestore" type="xs:decimal" minOccurs="0" />
+                            <xs:element name="Targa" type="xs:string" minOccurs="0" />
+                            <xs:element name="Assicurazione" type="xs:string" minOccurs="0" />
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element name="Torta">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="Categoria" type="xs:string" minOccurs="0" />
+                            <xs:element name="Numero" type="xs:int" minOccurs="0" />
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element name="Andamento">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="Data" type="xs:date" minOccurs="0" />
+                            <xs:element name="Numero" type="xs:int" minOccurs="0" />
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+            </xs:choice>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

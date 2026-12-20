@@ -1,0 +1,70 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<xs:schema id="DsResocontoLiquidazioni"
+                  targetNamespace="http://tempuri.org/DsResocontoLiquidazioni.xsd"
+                  elementFormDefault="qualified"
+                  attributeFormDefault="qualified"
+                  xmlns="http://tempuri.org/DsResocontoLiquidazioni.xsd"
+                  xmlns:mstns="http://tempuri.org/DsResocontoLiquidazioni.xsd"
+                  xmlns:xs="http://www.w3.org/2001/XMLSchema"
+                  xmlns:msdata="urn:schemas-microsoft-com:xml-msdata"
+                  xmlns:msprop="urn:schemas-microsoft-com:xml-msprop">
+	<xs:element name="DsResocontoLiquidazioni" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:EnableTableAdapterManager="true">
+		<xs:complexType>
+			<xs:choice minOccurs="0" maxOccurs="unbounded">
+				<xs:element name="Riepilogo">
+					<xs:complexType>
+						<xs:sequence>
+              <xs:element name="Titolo" type="xs:string" minOccurs="0" />
+							<xs:element name="LiquidatoDelGiorno" type="xs:decimal" minOccurs="0" />
+							<xs:element name="LiquidatoDelMese" type="xs:decimal" minOccurs="0" />
+							<xs:element name="LiquidatoDellAnno" type="xs:decimal" minOccurs="0" />
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+				<xs:element name="StoricoPerAnno">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="Anno" type="xs:int" minOccurs="0" />
+							<xs:element name="ImportoLiquidato" type="xs:decimal" minOccurs="0" />
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+				<xs:element name="MatriceLiquidatoPerAnno">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="AnnoLiquidazione" type="xs:int" minOccurs="0" />
+							<xs:element name="AnnoProforma" type="xs:int" minOccurs="0" />
+							<xs:element name="ImportoLiquidato" type="xs:decimal" minOccurs="0" />
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+				<xs:element name="RiepilogoGruppiAssicurativi">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="Gruppo" type="xs:string" minOccurs="0" />
+							<xs:element name="Anno" type="xs:int" minOccurs="0" />
+							<xs:element name="ImportoLiquidato" type="xs:decimal" minOccurs="0" />
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+        <xs:element name="RiepilogoCompagnieAssicurative">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="Assicurazione" type="xs:int" minOccurs="0" />
+              <xs:element name="Anno" type="xs:int" minOccurs="0" />
+              <xs:element name="ImportoLiquidato" type="xs:decimal" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="AndamentoPerMese">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="AnnoMese" type="xs:string" minOccurs="0" />
+              <xs:element name="ImportoLiquidato" type="xs:decimal" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/SAServices.ServiceEntity.Base" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/SAServices.ServiceEntity.Base" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="http://2.228.12.74:82/svc/Pratica.svc?xsd=xsd4" namespace="http://schemas.datacontract.org/2004/07/SAServices.Entity.Model.Security" />
+  <xs:import schemaLocation="http://2.228.12.74:82/svc/Pratica.svc?xsd=xsd9" namespace="http://schemas.datacontract.org/2004/07/SAServices.ServiceEntity.Response" />
+  <xs:complexType name="RequestBase">
+    <xs:sequence>
+      <xs:element xmlns:q1="http://schemas.datacontract.org/2004/07/SAServices.Entity.Model.Security" minOccurs="0" name="AuthorizationToken" nillable="true" type="q1:AuthorizationToken" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="RequestBase" nillable="true" type="tns:RequestBase" />
+  <xs:complexType name="ResponseBase">
+    <xs:sequence>
+      <xs:element xmlns:q2="http://schemas.datacontract.org/2004/07/SAServices.ServiceEntity.Response" minOccurs="0" name="Error" nillable="true" type="q2:Error" />
+      <xs:element xmlns:q3="http://schemas.datacontract.org/2004/07/SAServices.ServiceEntity.Response" minOccurs="0" name="FormErrors" nillable="true" type="q3:ArrayOfFormError" />
+      <xs:element minOccurs="0" name="IsError" type="xs:boolean" />
+      <xs:element minOccurs="0" name="IsSuccess" type="xs:boolean" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ResponseBase" nillable="true" type="tns:ResponseBase" />
+</xs:schema>

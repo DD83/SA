@@ -1,0 +1,67 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="DsCompensiBySD" targetNamespace="http://tempuri.org/DsCompensiBySD.xsd" xmlns:mstns="http://tempuri.org/DsCompensiBySD.xsd" xmlns="http://tempuri.org/DsCompensiBySD.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections>
+          <Connection ConnectionStringObject="Data Source=sirio;Initial Catalog=SA_Application_SVILUPPO;Persist Security Info=True;User ID=greta;Password=***RIMOSSO***;Application Name=SaWeb" IsAppSettingsProperty="false" Modifier="Assembly" Name="ProduzioneDati (SAWeb)" ParameterPrefix="@" Provider="System.Data.SqlClient" />
+        </Connections>
+        <Tables />
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="DsCompensiBySD" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:EnableTableAdapterManager="true" msprop:Generator_DataSetName="DsCompensiBySD" msprop:Generator_UserDSName="DsCompensiBySD">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="csStampaCompensiBySDReport" msprop:Generator_TableClassName="csStampaCompensiBySDReportDataTable" msprop:Generator_TableVarName="tablecsStampaCompensiBySDReport" msprop:Generator_TablePropName="csStampaCompensiBySDReport" msprop:Generator_RowDeletingName="csStampaCompensiBySDReportRowDeleting" msprop:Generator_RowChangingName="csStampaCompensiBySDReportRowChanging" msprop:Generator_RowEvHandlerName="csStampaCompensiBySDReportRowChangeEventHandler" msprop:Generator_RowDeletedName="csStampaCompensiBySDReportRowDeleted" msprop:Generator_UserTableName="csStampaCompensiBySDReport" msprop:Generator_RowChangedName="csStampaCompensiBySDReportRowChanged" msprop:Generator_RowEvArgName="csStampaCompensiBySDReportRowChangeEvent" msprop:Generator_RowClassName="csStampaCompensiBySDReportRow">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="TipoZona" msprop:Generator_ColumnVarNameInTable="columnTipoZona" msprop:Generator_ColumnPropNameInRow="TipoZona" msprop:Generator_ColumnPropNameInTable="TipoZonaColumn" msprop:Generator_UserColumnName="TipoZona" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="255" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Zona" msdata:ReadOnly="true" msprop:Generator_ColumnVarNameInTable="columnZona" msprop:Generator_ColumnPropNameInRow="Zona" msprop:Generator_ColumnPropNameInTable="ZonaColumn" msprop:Generator_UserColumnName="Zona" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="255" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="NominativoCollegato" msdata:ReadOnly="true" msprop:Generator_ColumnVarNameInTable="columnNominativoCollegato" msprop:Generator_ColumnPropNameInRow="NominativoCollegato" msprop:Generator_ColumnPropNameInTable="NominativoCollegatoColumn" msprop:Generator_UserColumnName="NominativoCollegato" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="200" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="idFornitoreCollegato" msprop:Generator_ColumnVarNameInTable="columnidFornitoreCollegato" msprop:Generator_ColumnPropNameInRow="idFornitoreCollegato" msprop:Generator_ColumnPropNameInTable="idFornitoreCollegatoColumn" msprop:Generator_UserColumnName="idFornitoreCollegato" type="xs:int" minOccurs="0" />
+              <xs:element name="NumeroCarteTotali" msdata:ReadOnly="true" msprop:Generator_ColumnVarNameInTable="columnNumeroCarteTotali" msprop:Generator_ColumnPropNameInRow="NumeroCarteTotali" msprop:Generator_ColumnPropNameInTable="NumeroCarteTotaliColumn" msprop:Generator_UserColumnName="NumeroCarteTotali" type="xs:int" minOccurs="0" />
+              <xs:element name="PercentualeIva" msprop:Generator_ColumnVarNameInTable="columnPercentualeIva" msprop:Generator_ColumnPropNameInRow="PercentualeIva" msprop:Generator_ColumnPropNameInTable="PercentualeIvaColumn" msprop:Generator_UserColumnName="PercentualeIva" type="xs:decimal" minOccurs="0" />
+              <xs:element name="descrizionetiporegimefiscale" msprop:Generator_ColumnVarNameInTable="columndescrizionetiporegimefiscale" msprop:Generator_ColumnPropNameInRow="descrizionetiporegimefiscale" msprop:Generator_ColumnPropNameInTable="descrizionetiporegimefiscaleColumn" msprop:Generator_UserColumnName="descrizionetiporegimefiscale" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="255" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="PercentualeImponibileRA" msprop:Generator_ColumnVarNameInTable="columnPercentualeImponibileRA" msprop:Generator_ColumnPropNameInRow="PercentualeImponibileRA" msprop:Generator_ColumnPropNameInTable="PercentualeImponibileRAColumn" msprop:Generator_UserColumnName="PercentualeImponibileRA" type="xs:decimal" minOccurs="0" />
+              <xs:element name="PercentualeRA" msprop:Generator_ColumnVarNameInTable="columnPercentualeRA" msprop:Generator_ColumnPropNameInRow="PercentualeRA" msprop:Generator_ColumnPropNameInTable="PercentualeRAColumn" msprop:Generator_UserColumnName="PercentualeRA" type="xs:decimal" minOccurs="0" />
+              <xs:element name="TotProvvigioni" msdata:ReadOnly="true" msprop:Generator_ColumnVarNameInTable="columnTotProvvigioni" msprop:Generator_ColumnPropNameInRow="TotProvvigioni" msprop:Generator_ColumnPropNameInTable="TotProvvigioniColumn" msprop:Generator_UserColumnName="TotProvvigioni" type="xs:decimal" minOccurs="0" />
+              <xs:element name="TotaleProvvigioniNetto" msdata:ReadOnly="true" msprop:Generator_ColumnVarNameInTable="columnTotaleProvvigioniNetto" msprop:Generator_ColumnPropNameInRow="TotaleProvvigioniNetto" msprop:Generator_ColumnPropNameInTable="TotaleProvvigioniNettoColumn" msprop:Generator_UserColumnName="TotaleProvvigioniNetto" type="xs:decimal" minOccurs="0" />
+              <xs:element name="Imponibile" msdata:ReadOnly="true" msprop:Generator_ColumnVarNameInTable="columnImponibile" msprop:Generator_ColumnPropNameInRow="Imponibile" msprop:Generator_ColumnPropNameInTable="ImponibileColumn" msprop:Generator_UserColumnName="Imponibile" type="xs:decimal" minOccurs="0" />
+              <xs:element name="Iva" msdata:ReadOnly="true" msprop:Generator_ColumnVarNameInTable="columnIva" msprop:Generator_ColumnPropNameInRow="Iva" msprop:Generator_ColumnPropNameInTable="IvaColumn" msprop:Generator_UserColumnName="Iva" type="xs:decimal" minOccurs="0" />
+              <xs:element name="ImponibileIva" msdata:ReadOnly="true" msprop:Generator_ColumnVarNameInTable="columnImponibileIva" msprop:Generator_ColumnPropNameInRow="ImponibileIva" msprop:Generator_ColumnPropNameInTable="ImponibileIvaColumn" msprop:Generator_UserColumnName="ImponibileIva" type="xs:decimal" minOccurs="0" />
+              <xs:element name="Ritenuta" msdata:ReadOnly="true" msprop:Generator_ColumnVarNameInTable="columnRitenuta" msprop:Generator_ColumnPropNameInRow="Ritenuta" msprop:Generator_ColumnPropNameInTable="RitenutaColumn" msprop:Generator_UserColumnName="Ritenuta" type="xs:decimal" minOccurs="0" />
+              <xs:element name="pDataInizio" msdata:ReadOnly="true" msprop:Generator_ColumnVarNameInTable="columnpDataInizio" msprop:Generator_ColumnPropNameInRow="pDataInizio" msprop:Generator_ColumnPropNameInTable="pDataInizioColumn" msprop:Generator_UserColumnName="pDataInizio" type="xs:dateTime" minOccurs="0" />
+              <xs:element name="pDataFine" msdata:ReadOnly="true" msprop:Generator_ColumnVarNameInTable="columnpDataFine" msprop:Generator_ColumnPropNameInRow="pDataFine" msprop:Generator_ColumnPropNameInTable="pDataFineColumn" msprop:Generator_UserColumnName="pDataFine" type="xs:dateTime" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

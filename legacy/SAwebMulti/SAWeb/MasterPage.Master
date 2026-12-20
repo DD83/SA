@@ -1,0 +1,133 @@
+﻿<%@ Master Language="VB" AutoEventWireup="false" CodeBehind="MasterPage.Master.vb" Inherits="SAWeb.MasterPage" EnableTheming="true"%>
+<%@ Register src="~/ComponentiTemplate/GePopUp.ascx" tagname="GePopUp" tagprefix="uc1" %>
+<%@ Register src="~/ComponentiTemplate/BoxFunzioni.ascx" tagname="BoxFunzioni" tagprefix="uc1" %>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" lang="it">
+<head id="Head1" runat="server">
+    <title>SA - Sicurezza & Ambiente spa</title>
+    <link href="App_Themes/Globale.css" rel="stylesheet" type="text/css" />
+    <link rel="icon" href="favicon.ico" />
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <meta http-equiv="Content-Script-Type" content="text/javascript" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="-1" />
+    <link href="App_Themes/Professionale/Professionale.css" rel="stylesheet" type="text/css" />
+    <asp:ContentPlaceHolder ID="head" runat="server" />
+    <script type="text/javascript">
+        window.onload = WindowLoad; 
+        function WindowLoad(event) {
+            var objForm = document.forms[0];
+            for (var i = 0; i < objForm.elements.length; i++) {
+                objForm.elements[i].onkeypress = ElementKeyPress;
+            }
+        }
+        function ElementKeyPress(event) {
+            if (typeof event == "undefined") event = window.event;
+            if (event.keyCode == 13 && event.srcElement.type != 'textarea' && event.srcElement.type != 'submit')
+            return false;
+            return true;
+        }
+        function PopUp(Pagina, Titolo, w, h) {
+            var Dimensioni = "";
+            var TitoloPulito = Titolo.replace(/\s/g, '');
+            if (w != null && h != null) {Dimensioni = "width=" + w + ",height=" + h + ","}
+            var Attributi = "status=no,menubar=no,toolbar=no,scrollbars=yes,resizable=yes";
+            window.open(Pagina, TitoloPulito, "'" + Attributi + "'");
+        }
+    </script>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <AjaxTool:ToolkitScriptManager ID="ScriptManager1" runat="server" EnablePartialRendering="true" EnableScriptGlobalization="true" EnableScriptLocalization="true" EnablePageMethods="true" AsyncPostBackTimeout="180" />
+        <table style="width:100%">
+            <tr>
+                <td style="text-align:left">
+                  <h2><asp:Image ID="img_Logo" runat="server" ImageUrl="~/images/LogoSA.png" width="80"/><asp:Literal ID="Literal3" runat="server" Text="<%$ Resources:Common, ltl_NomeAzienda%>" /></h2>
+                </td>
+                <td style="text-align:right">
+                    <div id="Utente">
+                        <Gec:GeHyperLink ID="hl_Utente" runat="server" ToolTip="Vai al profilo utente" Text="Anonimo" ImageUrl="~/images/master/User/Stock_person_16x16.png" Enabled="false" />
+                        &nbsp;&nbsp;
+                        <Gec:GeLinkButton id="cmd_Logout" runat="server" Text="<%$ Resources:Common, ltl_Esci%>" ToolTip="<%$ Resources:Common, ltl_EsciEsteso%>" ImageUrl="~/images/master/User/Exit_17x18.png" CausesValidation="false" />
+                    </div>
+                    <ul class="Testata">
+                        <%--<li><Gec:GeHyperLink ID="hl_Rss" runat="server" ToolTip="Rss" Text="Rss" ImageUrl="~/images/master/Testata/rss.png" Target="_blank" />|</li>--%>
+                        <li><Gec:GeHyperLink ID="hl_Help" runat="server" ToolTip="<%$ Resources:Common, ltl_Help%>" Text="<%$ Resources:Common, ltl_Help%>" ImageUrl="~/images/master/Testata/help.png" NavigateUrl="#" Target="_blank" Enabled="false" />|</li>
+                        <li><Gec:GeHyperLink ID="hl_Supporto" runat="server" ToolTip="<%$ Resources:Common, ltl_Supporto%>" Text="<%$ Resources:Common, ltl_Supporto%>" ImageUrl="~/images/master/Testata/supporto.png" NavigateUrl="" Target="_blank" Enabled="false" />|</li>
+                            <asp:image ID="Image2" ImageUrl="~/images/master/Testata/tema.png" AlternateText="Tema corrente" runat="server"/>
+                            <Gec:GeThemeSwitcher ID="ThemeSwitcher1" runat="server" />
+                        </li>
+                    </ul>
+                </td>
+            </tr>
+        </table>
+        
+        <div id="MenuSA">
+            <asp:Repeater ID="rp_Funzioni" runat="server">
+                <HeaderTemplate>
+                    <table class="Menu">
+			            <tr>
+			    </HeaderTemplate>
+                <ItemTemplate>
+                    <td>
+                        <Gec:GeLinkButton ID="btn_Funzione" Text='<%#DataBinder.Eval(Container.DataItem, "Funzione")%>' ImageUrl='<%#DataBinder.Eval(Container.DataItem, "LinkImmagine")%>' runat="server" OnClick="CambiaBox" EnableViewState="true" CommandArgument='<%#DataBinder.Eval(Container.DataItem, "IdFunzione") & "|" & DataBinder.Eval(Container.DataItem, "LinkUrl")&"|" & Eval("CodFunzione")%>'  CssClass="Voce" CausesValidation="false" />
+                    </td>
+            </ItemTemplate>
+                <FooterTemplate>
+                        <td style="width:100%"></td>
+                        </tr>
+                    </table>
+                </FooterTemplate>
+            </asp:Repeater>
+        </div>
+        
+
+        <div id="Principale">
+            <table class="MasterSA" id="tbl_Master" runat="server">
+                <tr>
+                    <td class="Sinistra" id="td_Sinistra" runat="server">
+                        <uc1:BoxFunzioni ID="BoxFunzioni1" runat="server" /> 
+                    </td>
+                    <td class="Centrale" id="td_Centrale" runat="server" style="height:100%">
+                       <asp:ContentPlaceHolder  ID="CPH_Centrale" runat="server"  />
+                    </td>
+                </tr>
+            </table>
+        </div>
+
+        <div id="Footer">
+            <div class="Indirizzo">
+                <Gec:GeHyperLink ID="GeHyperLink1" runat="server" ImageUrl="~/images/master/LoghinoSA.png" Text="Sicurezza ed Ambiente" NavigateUrl="http://www.sicurezzaeambientespa.com" Target="_blank" ToolTip="" />
+                &nbsp;<asp:Literal ID="Literal1" runat="server" Text="<%$ Resources:Common, ltl_IndirizzoSA%>" />&nbsp;<%--<Gec:GeHyperLink ID="GeHyperLink2" runat="server" ImageUrl="~/images/master/email.png" Text="sa@sa.it" NavigateUrl="mailto:sa@sa.it" ToolTip="email" />--%>
+            </div>
+            <div class="Copy">
+                <asp:image ID="img_db" runat="server" ImageUrl="~/images/master/db.png" AlternateText="db" />
+                Copyright © <%=Year(Now.Subtract(TimeSpan.FromHours(Convert.ToDouble(System.Configuration.ConfigurationManager.AppSettings("Fuso")))))%> - <a href="http://www.sicurezzaeambientespa.com" target="_blank">Sicurezza e Ambiente Spa</a>
+            </div>
+           <div class="Browser">
+                <ul>
+                    <li style="border-right:0;"><asp:Literal ID="Literal2" runat="server" Text="<%$ Resources:Common, ltl_Compatibilita%>" /></li>
+                    <li><a href="http://www.google.com/chrome" target="_blank"><asp:image ImageUrl="~/images/master/Browser/Chrome.png" AlternateText="Chrome" runat="server" /></a></li>
+                    <li><a href="http://www.mozilla-europe.org/it/firefox"><asp:image ImageUrl="~/images/master/Browser/Firefox.png" AlternateText="Firefox" runat="server" /></a></li>
+                    <li><a href="http://www.microsoft.com/windows/downloads/ie/getitnow.mspx" target="_blank"><asp:image ImageUrl="~/images/master/Browser/ie.png" AlternateText="Internet Explorer" runat="server" /></a></li>
+                    <li><a href="http://www.opera.com/download/" target="_blank"><asp:image ImageUrl="~/images/master/Browser/Opera.png" AlternateText="Opera" runat="server" /></a></li>
+                    <li style="border-right:0;"><a href="http://www.apple.com/it/safari/download/" target="_blank"><asp:image ImageUrl="~/images/master/Browser/Safari.png" AlternateText="Safari" runat="server" /></a></li>
+                </ul>
+            </div>
+            <div class="Award">
+                 <ul>
+                    <li><a href="http://validator.w3.org/check?uri=referer" target="_blank"><asp:image ImageUrl="~/images/master/Validatori/xhtml.png" AlternateText="Valid XHTML 1.0 Transitional" runat="server" /></a></li>
+                    <li><a href="http://jigsaw.w3.org/css-validator/check/referer" target="_blank"><asp:image ImageUrl="~/images/master/Validatori/css.png" AlternateText="CSS Valido!" runat="server" /></a></li>
+                    <li style="border-right:0;"><a href="http://www.totalvalidator.com/validator/Revalidate?revalidate=true&wai=A&checklinks=false&dtd=false" target="_blank"><asp:image ImageUrl="~/images/master/Validatori/wcag-a.png" AlternateText="Totally Valid WCAG-A" runat="server" /></a></li>
+                </ul>
+            </div>    
+         </div>
+         
+         <uc1:GePopUp ID="GePopUp1" runat="server" />
+    
+    </form>
+</body>
+</html>

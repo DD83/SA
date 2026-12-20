@@ -1,0 +1,48 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="CartaServizi" targetNamespace="http://tempuri.org/CartaServizi.xsd" xmlns:mstns="http://tempuri.org/CartaServizi.xsd" xmlns="http://tempuri.org/CartaServizi.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections>
+          <Connection AppSettingsObjectName="MySettings" AppSettingsPropertyName="SA_Application_CRISMAConnectionString" ConnectionStringObject="" IsAppSettingsProperty="true" Modifier="Assembly" Name="SA_Application_CRISMAConnectionString (MySettings)" ParameterPrefix="@" PropertyReference="ApplicationSettings.SAApplication.My.MySettings.GlobalReference.Default.SA_Application_CRISMAConnectionString" Provider="System.Data.SqlClient" />
+        </Connections>
+        <Tables />
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="CartaServizi" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:EnableTableAdapterManager="true" msprop:Generator_DataSetName="CartaServizi" msprop:Generator_UserDSName="CartaServizi">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="pAgGetFatturaByID" msprop:Generator_TableClassName="pAgGetFatturaByIDDataTable" msprop:Generator_TableVarName="tablepAgGetFatturaByID" msprop:Generator_RowChangedName="pAgGetFatturaByIDRowChanged" msprop:Generator_TablePropName="pAgGetFatturaByID" msprop:Generator_RowDeletingName="pAgGetFatturaByIDRowDeleting" msprop:Generator_RowChangingName="pAgGetFatturaByIDRowChanging" msprop:Generator_RowEvHandlerName="pAgGetFatturaByIDRowChangeEventHandler" msprop:Generator_RowDeletedName="pAgGetFatturaByIDRowDeleted" msprop:Generator_RowClassName="pAgGetFatturaByIDRow" msprop:Generator_UserTableName="pAgGetFatturaByID" msprop:Generator_RowEvArgName="pAgGetFatturaByIDRowChangeEvent">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="Beneficiario" msdata:ReadOnly="true" msprop:Generator_ColumnVarNameInTable="columnBeneficiario" msprop:Generator_ColumnPropNameInRow="Beneficiario" msprop:Generator_ColumnPropNameInTable="BeneficiarioColumn" msprop:Generator_UserColumnName="Beneficiario" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="101" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Targa" msprop:Generator_ColumnVarNameInTable="columnTarga" msprop:Generator_ColumnPropNameInRow="Targa" msprop:Generator_ColumnPropNameInTable="TargaColumn" msprop:Generator_UserColumnName="Targa" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="50" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="numeroCS" msdata:ReadOnly="true" msprop:Generator_ColumnVarNameInTable="columnnumeroCS" msprop:Generator_ColumnPropNameInRow="numeroCS" msprop:Generator_ColumnPropNameInTable="numeroCSColumn" msprop:Generator_UserColumnName="numeroCS" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="20" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Scadenza" msprop:Generator_ColumnVarNameInTable="columnScadenza" msprop:Generator_ColumnPropNameInRow="Scadenza" msprop:Generator_ColumnPropNameInTable="ScadenzaColumn" msprop:Generator_UserColumnName="Scadenza" type="xs:dateTime" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

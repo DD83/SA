@@ -1,0 +1,4 @@
+# Il codice legacy resta byte per byte com'era (fine riga Windows, codifiche miste).
+legacy/** -text
+
+*.sh text eol=lf

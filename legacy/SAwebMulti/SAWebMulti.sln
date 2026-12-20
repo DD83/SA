@@ -1,0 +1,57 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 16
+VisualStudioVersion = 16.0.32930.78
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{F184B08F-C81C-45F6-A57F-5ABD9991F28F}") = "SAWeb", "SAWeb\SAWeb.vbproj", "{8EC5AAA8-6E4C-41FB-995A-8492EFC4486B}"
+EndProject
+Project("{F184B08F-C81C-45F6-A57F-5ABD9991F28F}") = "SAControl", "SAControl\SAControl.vbproj", "{5A56073D-6499-494E-AF9B-5AFCF15C00D4}"
+EndProject
+Project("{F184B08F-C81C-45F6-A57F-5ABD9991F28F}") = "SAApplication", "SAApplication\SAApplication.vbproj", "{21957954-89F8-46FA-A3D7-3FD53B42225D}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{8EC5AAA8-6E4C-41FB-995A-8492EFC4486B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8EC5AAA8-6E4C-41FB-995A-8492EFC4486B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8EC5AAA8-6E4C-41FB-995A-8492EFC4486B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8EC5AAA8-6E4C-41FB-995A-8492EFC4486B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5A56073D-6499-494E-AF9B-5AFCF15C00D4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5A56073D-6499-494E-AF9B-5AFCF15C00D4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5A56073D-6499-494E-AF9B-5AFCF15C00D4}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5A56073D-6499-494E-AF9B-5AFCF15C00D4}.Release|Any CPU.Build.0 = Release|Any CPU
+		{21957954-89F8-46FA-A3D7-3FD53B42225D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{21957954-89F8-46FA-A3D7-3FD53B42225D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{21957954-89F8-46FA-A3D7-3FD53B42225D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{21957954-89F8-46FA-A3D7-3FD53B42225D}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {9CFD293A-16E9-41B8-B862-4A03F9680BD9}
+	EndGlobalSection
+	GlobalSection(TeamFoundationVersionControl) = preSolution
+		SccNumberOfProjects = 3
+		SccEnterpriseProvider = {4CA58AB2-18FA-4F8D-95D4-32DDF27D184C}
+		SccTeamFoundationServer = https://saweb.visualstudio.com/defaultcollection
+		SccProjectUniqueName0 = SAWeb\\SAWeb.vbproj
+		SccProjectName0 = SAWeb
+		SccAuxPath0 = https://saweb.visualstudio.com/defaultcollection
+		SccLocalPath0 = SAWeb
+		SccProvider0 = {4CA58AB2-18FA-4F8D-95D4-32DDF27D184C}
+		SccProjectUniqueName1 = SAControl\\SAControl.vbproj
+		SccProjectName1 = SAControl
+		SccAuxPath1 = https://saweb.visualstudio.com/defaultcollection
+		SccLocalPath1 = SAControl
+		SccProvider1 = {4CA58AB2-18FA-4F8D-95D4-32DDF27D184C}
+		SccProjectUniqueName2 = SAApplication\\SAApplication.vbproj
+		SccProjectName2 = SAApplication
+		SccAuxPath2 = https://saweb.visualstudio.com/defaultcollection
+		SccLocalPath2 = SAApplication
+		SccProvider2 = {4CA58AB2-18FA-4F8D-95D4-32DDF27D184C}
+	EndGlobalSection
+EndGlobal

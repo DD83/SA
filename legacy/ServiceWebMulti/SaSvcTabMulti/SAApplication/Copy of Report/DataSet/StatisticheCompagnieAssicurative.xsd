@@ -1,0 +1,42 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<xs:schema id="StatisticheCompagnieAssicurative"
+                  targetNamespace="http://tempuri.org/StatisticheCompagnieAssicurative.xsd"
+                  elementFormDefault="qualified"
+                  attributeFormDefault="qualified"
+                  xmlns="http://tempuri.org/StatisticheCompagnieAssicurative.xsd"
+                  xmlns:mstns="http://tempuri.org/StatisticheCompagnieAssicurative.xsd"
+                  xmlns:xs="http://www.w3.org/2001/XMLSchema"
+                  xmlns:msdata="urn:schemas-microsoft-com:xml-msdata"
+                  xmlns:msprop="urn:schemas-microsoft-com:xml-msprop">
+	<xs:element name="StatisticheCompagnieAssicurative" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:EnableTableAdapterManager="true">
+		<xs:complexType>
+			<xs:choice minOccurs="0" maxOccurs="unbounded">
+				<xs:element name="Statistiche">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="IDGruppo" type="xs:int" minOccurs="0" />
+							<xs:element name="GruppoAssicurativo" type="xs:string" minOccurs="0" />
+                            <xs:element name="DallaData" type="xs:date" minOccurs="0" />
+                            <xs:element name="AllaData" type="xs:date" minOccurs="0" />
+							<xs:element name="IDAssicurazione" type="xs:int" minOccurs="0" />
+                            <xs:element name="Assicurazione" type="xs:string" minOccurs="0" />
+                            <xs:element name="ResponsabileCivile" type="xs:int" minOccurs="0" />
+                            <xs:element name="ResponsabileDaDefinire" type="xs:int" minOccurs="0" />
+                            <xs:element name="InfragruppoResponsabile" type="xs:int" minOccurs="0" />
+                            <xs:element name="InfragruppoNonResponsabile" type="xs:int" minOccurs="0" />
+                            <xs:element name="LiquidateTotali" type="xs:int" minOccurs="0" />
+                            <xs:element name="LiquidateParziali" type="xs:int" minOccurs="0" />
+                            <xs:element name="ResponsabileCivileImporto" type="xs:decimal" minOccurs="0" />
+                            <xs:element name="ResponsabileDaDefinireImporto" type="xs:decimal" minOccurs="0" />
+                            <xs:element name="InfragruppoResponsabileImporto" type="xs:decimal" minOccurs="0" />
+                            <xs:element name="InfragruppoNonResponsabileImporto" type="xs:decimal" minOccurs="0" />
+                            <xs:element name="LiquidateTotaliImporto" type="xs:decimal" minOccurs="0" />
+                            <xs:element name="LiquidateParzialiImporto" type="xs:decimal" minOccurs="0" />
+                            <xs:element name="MostraImporti" type="xs:boolean" minOccurs="0" />
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+            </xs:choice>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

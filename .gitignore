@@ -1,0 +1,23 @@
+# .NET
+bin/
+obj/
+*.user
+.vs/
+TestResults/
+
+# Node / Angular
+node_modules/
+dist/
+.angular/
+
+# Segreti e dati locali: MAI su Git
+.env
+docker/backup/*
+!docker/backup/README.md
+*.bak
+
+# macOS / editor
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json

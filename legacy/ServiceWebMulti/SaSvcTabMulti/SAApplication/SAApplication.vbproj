@@ -1,0 +1,1379 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>9.0.30729</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{21957954-89F8-46FA-A3D7-3FD53B42225D}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <RootNamespace>SAApplication</RootNamespace>
+    <AssemblyName>SAApplication</AssemblyName>
+    <FileAlignment>512</FileAlignment>
+    <MyType>Windows</MyType>
+    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+    <OptionExplicit>On</OptionExplicit>
+    <OptionCompare>Binary</OptionCompare>
+    <OptionStrict>Off</OptionStrict>
+    <OptionInfer>On</OptionInfer>
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+    <FileUpgradeFlags>
+    </FileUpgradeFlags>
+    <UpgradeBackupLocation>
+    </UpgradeBackupLocation>
+    <OldToolsVersion>3.5</OldToolsVersion>
+    <PublishUrl>publish\</PublishUrl>
+    <Install>true</Install>
+    <InstallFrom>Disk</InstallFrom>
+    <UpdateEnabled>false</UpdateEnabled>
+    <UpdateMode>Foreground</UpdateMode>
+    <UpdateInterval>7</UpdateInterval>
+    <UpdateIntervalUnits>Days</UpdateIntervalUnits>
+    <UpdatePeriodically>false</UpdatePeriodically>
+    <UpdateRequired>false</UpdateRequired>
+    <MapFileExtensions>true</MapFileExtensions>
+    <ApplicationRevision>0</ApplicationRevision>
+    <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
+    <IsWebBootstrapper>false</IsWebBootstrapper>
+    <UseApplicationTrust>false</UseApplicationTrust>
+    <BootstrapperEnabled>true</BootstrapperEnabled>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>Full</DebugType>
+    <DefineDebug>true</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DocumentationFile>
+    </DocumentationFile>
+    <NoWarn>41999,42016</NoWarn>
+    <WarningsAsErrors>41998,42004,42024,42025,42026,42029,42030,42031,42099,42104,42105,42106,42107,42108,42109</WarningsAsErrors>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <DefineDebug>false</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DocumentationFile>
+    </DocumentationFile>
+    <NoWarn>41999,42016</NoWarn>
+    <WarningsAsErrors>41998,42004,42024,42025,42026,42029,42030,42031,42099,42104,42105,42106,42107,42108,42109</WarningsAsErrors>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="CarlosAg.ExcelXmlWriter, Version=1.0.0.6, Culture=neutral">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\SAWebMulti\Componenti\CarlosAg.ExcelXmlWriter.dll</HintPath>
+    </Reference>
+    <Reference Include="hpn, Version=4.0.0.6, Culture=neutral, PublicKeyToken=8f49dfbd73b92d07, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\SAWebMulti\Componenti\HtmlToPdf\hpn.dll</HintPath>
+    </Reference>
+    <Reference Include="ICSharpCode.SharpZipLib, Version=0.86.0.518, Culture=neutral, PublicKeyToken=1b03e6acf1164f73, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\SAWebMulti\Componenti\ICSharpCode.SharpZipLib.dll</HintPath>
+    </Reference>
+    <Reference Include="itextsharp">
+      <HintPath>..\..\SAWebMulti\Componenti\itextsharp.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.WinForms, Version=11.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Componenti\Microsoft.ReportViewer.WinForms.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.configuration" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Data.DataSetExtensions">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Core">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Xml.Linq">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Import Include="Microsoft.VisualBasic" />
+    <Import Include="System" />
+    <Import Include="System.Collections" />
+    <Import Include="System.Collections.Generic" />
+    <Import Include="System.Data" />
+    <Import Include="System.Diagnostics" />
+    <Import Include="System.Linq" />
+    <Import Include="System.Xml.Linq" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Collection\Coda.vb" />
+    <Compile Include="Collection\CodaPassi.vb" />
+    <Compile Include="Collection\CollezionePassi.vb" />
+    <Compile Include="Collection\Pila.vb" />
+    <Compile Include="Collection\PilaTracce.vb" />
+    <Compile Include="Controller\CartaServizi.vb" />
+    <Compile Include="Controller\CommittenteController.vb" />
+    <Compile Include="Controller\Comunicazioni\MessaggioController.vb" />
+    <Compile Include="Controller\Comunicazioni\SpedizioneController.vb" />
+    <Compile Include="Controller\Documenti\AnticipoFattureController.vb" />
+    <Compile Include="Controller\Documenti\AttivazioneEnteController.vb" />
+    <Compile Include="Controller\Documenti\CiccioMiccioController.vb" />
+    <Compile Include="Controller\Documenti\Componenti\AccontoController.vb" />
+    <Compile Include="Controller\Documenti\Componenti\AdempimentoPagamentoController.vb" />
+    <Compile Include="Controller\Documenti\Componenti\AnticipoFatturaController.vb" />
+    <Compile Include="Controller\Documenti\Componenti\DettaglioInfrazioneController.vb" />
+    <Compile Include="Controller\Documenti\Componenti\ElementoDanneggiatoController.vb" />
+    <Compile Include="Controller\Supporto\Anagrafica\BonificoFornitoreController.vb" />
+    <Compile Include="Controller\Supporto\Anagrafica\FatturaFornitoreController.vb" />
+    <Compile Include="Controller\Supporto\Pratiche\FatturaAgenziaController.vb" />
+    <Compile Include="Controller\Documenti\Componenti\ImportoLiquidatoController.vb" />
+    <Compile Include="Controller\Documenti\Componenti\InterventoPraticaController.vb" />
+    <Compile Include="Controller\Documenti\Componenti\TariffarioController.vb" />
+    <Compile Include="Controller\Documenti\Componenti\VariabileModelloController.vb" />
+    <Compile Include="Controller\Documenti\Componenti\VeicoloController.vb" />
+    <Compile Include="Controller\Documenti\Componenti\VeicoloTrasparenzaController.vb" />
+    <Compile Include="Controller\Documenti\FormularioController.vb" />
+    <Compile Include="Controller\Documenti\InfrazioneController.vb" />
+    <Compile Include="Controller\Documenti\PagamentoController.vb" />
+    <Compile Include="Controller\Documenti\PraticaController.vb" />
+    <Compile Include="Controller\Documenti\ProFormaController.vb" />
+    <Compile Include="Controller\Documenti\TrasparenzaController.vb" />
+    <Compile Include="Controller\StoricoController.vb" />
+    <Compile Include="Controller\Supporto\Anagrafica\AssicurazioneController.vb" />
+    <Compile Include="Controller\Supporto\Anagrafica\BancaController.vb" />
+    <Compile Include="Controller\Supporto\Anagrafica\ChiamanteController.vb" />
+    <Compile Include="Controller\Supporto\Anagrafica\ContoCorrenteController.vb" />
+    <Compile Include="Controller\Supporto\Anagrafica\ContrattoFornitoreController.vb" />
+    <Compile Include="Controller\Supporto\Anagrafica\ConvenzioneController.vb" />
+    <Compile Include="Controller\Supporto\Anagrafica\LiquidatoreController.vb" />
+    <Compile Include="Controller\Supporto\Anagrafica\RateizzazioneFornitoreController.vb" />
+    <Compile Include="Controller\Supporto\Anagrafica\SedeAssicurazioneController.vb" />
+    <Compile Include="Controller\Supporto\Anagrafica\DelegaIncassoController.vb" />
+    <Compile Include="Controller\Supporto\Anagrafica\DocumentazioneAggiuntivaController.vb" />
+    <Compile Include="Controller\Supporto\Anagrafica\DotazioneController.vb" />
+    <Compile Include="Controller\Supporto\Anagrafica\FornitoreController.vb" />
+    <Compile Include="Controller\Supporto\Anagrafica\ListaDistribuzioneController.vb" />
+    <Compile Include="Controller\Supporto\Anagrafica\MaterialeController.vb" />
+    <Compile Include="Controller\Supporto\Anagrafica\RataFornitoreController.vb" />
+    <Compile Include="Controller\Supporto\Anagrafica\RichiamoFornitoreController.vb" />
+    <Compile Include="Controller\Supporto\Anagrafica\RifiutoController.vb" />
+    <Compile Include="Controller\Supporto\Anagrafica\UtenteSoftController.vb" />
+    <Compile Include="Controller\Supporto\Anagrafica\ZonaConsapController.vb" />
+    <Compile Include="Controller\Supporto\Pratiche\AzioneRichiestaVerbaleController.vb" />
+    <Compile Include="Controller\Supporto\Pratiche\IncassatoAgenziaController.vb" />
+    <Compile Include="Controller\Supporto\Pratiche\ModelloIterLiquidativoController.vb" />
+    <Compile Include="Controller\Supporto\Pratiche\SoccorsoVeicoloController.vb" />
+    <Compile Include="Oggetti\Supporto\Anagrafica\BonificoFornitore.vb" />
+    <Compile Include="Oggetti\Supporto\Anagrafica\FatturaFornitore.vb" />
+    <Compile Include="Report\DataSet\DsResocontoLiquidazioni.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>DsResocontoLiquidazioni.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Report\DataSet\DsStampaCAI.Designer.vb">
+      <DependentUpon>DsStampaCAI.xsd</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="Report\DataSet\DsStampaCAI.vb">
+      <DependentUpon>DsStampaCAI.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Report\DataSet\DsCLO.Designer.vb">
+      <DependentUpon>DsCLO.xsd</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="Report\DataSet\DsAgenzieAssicurative.Designer.vb">
+      <DependentUpon>DsAgenzieAssicurative.xsd</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Include="Report\DataSet\DsCompensiBySD.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>DsCompensiBySD.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Report\DataSet\DsCompensiBySD.vb">
+      <DependentUpon>DsCompensiBySD.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Report\DataSet\dsProvvigioniByFornitore.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>dsProvvigioniByFornitore.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Oggetti\Documenti\Componenti\AdempimentoPagamento.vb" />
+    <Compile Include="Oggetti\Documenti\Componenti\DettaglioInfrazione.vb" />
+    <Compile Include="Oggetti\Supporto\Pratiche\FatturaAgenzia.vb" />
+    <Compile Include="Oggetti\Supporto\Pratiche\FatturaClienteCartaServizi.vb" />
+    <Compile Include="Oggetti\Supporto\Pratiche\IncassatoAgenzia.vb" />
+    <Compile Include="Oggetti\Supporto\Anagrafica\ContrattoFornitore.vb" />
+    <Compile Include="Oggetti\Supporto\Anagrafica\Liquidatore.vb" />
+    <Compile Include="Oggetti\Supporto\Anagrafica\SedeAssicurazione.vb" />
+    <Compile Include="Controller\Supporto\Anagrafica\ServizioAggiuntivoController.vb" />
+    <Compile Include="Controller\Supporto\Anagrafica\TipologiaProtocolloController.vb" />
+    <Compile Include="Controller\Supporto\Anagrafica\TipoRifiutoController.vb" />
+    <Compile Include="Controller\Supporto\Anagrafica\ZonaController.vb" />
+    <Compile Include="Controller\Supporto\Elementi\AllegatiFascicoloController.vb" />
+    <Compile Include="Controller\Supporto\Elementi\TabellaCorrelataController.vb" />
+    <Compile Include="Controller\DocumentoController.vb">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Controller\OrganigrammaController.vb">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Controller\RicercaController.vb">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Controller\RuoloController.vb" />
+    <Compile Include="Controller\Supporto\ComuneController.vb" />
+    <Compile Include="Controller\Supporto\Anagrafica\ContattoController.vb">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Controller\Supporto\Anagrafica\PersonaController.vb">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Controller\Supporto\Anagrafica\TipoGenericoController.vb">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Controller\Supporto\ElementoFascicoloController.vb">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Controller\Supporto\FascicoloController.vb" />
+    <Compile Include="Controller\Supporto\FunzioneController.vb">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Controller\Supporto\IndirizzoController.vb">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Controller\Supporto\LoggerController.vb" />
+    <Compile Include="Controller\Supporto\ModelloDocumentoController.vb">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Controller\Supporto\NotificaController.vb" />
+    <Compile Include="Controller\Supporto\Pratiche\AzioneIterLiquidativoController.vb" />
+    <Compile Include="Controller\Supporto\Pratiche\IterLiquidativoController.vb" />
+    <Compile Include="Controller\Supporto\Pratiche\MessaInMoraConsapController.vb" />
+    <Compile Include="Controller\Supporto\Pratiche\MessaInMoraController.vb" />
+    <Compile Include="Oggetti\Supporto\Anagrafica\Dotazione.vb" />
+    <Compile Include="Oggetti\Supporto\Anagrafica\RataFornitore.vb" />
+    <Compile Include="Oggetti\Supporto\Anagrafica\RateizzazioneFornitore.vb" />
+    <Compile Include="Oggetti\Supporto\Anagrafica\RichiamoFornitore.vb" />
+    <Compile Include="Oggetti\Supporto\Anagrafica\ServizioAggiuntivo.vb" />
+    <Compile Include="Oggetti\Supporto\Anagrafica\UtenteSoft.vb" />
+    <Compile Include="Oggetti\Supporto\Anagrafica\ZonaConsap.vb" />
+    <Compile Include="Oggetti\Supporto\Notifica.vb" />
+    <Compile Include="Controller\Supporto\OggettoAnagraficaController.vb">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Controller\Supporto\Pratiche\RichiestaISVAPController.vb" />
+    <Compile Include="Controller\Supporto\Pratiche\RichiestaVerbaleIntegraleController.vb" />
+    <Compile Include="Controller\Supporto\Pratiche\RigaRichiestaVerbaleIntegraleController.vb" />
+    <Compile Include="Controller\Supporto\Pratiche\VerificaLetteraRCController.vb" />
+    <Compile Include="Controller\Supporto\Pratiche\VerificaVerbaleController.vb" />
+    <Compile Include="Controller\Supporto\ProvinciaController.vb" />
+    <Compile Include="Controller\Supporto\RegioneController.vb" />
+    <Compile Include="Controller\Supporto\RisorsaController.vb" />
+    <Compile Include="Controller\Supporto\RuoloOrganizzativoController.vb" />
+    <Compile Include="Controller\Supporto\StampaController.vb" />
+    <Compile Include="Controller\Supporto\SezioneController.vb">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Controller\UtenteController.vb" />
+    <Compile Include="Controller\WokFlow\NastroController.vb">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Controller\WokFlow\Passi\AlternativaController.vb">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Controller\WokFlow\Passi\AzioneController.vb">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Controller\WokFlow\Passi\ConfermaController.vb">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Controller\WokFlow\Passi\OperazioneController.vb">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Controller\WokFlow\Passi\Opzione.vb">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Controller\WokFlow\Passi\ProceduraController.vb">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Controller\WokFlow\Passi\SottoProcessoController.vb">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Controller\WokFlow\PassoController.vb">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Controller\WokFlow\TipoWorkFlowController.vb">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Controller\WokFlow\TracciaController.vb">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Controller\WorkFlowController.vb">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Data\DataManager.vb" />
+    <Compile Include="Data\DataUtility.vb" />
+    <Compile Include="Eccezioni\Errore.vb" />
+    <Compile Include="Eccezioni\GretaEasyEccezione.vb" />
+    <Compile Include="Eccezioni\ManagerErrori.vb" />
+    <Compile Include="My Project\AssemblyInfo.vb" />
+    <Compile Include="My Project\Application.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Application.myapp</DependentUpon>
+    </Compile>
+    <Compile Include="My Project\Resources.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="My Project\Settings.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <Compile Include="Oggetti\Committente.vb" />
+    <Compile Include="Oggetti\Comunicazioni\Messaggio.vb" />
+    <Compile Include="Oggetti\Comunicazioni\Spedizione.vb" />
+    <Compile Include="Oggetti\Documenti\AnticipoFatture.vb" />
+    <Compile Include="Oggetti\Documenti\AttivazioneEnte.vb" />
+    <Compile Include="Oggetti\Documenti\Componenti\Acconto.vb" />
+    <Compile Include="Oggetti\Documenti\Componenti\AnticipoFattura.vb" />
+    <Compile Include="Oggetti\Documenti\Componenti\ElementoDanneggiato.vb" />
+    <Compile Include="Oggetti\Documenti\Componenti\ImportoLiquidato.vb" />
+    <Compile Include="Oggetti\Documenti\Componenti\InterventoPratica.vb" />
+    <Compile Include="Oggetti\Documenti\Componenti\ModelloTesto.vb" />
+    <Compile Include="Oggetti\Documenti\Componenti\Frequenza.vb" />
+    <Compile Include="Oggetti\Documenti\Componenti\Tariffario.vb" />
+    <Compile Include="Oggetti\Documenti\Componenti\VariabileModello.vb" />
+    <Compile Include="Oggetti\Documenti\Componenti\Veicolo.vb" />
+    <Compile Include="Oggetti\Documenti\Componenti\VeicoloTrasparenza.vb" />
+    <Compile Include="Oggetti\Documenti\Formulario.vb" />
+    <Compile Include="Oggetti\Documenti\Infrazione.vb" />
+    <Compile Include="Oggetti\Documenti\Pagamento.vb" />
+    <Compile Include="Oggetti\Documenti\Pratica.vb" />
+    <Compile Include="Oggetti\Documenti\ProForma.vb" />
+    <Compile Include="Oggetti\Documenti\Trasparenza.vb" />
+    <Compile Include="Oggetti\Storico.vb" />
+    <Compile Include="Oggetti\Supporto\Anagrafica\Assicurazione.vb" />
+    <Compile Include="Oggetti\Supporto\Anagrafica\Chiamante.vb" />
+    <Compile Include="Oggetti\Supporto\Anagrafica\ContoCorrente.vb" />
+    <Compile Include="Oggetti\Supporto\Anagrafica\Convenzione.vb" />
+    <Compile Include="Oggetti\Supporto\Anagrafica\DelegaIncasso.vb" />
+    <Compile Include="Oggetti\Supporto\Anagrafica\DocumentazioneAggiuntiva.vb" />
+    <Compile Include="Oggetti\Supporto\Anagrafica\Fornitore.vb" />
+    <Compile Include="Oggetti\Supporto\Anagrafica\ListaDistribuzione.vb" />
+    <Compile Include="Oggetti\Supporto\Anagrafica\Materiale.vb" />
+    <Compile Include="Oggetti\Supporto\Anagrafica\PennaFornitore.vb" />
+    <Compile Include="Oggetti\Supporto\Anagrafica\Rifiuto.vb" />
+    <Compile Include="Oggetti\Supporto\Anagrafica\TipologiaProtocollo.vb" />
+    <Compile Include="Oggetti\Supporto\Anagrafica\TipoRifiuto.vb" />
+    <Compile Include="Oggetti\Supporto\Anagrafica\TipoTariffario.vb" />
+    <Compile Include="Oggetti\Supporto\Anagrafica\Zona.vb" />
+    <Compile Include="Oggetti\Supporto\Banca.vb" />
+    <Compile Include="Oggetti\Supporto\Elementi\AllegatiFascicolo.vb" />
+    <Compile Include="Oggetti\Documenti\Prove\CiccioMiccio.vb" />
+    <Compile Include="Oggetti\Documento.vb" />
+    <Compile Include="Oggetti\IDinamica.vb" />
+    <Compile Include="Oggetti\IOggetto.vb" />
+    <Compile Include="Oggetti\OggettoPadre.vb" />
+    <Compile Include="Oggetti\Organigramma.vb" />
+    <Compile Include="Oggetti\Ricerca.vb" />
+    <Compile Include="Oggetti\Ruolo.vb" />
+    <Compile Include="Oggetti\Supporto\Anagrafica\Contatto.vb" />
+    <Compile Include="Oggetti\Supporto\Anagrafica\Persona.vb" />
+    <Compile Include="Oggetti\Supporto\Anagrafica\TipoGenerico.vb" />
+    <Compile Include="Oggetti\Supporto\Campo.vb" />
+    <Compile Include="Oggetti\Supporto\Comune.vb" />
+    <Compile Include="Oggetti\Supporto\ElementoFascicolo.vb" />
+    <Compile Include="Oggetti\Supporto\Fascicolo.vb" />
+    <Compile Include="Oggetti\Supporto\Logger.vb" />
+    <Compile Include="Oggetti\Supporto\OggettoAnagrafica.vb" />
+    <Compile Include="Oggetti\Supporto\Funzione.vb" />
+    <Compile Include="Oggetti\Supporto\Indirizzo.vb" />
+    <Compile Include="Oggetti\Supporto\ModelloDocumento.vb" />
+    <Compile Include="Oggetti\Supporto\Pratiche\AzioneIterLiquidativo.vb" />
+    <Compile Include="Oggetti\Supporto\Pratiche\AzioneRichiestaVerbale.vb" />
+    <Compile Include="Oggetti\Supporto\Pratiche\IterLiquidativo.vb" />
+    <Compile Include="Oggetti\Supporto\Pratiche\MessaInMora.vb" />
+    <Compile Include="Oggetti\Supporto\Pratiche\MessaInMoraCONSAP.vb" />
+    <Compile Include="Oggetti\Supporto\Pratiche\ModelloIterLiquidativo.vb" />
+    <Compile Include="Oggetti\Supporto\Pratiche\RichiestaISVAP.vb" />
+    <Compile Include="Oggetti\Supporto\Pratiche\RichiestaVerbaleIntegrale.vb" />
+    <Compile Include="Oggetti\Supporto\Pratiche\RigaRichiestaVerbaleIntegrale.vb" />
+    <Compile Include="Oggetti\Supporto\Pratiche\SoccorsoVeicolo.vb" />
+    <Compile Include="Oggetti\Supporto\Pratiche\VerificaLetteraRC.vb" />
+    <Compile Include="Oggetti\Supporto\Pratiche\VerificaVerbale.vb" />
+    <Compile Include="Oggetti\Supporto\Property\AliquotaIVA.vb" />
+    <Compile Include="Oggetti\Supporto\Property\AliquoteRitenuta.vb" />
+    <Compile Include="Oggetti\Supporto\Property\CapitoloSpesa.vb" />
+    <Compile Include="Oggetti\Supporto\Property\IndiceIstat.vb" />
+    <Compile Include="Oggetti\Supporto\Property\TipologiaSpesa.vb" />
+    <Compile Include="Oggetti\Supporto\Provincia.vb" />
+    <Compile Include="Oggetti\Supporto\Regione.vb" />
+    <Compile Include="Oggetti\Supporto\Risorsa.vb" />
+    <Compile Include="Oggetti\Supporto\RuoloOrganizzativo.vb" />
+    <Compile Include="Oggetti\Supporto\Sezione.vb" />
+    <Compile Include="Oggetti\Supporto\Sicurezza.vb" />
+    <Compile Include="Oggetti\Supporto\SicurezzaUtente.vb" />
+    <Compile Include="Oggetti\Supporto\Elementi\TabellaCorrelata.vb" />
+    <Compile Include="Oggetti\Supporto\Stampa.vb" />
+    <Compile Include="Oggetti\Utente.vb" />
+    <Compile Include="Oggetti\WokFlow\Nastro.vb" />
+    <Compile Include="Oggetti\WokFlow\Passi\Alternativa.vb" />
+    <Compile Include="Oggetti\WokFlow\Passi\Azione.vb" />
+    <Compile Include="Oggetti\WokFlow\Passi\Conferma.vb" />
+    <Compile Include="Oggetti\WokFlow\Passi\Operazione.vb" />
+    <Compile Include="Oggetti\WokFlow\Passi\Opzione.vb" />
+    <Compile Include="Oggetti\WokFlow\Passi\Procedura.vb" />
+    <Compile Include="Oggetti\WokFlow\Passi\SottoProcesso.vb" />
+    <Compile Include="Oggetti\WokFlow\Passo.vb" />
+    <Compile Include="Oggetti\WokFlow\TipoWorkFlow.vb" />
+    <Compile Include="Oggetti\WokFlow\Traccia.vb" />
+    <Compile Include="Oggetti\WorkFlow.vb" />
+    <Compile Include="Report\DataSet\CartaServizi.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>CartaServizi.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Report\DataSet\ControlloTerritorio.Designer.vb">
+      <DependentUpon>ControlloTerritorio.xsd</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Include="Report\DataSet\ConvenzioniScadute.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ConvenzioniScadute.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Report\DataSet\DsAnticipoFatture.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>DsAnticipoFatture.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Report\DataSet\DsInfrazione.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>DsInfrazione.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Report\DataSet\dsProvvigioniByFornitore.vb">
+      <DependentUpon>dsProvvigioniByFornitore.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Report\DataSet\DsStampaSversamento.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>DsStampaSversamento.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Report\DataSet\DsStampaSversamento.vb">
+      <DependentUpon>DsStampaSversamento.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Report\DataSet\DsStampaTrasparenza.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>DsStampaTrasparenza.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Report\DataSet\DsStampaTrasparenza.vb">
+      <DependentUpon>DsStampaTrasparenza.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Report\DataSet\DsStatisticheRifiuti.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>DsStatisticheRifiuti.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Report\DataSet\DsStatisticheVerbaliRichiesti.Designer.vb">
+      <DependentUpon>DsStatisticheVerbaliRichiesti.xsd</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Include="Report\DataSet\EntiNonConvenzionati.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>EntiNonConvenzionati.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Report\DataSet\LetteraMessaInMora.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>LetteraMessaInMora.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Report\DataSet\LetteraMessaInMoraCONSAP.Designer.vb">
+      <DependentUpon>LetteraMessaInMoraCONSAP.xsd</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Include="Report\DataSet\LettereRC.Designer.vb">
+      <DependentUpon>LettereRC.xsd</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Include="Report\DataSet\Pratiche1.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Pratiche.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Report\DataSet\Proforme1.Designer.vb">
+      <DependentUpon>Proforme.xsd</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Include="Report\DataSet\ResocontoChiamate.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ResocontoChiamate.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Report\DataSet\ResocontoCommerciale1.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ResocontoCommerciale.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Report\DataSet\ResocontoCompensiACI.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ResocontoCompensiACI.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Report\DataSet\ResocontoCompensiCLO.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ResocontoCompensiCLO.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Report\DataSet\RiepilogoAgenzie.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>RiepilogoAgenzie.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Report\DataSet\StatisticheCompagnieAssicurative.Designer.vb">
+      <DependentUpon>StatisticheCompagnieAssicurative.xsd</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Include="Report\DataSet\StatisticheConsultazioni.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>StatisticheConsultazioni.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Report\DataSet\StatisticheCorpi.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>StatisticheCorpi.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Report\DataSet\StatisticheEntiGestori1.Designer.vb">
+      <DependentUpon>StatisticheEntiGestori.xsd</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Include="Report\DataSet\StatisticheGruppiAssicurativi.Designer.vb">
+      <DependentUpon>StatisticheGruppiAssicurativi.xsd</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Include="Report\DataSet\StatisticheGruppiAssicurativiPerCompetenza.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>StatisticheGruppiAssicurativiPerCompetenza.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Report\DataSet\StatistichePratiche1.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>StatistichePratiche.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Report\DataSet\StatisticheProforme.Designer.vb">
+      <DependentUpon>StatisticheProforme.xsd</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Include="Report\DataSet\StatisticheRichiestaVerbale.Designer.vb">
+      <DependentUpon>StatisticheRichiestaVerbale.xsd</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Include="Report\DataSet\StatisticheRiepilogoCompagnie.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>StatisticheRiepilogoCompagnie.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Report\DataSet\RichiestaVerbale.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>RichiestaVerbale.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Utility\EventCalendar.vb" />
+    <Compile Include="Utility\Flussi.vb" />
+    <Compile Include="Utility\FunzioniData.vb" />
+    <Compile Include="Utility\Hashing.vb" />
+    <Compile Include="Utility\Mappe.vb" />
+    <Compile Include="Utility\Soap.vb" />
+    <Compile Include="Utility\Bancaria.vb" />
+    <Compile Include="Utility\BinderAttribute.vb" />
+    <Compile Include="Utility\CodiceFiscale.vb" />
+    <Compile Include="Utility\Crypt.vb" />
+    <Compile Include="Utility\Excel.vb" />
+    <Compile Include="Utility\FileSystem.vb" />
+    <Compile Include="Utility\Ftp.vb" />
+    <Compile Include="Utility\GenericComparer.vb" />
+    <Compile Include="Utility\GenericCompressor.vb" />
+    <Compile Include="Utility\GenericEqualityComparer.vb" />
+    <Compile Include="Utility\GenericLogicalConditional.vb" />
+    <Compile Include="Utility\GenericPredicate.vb" />
+    <Compile Include="Utility\GestioneOgetti.vb" />
+    <Compile Include="Utility\Grafica.vb" />
+    <Compile Include="Utility\Immagini.vb" />
+    <Compile Include="Utility\PDF.vb" />
+    <Compile Include="Utility\PDFUtility.vb" />
+    <Compile Include="Utility\Statistiche.vb" />
+    <Compile Include="Utility\Estensioni.vb" />
+    <Compile Include="Utility\Tiff.vb" />
+    <Compile Include="Utility\Varie.vb" />
+    <Compile Include="Utility\Zip.vb" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="My Project\Resources.resx">
+      <Generator>VbMyResourcesResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.vb</LastGenOutput>
+      <CustomToolNamespace>My.Resources</CustomToolNamespace>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <None Include="My Project\DataSources\DsCLO.datasource" />
+    <None Include="My Project\DataSources\DsResocontoLiquidazioni.datasource" />
+    <None Include="Report\DataSet\DsResocontoLiquidazioni.xsc">
+      <DependentUpon>DsResocontoLiquidazioni.xsd</DependentUpon>
+    </None>
+    <None Include="Report\DataSet\DsResocontoLiquidazioni.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>DsResocontoLiquidazioni.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="Report\DataSet\DsResocontoLiquidazioni.xss">
+      <DependentUpon>DsResocontoLiquidazioni.xsd</DependentUpon>
+    </None>
+    <None Include="Report\DataSet\DsStampaCAI.xsc">
+      <DependentUpon>DsStampaCAI.xsd</DependentUpon>
+    </None>
+    <None Include="Report\DataSet\DsStampaCAI.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>DsStampaCAI.Designer.vb</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Report\DataSet\DsStampaCAI.xss">
+      <DependentUpon>DsStampaCAI.xsd</DependentUpon>
+    </None>
+    <None Include="Report\DataSet\DsCLO.xsc">
+      <DependentUpon>DsCLO.xsd</DependentUpon>
+    </None>
+    <None Include="Report\DataSet\DsCLO.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>DsCLO.Designer.vb</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Report\DataSet\DsCLO.xss">
+      <DependentUpon>DsCLO.xsd</DependentUpon>
+    </None>
+    <None Include="Report\DataSet\StatisticheProforme.xsc">
+      <DependentUpon>StatisticheProforme.xsd</DependentUpon>
+    </None>
+    <None Include="Report\DataSet\StatisticheProforme.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>StatisticheProforme.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="Report\DataSet\StatisticheProforme.xss">
+      <DependentUpon>StatisticheProforme.xsd</DependentUpon>
+    </None>
+    <None Include="Report\PagamentoEnteCS.rdlc">
+      <SubType>Designer</SubType>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Report\CartaTutor.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Report\FatturaCLO.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Report\RiepilogoBonificiCLO.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Report\StampaModuloCAI.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Report\PagamentoBonusCLO.rdlc">
+      <SubType>Designer</SubType>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Report\ResocontoLiquidazioni.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <EmbeddedResource Include="Report\StampaCompensiBySD.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <None Include="Report\DataSet\DsAgenzieAssicurative.xsc">
+      <DependentUpon>DsAgenzieAssicurative.xsd</DependentUpon>
+    </None>
+    <None Include="Report\DataSet\DsAgenzieAssicurative.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>DsAgenzieAssicurative.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="Report\DataSet\DsAgenzieAssicurative.xss">
+      <DependentUpon>DsAgenzieAssicurative.xsd</DependentUpon>
+    </None>
+    <None Include="Report\DataSet\DsCompensiBySD.xsc">
+      <DependentUpon>DsCompensiBySD.xsd</DependentUpon>
+    </None>
+    <None Include="Report\DataSet\DsCompensiBySD.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>DsCompensiBySD.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="Report\DataSet\DsCompensiBySD.xss">
+      <DependentUpon>DsCompensiBySD.xsd</DependentUpon>
+    </None>
+    <None Include="Report\DataSet\dsProvvigioniByFornitore.xsc">
+      <DependentUpon>dsProvvigioniByFornitore.xsd</DependentUpon>
+    </None>
+    <None Include="Report\DataSet\dsProvvigioniByFornitore.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>dsProvvigioniByFornitore.Designer.vb</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Report\DataSet\dsProvvigioniByFornitore.xss">
+      <DependentUpon>dsProvvigioniByFornitore.xsd</DependentUpon>
+    </None>
+    <None Include="My Project\DataSources\CartaServizi.datasource" />
+    <None Include="My Project\DataSources\DsAgenzieAssicurative.datasource" />
+    <None Include="My Project\DataSources\RiepilogoAgenzie.datasource" />
+    <None Include="Report\DataSet\CartaServizi.xsc">
+      <DependentUpon>CartaServizi.xsd</DependentUpon>
+    </None>
+    <None Include="Report\DataSet\CartaServizi.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>CartaServizi.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="Report\DataSet\CartaServizi.xss">
+      <DependentUpon>CartaServizi.xsd</DependentUpon>
+    </None>
+    <None Include="Report\DataSet\Pagamenti.xss">
+      <DependentUpon>Pagamenti.xsd</DependentUpon>
+    </None>
+    <None Include="Report\DataSet\Proforme.xsc">
+      <DependentUpon>Proforme.xsd</DependentUpon>
+    </None>
+    <None Include="Report\DataSet\Proforme.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>Proforme1.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="Report\DataSet\Proforme.xss">
+      <DependentUpon>Proforme.xsd</DependentUpon>
+    </None>
+    <None Include="Report\DataSet\RiepilogoAgenzie.xsc">
+      <DependentUpon>RiepilogoAgenzie.xsd</DependentUpon>
+    </None>
+    <None Include="Report\DataSet\RiepilogoAgenzie.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>RiepilogoAgenzie.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="Report\DataSet\RiepilogoAgenzie.xss">
+      <DependentUpon>RiepilogoAgenzie.xsd</DependentUpon>
+    </None>
+    <None Include="Report\AgModuloAdesioneOLD.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Report\FatturaAgenziaAssicurativa.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Report\PagamentoAgenzia.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Report\AgModuloAdesione.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Report\CartaServizi.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Report\NotaDiCreditoAgenziaAssicurativa.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Report\ProvvigioniByFornitore.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Report\FatturaDealer.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <EmbeddedResource Include="Report\ResocontoCompensiACI.rdlc" />
+    <None Include="My Project\DataSources\DsStampaSversamento.datasource" />
+    <None Include="My Project\DataSources\StatisticheRiepilogoCompagnie.datasource" />
+    <None Include="Report\DataSet\DsStampaSversamento.xsc">
+      <DependentUpon>DsStampaSversamento.xsd</DependentUpon>
+    </None>
+    <None Include="Report\DataSet\DsStampaSversamento.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>DsStampaSversamento.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="Report\DataSet\DsStampaSversamento.xss">
+      <DependentUpon>DsStampaSversamento.xsd</DependentUpon>
+    </None>
+    <None Include="Report\DataSet\DsStampaTrasparenza.xsc">
+      <DependentUpon>DsStampaTrasparenza.xsd</DependentUpon>
+    </None>
+    <None Include="Report\DataSet\DsStampaTrasparenza.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>DsStampaTrasparenza.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="Report\DataSet\DsStampaTrasparenza.xss">
+      <DependentUpon>DsStampaTrasparenza.xsd</DependentUpon>
+    </None>
+    <None Include="Report\FatturaGestore.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Report\PagamentoCLO.rdlc">
+      <SubType>Designer</SubType>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Report\Sr_VeicoliPratica.rdlc" />
+    <None Include="Report\StampaTrasparenza.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Report\StatisticheCorpi.rdlc" />
+    <None Include="Report\StatisticheGruppiAssicurativiPerCompetenza.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Report\StatisticheRiepilogoCompagnie.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="My Project\DataSources\DsStampaTrasparenza.datasource" />
+    <None Include="Report\DataSet\DsAnticipoFatture.xss">
+      <DependentUpon>DsAnticipoFatture.xsd</DependentUpon>
+    </None>
+    <None Include="Report\DataSet\StatisticheCompagnieAssicurative.xsc">
+      <DependentUpon>StatisticheCompagnieAssicurative.xsd</DependentUpon>
+    </None>
+    <None Include="Report\DataSet\StatisticheCompagnieAssicurative.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>StatisticheCompagnieAssicurative.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="Report\DataSet\StatisticheCompagnieAssicurative.xss">
+      <DependentUpon>StatisticheCompagnieAssicurative.xsd</DependentUpon>
+    </None>
+    <None Include="Report\DataSet\StatisticheRiepilogoCompagnie.xsc">
+      <DependentUpon>StatisticheRiepilogoCompagnie.xsd</DependentUpon>
+    </None>
+    <None Include="Report\DataSet\StatisticheRiepilogoCompagnie.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>StatisticheRiepilogoCompagnie.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="Report\DataSet\StatisticheRiepilogoCompagnie.xss">
+      <DependentUpon>StatisticheRiepilogoCompagnie.xsd</DependentUpon>
+    </None>
+    <None Include="Report\LetteraRichiestaVerbale.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Report\StatisticheRifiuti.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="My Project\DataSources\DsStatisticheRifiuti.datasource" />
+    <None Include="My Project\DataSources\DsStatisticheVerbaliRichiesti.datasource" />
+    <None Include="Report\DataSet\DsStatisticheRifiuti.xsc">
+      <DependentUpon>DsStatisticheRifiuti.xsd</DependentUpon>
+    </None>
+    <None Include="Report\DataSet\DsStatisticheRifiuti.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>DsStatisticheRifiuti.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="Report\DataSet\DsStatisticheRifiuti.xss">
+      <DependentUpon>DsStatisticheRifiuti.xsd</DependentUpon>
+    </None>
+    <None Include="Report\DataSet\DsStatisticheVerbaliRichiesti.xsc">
+      <DependentUpon>DsStatisticheVerbaliRichiesti.xsd</DependentUpon>
+    </None>
+    <None Include="Report\DataSet\DsStatisticheVerbaliRichiesti.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>DsStatisticheVerbaliRichiesti.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="Report\DataSet\DsStatisticheVerbaliRichiesti.xss">
+      <DependentUpon>DsStatisticheVerbaliRichiesti.xsd</DependentUpon>
+    </None>
+    <None Include="Report\StatisticheControlloTerritorio.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Report\StatisticheVerbaliRichiesti.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="My Project\DataSources\LetteraMessaInMora.datasource" />
+    <None Include="My Project\DataSources\LetteraMessaInMoraCONSAP.datasource" />
+    <None Include="My Project\DataSources\SAApplication.Oggetti.Supporto.Anagrafica.Fornitore.datasource" />
+    <None Include="My Project\DataSources\SAApplication.Oggetti.Supporto.Pratiche.MessaInMoraCONSAP.datasource" />
+    <None Include="My Project\DataSources\SAApplication.Oggetti.Supporto.Pratiche.RichiestaISVAP.datasource" />
+    <None Include="Report\DataSet\ControlloTerritorio.xsc">
+      <DependentUpon>ControlloTerritorio.xsd</DependentUpon>
+    </None>
+    <None Include="Report\DataSet\ControlloTerritorio.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>ControlloTerritorio.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="Report\DataSet\ControlloTerritorio.xss">
+      <DependentUpon>ControlloTerritorio.xsd</DependentUpon>
+    </None>
+    <None Include="Report\DataSet\ConvenzioniScadute.xsc">
+      <DependentUpon>ConvenzioniScadute.xsd</DependentUpon>
+    </None>
+    <None Include="Report\DataSet\ConvenzioniScadute.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>ConvenzioniScadute.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="Report\DataSet\ConvenzioniScadute.xss">
+      <DependentUpon>ConvenzioniScadute.xsd</DependentUpon>
+    </None>
+    <None Include="Report\DataSet\LetteraMessaInMora.xsc">
+      <DependentUpon>LetteraMessaInMora.xsd</DependentUpon>
+    </None>
+    <None Include="Report\DataSet\LetteraMessaInMora.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>LetteraMessaInMora.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="Report\DataSet\LetteraMessaInMora.xss">
+      <DependentUpon>LetteraMessaInMora.xsd</DependentUpon>
+    </None>
+    <None Include="Report\DataSet\LetteraMessaInMoraCONSAP.xsc">
+      <DependentUpon>LetteraMessaInMoraCONSAP.xsd</DependentUpon>
+    </None>
+    <None Include="Report\DataSet\LetteraMessaInMoraCONSAP.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>LetteraMessaInMoraCONSAP.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="Report\DataSet\LetteraMessaInMoraCONSAP.xss">
+      <DependentUpon>LetteraMessaInMoraCONSAP.xsd</DependentUpon>
+    </None>
+    <None Include="Report\DataSet\LettereRC.xsc">
+      <DependentUpon>LettereRC.xsd</DependentUpon>
+    </None>
+    <None Include="Report\DataSet\LettereRC.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>LettereRC.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="Report\DataSet\LettereRC.xss">
+      <DependentUpon>LettereRC.xsd</DependentUpon>
+    </None>
+    <None Include="Report\LetteraMessaInMoraCONSAP.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Report\LetteraRichiestaISVAP.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Report\AllegatiMessaInMora.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Report\LetteraMessaInMoraRilevante.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Report\LetteraMessaInMoraInfrastruttura.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Report\ResocontoChiamate.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Report\ResocontoPerProvincia.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Report\Sr_AllegatiMessaInMora.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Report\StatisticheConvenzioniScadute.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Report\SollecitoRichiestaVerbale.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Report\StampaSversamento.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Report\RiepilogoCompensiAgenzie.rdlc">
+      <SubType>Designer</SubType>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Report\StampaRichiestaVerbale.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="My Project\DataSources\StatisticheGruppiAssicurativiPerCompetenza.datasource" />
+    <None Include="Report\RichiestaVerbale.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Report\StatisticheGruppiAssicurativi.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="app.config" />
+    <None Include="My Project\DataSources\StatisticheCorpi.datasource" />
+    <None Include="Report\DataSet\StatisticheCorpi.xsc">
+      <DependentUpon>StatisticheCorpi.xsd</DependentUpon>
+    </None>
+    <None Include="Report\DataSet\StatisticheCorpi.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>StatisticheCorpi.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="Report\DataSet\StatisticheCorpi.xss">
+      <DependentUpon>StatisticheCorpi.xsd</DependentUpon>
+    </None>
+    <None Include="Report\DataSet\StatisticheGruppiAssicurativi.xsc">
+      <DependentUpon>StatisticheGruppiAssicurativi.xsd</DependentUpon>
+    </None>
+    <None Include="Report\DataSet\StatisticheGruppiAssicurativi.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>StatisticheGruppiAssicurativi.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="Report\DataSet\StatisticheGruppiAssicurativi.xss">
+      <DependentUpon>StatisticheGruppiAssicurativi.xsd</DependentUpon>
+    </None>
+    <None Include="Report\DataSet\StatisticheGruppiAssicurativiPerCompetenza.xsc">
+      <DependentUpon>StatisticheGruppiAssicurativiPerCompetenza.xsd</DependentUpon>
+    </None>
+    <None Include="Report\DataSet\StatisticheGruppiAssicurativiPerCompetenza.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>StatisticheGruppiAssicurativiPerCompetenza.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="Report\DataSet\StatisticheGruppiAssicurativiPerCompetenza.xss">
+      <DependentUpon>StatisticheGruppiAssicurativiPerCompetenza.xsd</DependentUpon>
+    </None>
+    <None Include="Report\DataSet\StatisticheRichiestaVerbale.xsc">
+      <DependentUpon>StatisticheRichiestaVerbale.xsd</DependentUpon>
+    </None>
+    <None Include="Report\DataSet\StatisticheRichiestaVerbale.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>StatisticheRichiestaVerbale.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="Report\DataSet\StatisticheRichiestaVerbale.xss">
+      <DependentUpon>StatisticheRichiestaVerbale.xsd</DependentUpon>
+    </None>
+    <None Include="Report\StatisticheCompagnieAssicurative.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="My Project\DataSources\StatisticheCompagnieAssicurative.datasource" />
+    <None Include="Report\LetteraRC.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Report\SollecitoRC.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="My Project\DataSources\LettereRC.datasource" />
+    <None Include="Report\FatturaProforma.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Report\PagamentoCLOTrasparenza.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Report\PraticheDelGiorno.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Report\ResocontoFotoPratiche.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Report\ResocontoPerOperatore.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="My Project\DataSources\StatisticheGruppiAssicurativi.datasource" />
+    <None Include="Report\DataSet\ResocontoCompensiACI.xsc">
+      <DependentUpon>ResocontoCompensiACI.xsd</DependentUpon>
+    </None>
+    <None Include="Report\DataSet\ResocontoCompensiACI.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>ResocontoCompensiACI.Designer.vb</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Report\DataSet\ResocontoCompensiACI.xss">
+      <DependentUpon>ResocontoCompensiACI.xsd</DependentUpon>
+    </None>
+    <None Include="Report\DataSet\StatisticheEntiGestori.xsc">
+      <DependentUpon>StatisticheEntiGestori.xsd</DependentUpon>
+    </None>
+    <None Include="Report\DataSet\StatisticheEntiGestori.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>StatisticheEntiGestori1.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="My Project\DataSources\Pratiche.datasource" />
+    <None Include="Report\PagamentoACI.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="My Project\DataSources\DsInfrazione.datasource" />
+    <None Include="My Project\DataSources\Pagamenti.datasource" />
+    <None Include="My Project\DataSources\Proforme.datasource" />
+    <None Include="Report\DataSet\DsInfrazione.xsc">
+      <DependentUpon>DsInfrazione.xsd</DependentUpon>
+    </None>
+    <None Include="Report\DataSet\DsInfrazione.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>DsInfrazione.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="Report\DataSet\DsInfrazione.xss">
+      <DependentUpon>DsInfrazione.xsd</DependentUpon>
+    </None>
+    <None Include="Report\RichiamoInfrazione.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="My Project\DataSources\StatisticheRichiestaVerbale.datasource" />
+    <None Include="My Project\DataSources\StatisticheConsultazioni.datasource" />
+    <None Include="Report\ResocontoConsultazioni.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Report\AnticipoFatture.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Report\DataSet\DsAnticipoFatture.xsc">
+      <DependentUpon>DsAnticipoFatture.xsd</DependentUpon>
+    </None>
+    <None Include="Report\DataSet\EntiNonConvenzionati.xsc">
+      <DependentUpon>EntiNonConvenzionati.xsd</DependentUpon>
+    </None>
+    <None Include="Report\DataSet\Pagamenti.xsc">
+      <DependentUpon>Pagamenti.xsd</DependentUpon>
+    </None>
+    <None Include="Report\DataSet\Pratiche.xsc">
+      <DependentUpon>Pratiche.xsd</DependentUpon>
+    </None>
+    <None Include="Report\DataSet\ResocontoChiamate.xsc">
+      <DependentUpon>ResocontoChiamate.xsd</DependentUpon>
+    </None>
+    <None Include="Report\DataSet\ResocontoCommerciale.xsc">
+      <DependentUpon>ResocontoCommerciale.xsd</DependentUpon>
+    </None>
+    <None Include="Report\DataSet\ResocontoCompensiCLO.xsc">
+      <DependentUpon>ResocontoCompensiCLO.xsd</DependentUpon>
+    </None>
+    <None Include="Report\DataSet\StatisticheConsultazioni.xsc">
+      <DependentUpon>StatisticheConsultazioni.xsd</DependentUpon>
+    </None>
+    <None Include="Report\DataSet\StatisticheConsultazioni.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>StatisticheConsultazioni.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="Report\DataSet\StatisticheConsultazioni.xss">
+      <DependentUpon>StatisticheConsultazioni.xsd</DependentUpon>
+    </None>
+    <None Include="Report\DataSet\StatistichePratiche.xsc">
+      <DependentUpon>StatistichePratiche.xsd</DependentUpon>
+    </None>
+    <None Include="Report\EntiNonConvenzionati.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Report\LetteraControlloRifiuti.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Report\PagamentoCommerciali.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Report\PagamentoCorpi.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Report\PagamentoEnti.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Report\Pratica - Backup.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Report\Pratica.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Report\Proforma.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Report\ResocontoCommerciale.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Report\ResocontoCommercialeDettaglio.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Report\ResocontoCompensiCLO.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Report\Sr_Corpi.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Report\Sr_Fornitori.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Report\Sr_Fornitori2.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Report\Sr_Fornitori3.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Report\Sr_Veicoli.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Report\StatisticheEntiGestori.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Report\StatistichePratiche1.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Report\StatistichePratiche2.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Report\StatistichePratiche3.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Report\StatisticheProforme1A.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Report\StatisticheProforme1B.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Report\StatisticheProforme2A.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Report\StatisticheProforme3.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Report\StatisticheRichiestaVerbale.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Report\StimaProforma.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Report\DataSet\RichiestaVerbale.xsc">
+      <DependentUpon>RichiestaVerbale.xsd</DependentUpon>
+    </None>
+    <None Include="Report\DataSet\RichiestaVerbale.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>RichiestaVerbale.Designer.vb</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Report\DataSet\RichiestaVerbale.xss">
+      <DependentUpon>RichiestaVerbale.xsd</DependentUpon>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="My Project\Application.myapp">
+      <Generator>MyApplicationCodeGenerator</Generator>
+      <LastGenOutput>Application.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="My Project\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <CustomToolNamespace>My</CustomToolNamespace>
+      <LastGenOutput>Settings.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="Report\DataSet\DsAnticipoFatture.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>DsAnticipoFatture.Designer.vb</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Report\DataSet\EntiNonConvenzionati.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>EntiNonConvenzionati.Designer.vb</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Report\DataSet\Pagamenti.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Report\DataSet\Pratiche.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>Pratiche1.Designer.vb</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Report\DataSet\ResocontoChiamate.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>ResocontoChiamate.Designer.vb</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Report\DataSet\ResocontoCommerciale.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>ResocontoCommerciale1.Designer.vb</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Report\DataSet\ResocontoCompensiCLO.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>ResocontoCompensiCLO.Designer.vb</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Report\DataSet\StatistichePratiche.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>StatistichePratiche1.Designer.vb</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{967B4E0D-AD0C-4609-AB67-0FA40C0206D8}" />
+    <Service Include="{C0C07587-41A7-46C8-8FBD-3F9C8EBE2DDC}" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="LibrerieCom\gsdll32.dll">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Oggetti\Documenti\Contabilita\" />
+  </ItemGroup>
+  <ItemGroup>
+    <BootstrapperPackage Include="Microsoft.Net.Client.3.5">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1 Client Profile</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Windows.Installer.3.1">
+      <Visible>False</Visible>
+      <ProductName>Windows Installer 3.1</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Service References\" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.VisualBasic.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+  <PropertyGroup>
+    <PreBuildEvent>if exist "$(TargetPath).locked" del "$(TargetPath).locked"
+if not exist "$(TargetPath).locked" if exist "$(TargetPath)" move "$(TargetPath)" "$(TargetPath).locked"
+
+</PreBuildEvent>
+  </PropertyGroup>
+</Project>

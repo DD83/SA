@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/SAServices.ServiceEntity.Response" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/SAServices.ServiceEntity.Response" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:complexType name="Error">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ErrorCode" type="xs:int" />
+      <xs:element minOccurs="0" name="ErrorDescription" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Severity" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="Error" nillable="true" type="tns:Error" />
+  <xs:complexType name="ArrayOfFormError">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="FormError" nillable="true" type="tns:FormError" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfFormError" nillable="true" type="tns:ArrayOfFormError" />
+  <xs:complexType name="FormError">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ErrorCode" type="xs:int" />
+      <xs:element minOccurs="0" name="ErrorDescription" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Severity" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="FormError" nillable="true" type="tns:FormError" />
+</xs:schema>

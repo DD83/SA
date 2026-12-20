@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="ef193fa2-909a-4146-8f54-1c2da69cc917" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings>
+      <CollectionMapping TypeName="System.Collections.Generic.List`1" Category="List" />
+    </CollectionMappings>
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://localhost/SAServices/Svc/Utente.svc" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="ServiceUtente.wsdl" MetadataType="Wsdl" ID="582110ca-4117-4e71-8839-f317e9c153ac" SourceId="1" SourceUrl="http://localhost/SAServices/Svc/Utente.svc?wsdl" />
+    <MetadataFile FileName="Utente.xsd" MetadataType="Schema" ID="70581349-ecd1-4c7a-baa4-f35148c7a7bf" SourceId="1" SourceUrl="http://localhost/SAServices/Svc/Utente.svc?xsd=xsd2" />
+    <MetadataFile FileName="Utente1.xsd" MetadataType="Schema" ID="a722887f-3148-4211-a100-c383ae9cb910" SourceId="1" SourceUrl="http://localhost/SAServices/Svc/Utente.svc?xsd=xsd3" />
+    <MetadataFile FileName="Utente2.xsd" MetadataType="Schema" ID="ba9dd44f-cf8a-4b0b-bbae-0398037f8709" SourceId="1" SourceUrl="http://localhost/SAServices/Svc/Utente.svc?xsd=xsd1" />
+    <MetadataFile FileName="Utente3.xsd" MetadataType="Schema" ID="f6e2be1b-6491-4092-95f7-ecce99b27176" SourceId="1" SourceUrl="http://localhost/SAServices/Svc/Utente.svc?xsd=xsd7" />
+    <MetadataFile FileName="Utente4.xsd" MetadataType="Schema" ID="c9b6f964-23c5-4fd3-b153-490d05cd2468" SourceId="1" SourceUrl="http://localhost/SAServices/Svc/Utente.svc?xsd=xsd0" />
+    <MetadataFile FileName="Utente5.xsd" MetadataType="Schema" ID="6bf95716-2ce7-424f-a95c-172d1905895b" SourceId="1" SourceUrl="http://localhost/SAServices/Svc/Utente.svc?xsd=xsd6" />
+    <MetadataFile FileName="Utente.disco" MetadataType="Disco" ID="4a08338e-be8a-4349-b442-3cb8096be7e7" SourceId="1" SourceUrl="http://localhost/SAServices/Svc/Utente.svc?disco" />
+    <MetadataFile FileName="Utente6.xsd" MetadataType="Schema" ID="8a1de661-08c8-4756-8889-edf36f81dbaa" SourceId="1" SourceUrl="http://localhost/SAServices/Svc/Utente.svc?xsd=xsd4" />
+    <MetadataFile FileName="Utente7.xsd" MetadataType="Schema" ID="97a8ab8a-b0c0-4fe2-9452-a1aa96943422" SourceId="1" SourceUrl="http://localhost/SAServices/Svc/Utente.svc?xsd=xsd5" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

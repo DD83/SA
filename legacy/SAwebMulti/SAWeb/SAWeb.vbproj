@@ -1,0 +1,2783 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.8\build\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props" Condition="Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.8\build\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" />
+  <Import Project="..\packages\Microsoft.Net.Compilers.1.3.2\build\Microsoft.Net.Compilers.props" Condition="Exists('..\packages\Microsoft.Net.Compilers.1.3.2\build\Microsoft.Net.Compilers.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>9.0.21022</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{8EC5AAA8-6E4C-41FB-995A-8492EFC4486B}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{F184B08F-C81C-45F6-A57F-5ABD9991F28F}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <RootNamespace>SAWeb</RootNamespace>
+    <AssemblyName>SAWeb</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <OptionExplicit>On</OptionExplicit>
+    <OptionCompare>Binary</OptionCompare>
+    <OptionStrict>Off</OptionStrict>
+    <OptionInfer>On</OptionInfer>
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+    <FileUpgradeFlags>
+    </FileUpgradeFlags>
+    <OldToolsVersion>4.0</OldToolsVersion>
+    <UpgradeBackupLocation>
+    </UpgradeBackupLocation>
+    <TargetFrameworkProfile />
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <DefineDebug>true</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <OutputPath>bin\</OutputPath>
+    <DocumentationFile>
+    </DocumentationFile>
+    <NoWarn>41999,42016,42017,42018,42019,42032,42036,42353,42354,42355</NoWarn>
+    <WarningsAsErrors>42024,42099</WarningsAsErrors>
+    <PackageAsSingleFile>false</PackageAsSingleFile>
+    <PublishDatabases>false</PublishDatabases>
+    <ExcludeGeneratedDebugSymbol>false</ExcludeGeneratedDebugSymbol>
+    <ExcludeApp_Data>false</ExcludeApp_Data>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <DefineDebug>false</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DocumentationFile>
+    </DocumentationFile>
+    <NoWarn>41999,42016,42017,42018,42019,42032,42036,42353,42354,42355</NoWarn>
+    <WarningsAsErrors>42024,42099</WarningsAsErrors>
+    <PackageAsSingleFile>false</PackageAsSingleFile>
+    <PublishDatabases>false</PublishDatabases>
+    <ExcludeGeneratedDebugSymbol>true</ExcludeGeneratedDebugSymbol>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="AjaxControlToolkit, Version=4.1.50401.0, Culture=neutral, PublicKeyToken=28f01b0e84b6d53e, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Componenti\AjaxControlToolkit.dll</HintPath>
+    </Reference>
+    <Reference Include="itextsharp, Version=5.1.2.0, Culture=neutral, PublicKeyToken=8354ae6d2174ddca, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Componenti\itextsharp.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform, Version=1.0.8.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.8\lib\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.WinForms, Version=11.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Componenti\Microsoft.ReportViewer.WinForms.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=4.0.3.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Componenti\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Data.Linq">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.IO.Compression.FileSystem" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.ServiceModel">
+      <RequiredTargetFramework>3.0</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.ServiceModel.Web" />
+    <Reference Include="System.Transactions" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.Web.DynamicData">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Xml.Linq" />
+  </ItemGroup>
+  <ItemGroup>
+    <Import Include="Microsoft.VisualBasic" />
+    <Import Include="System" />
+    <Import Include="System.Collections" />
+    <Import Include="System.Collections.Generic" />
+    <Import Include="System.Data" />
+    <Import Include="System.Linq" />
+    <Import Include="System.Xml.Linq" />
+    <Import Include="System.Diagnostics" />
+    <Import Include="System.Collections.Specialized" />
+    <Import Include="System.Configuration" />
+    <Import Include="System.Text" />
+    <Import Include="System.Text.RegularExpressions" />
+    <Import Include="System.Web" />
+    <Import Include="System.Web.Caching" />
+    <Import Include="System.Web.SessionState" />
+    <Import Include="System.Web.Security" />
+    <Import Include="System.Web.Profile" />
+    <Import Include="System.Web.UI" />
+    <Import Include="System.Web.UI.WebControls" />
+    <Import Include="System.Web.UI.WebControls.WebParts" />
+    <Import Include="System.Web.UI.HtmlControls" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="App_GlobalResources\Common.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Common.resx</DependentUpon>
+    </Compile>
+    <Compile Include="App_GlobalResources\Common.pt-PT.designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Common.pt-PT.resx</DependentUpon>
+    </Compile>
+    <Compile Include="App_GlobalResources\Common.fr-FR.designer.vb">
+      <DependentUpon>Common.fr-FR.resx</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="App_GlobalResources\Common.ro-RO.designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Common.ro-RO.resx</DependentUpon>
+    </Compile>
+    <Compile Include="App_GlobalResources\Reports.fr-FR.designer.vb">
+      <DependentUpon>Reports.fr-FR.resx</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="App_GlobalResources\Reports.pt-PT.designer.vb">
+      <DependentUpon>Reports.pt-PT.resx</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="App_GlobalResources\Reports.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reports.resx</DependentUpon>
+    </Compile>
+    <Compile Include="App_GlobalResources\Reports.ro-RO.designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reports.ro-RO.resx</DependentUpon>
+    </Compile>
+    <Compile Include="blank.aspx.designer.vb">
+      <DependentUpon>blank.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="blank.aspx.vb">
+      <DependentUpon>blank.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Classi\Extensions.vb" />
+    <Compile Include="Classi\GoogleControl\Controller\ControllerGoogleMap.vb" />
+    <Compile Include="Classi\GoogleControl\Entity\GoogleMarker.vb" />
+    <Compile Include="Classi\GoogleControl\Servizi\IServizioGoogleMap.vb" />
+    <Compile Include="Classi\GoogleControl\Servizi\ServizioGoogleMap.vb" />
+    <Compile Include="Classi\GoogleObject.vb" />
+    <Compile Include="Classi\IControlloPasso.vb" />
+    <Compile Include="Classi\UserParameter.vb" />
+    <Compile Include="ComponentiTemplate\ComponentiDocumenti\GeChiamante.ascx.designer.vb">
+      <DependentUpon>GeChiamante.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="ComponentiTemplate\ComponentiDocumenti\GeChiamante.ascx.vb">
+      <DependentUpon>GeChiamante.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ComponentiTemplate\ComponentiDocumenti\VeicoliTrasparenza.ascx.designer.vb">
+      <DependentUpon>VeicoliTrasparenza.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="ComponentiTemplate\ComponentiDocumenti\VeicoliTrasparenza.ascx.vb">
+      <DependentUpon>VeicoliTrasparenza.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ComponentiTemplate\ComponentiDocumenti\GeEditorModello.ascx.designer.vb">
+      <DependentUpon>GeEditorModello.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="ComponentiTemplate\ComponentiDocumenti\GeEditorModello.ascx.vb">
+      <DependentUpon>GeEditorModello.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ComponentiTemplate\ComponentiDocumenti\GestioneFornitori.ascx.designer.vb">
+      <DependentUpon>GestioneFornitori.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="ComponentiTemplate\ComponentiDocumenti\GestioneFornitori.ascx.vb">
+      <DependentUpon>GestioneFornitori.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ComponentiTemplate\ComponentiDocumenti\GestioneFornitoriIntervenuti.ascx.designer.vb">
+      <DependentUpon>GestioneFornitoriIntervenuti.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="ComponentiTemplate\ComponentiDocumenti\GestioneFornitoriIntervenuti.ascx.vb">
+      <DependentUpon>GestioneFornitoriIntervenuti.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ComponentiTemplate\ComponentiDocumenti\GestioneVeicoli.ascx.designer.vb">
+      <DependentUpon>GestioneVeicoli.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="ComponentiTemplate\ComponentiDocumenti\GestioneVeicoli.ascx.vb">
+      <DependentUpon>GestioneVeicoli.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ComponentiTemplate\DettaglioIterLiquidativo.ascx.designer.vb">
+      <DependentUpon>DettaglioIterLiquidativo.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="ComponentiTemplate\DettaglioIterLiquidativo.ascx.vb">
+      <DependentUpon>DettaglioIterLiquidativo.ascx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="ComponentiTemplate\Fascicolo.ascx.designer.vb">
+      <DependentUpon>Fascicolo.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="ComponentiTemplate\Fascicolo.ascx.vb">
+      <DependentUpon>Fascicolo.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ComponentiTemplate\GeAutoCompleter.ascx.designer.vb">
+      <DependentUpon>GeAutoCompleter.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="ComponentiTemplate\GeAutoCompleter.ascx.vb">
+      <DependentUpon>GeAutoCompleter.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ComponentiTemplate\GeCard.ascx.designer.vb">
+      <DependentUpon>GeCard.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="ComponentiTemplate\GeCard.ascx.vb">
+      <DependentUpon>GeCard.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ComponentiTemplate\GecGoogleMapComponent.ascx.designer.vb">
+      <DependentUpon>GecGoogleMapComponent.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="ComponentiTemplate\GecGoogleMapComponent.ascx.vb">
+      <DependentUpon>GecGoogleMapComponent.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ComponentiTemplate\GeFascicoloAnteprima.ascx.designer.vb">
+      <DependentUpon>GeFascicoloAnteprima.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="ComponentiTemplate\GeFascicoloAnteprima.ascx.vb">
+      <DependentUpon>GeFascicoloAnteprima.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ComponentiTemplate\GePercorsoDocumento.ascx.designer.vb">
+      <DependentUpon>GePercorsoDocumento.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="ComponentiTemplate\GePercorsoDocumento.ascx.vb">
+      <DependentUpon>GePercorsoDocumento.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ComponentiTemplate\GeRicercaPersone.ascx.designer.vb">
+      <DependentUpon>GeRicercaPersone.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="ComponentiTemplate\GeRicercaPersone.ascx.vb">
+      <DependentUpon>GeRicercaPersone.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ComponentiTemplate\GeRicercaTratte.ascx.designer.vb">
+      <DependentUpon>GeRicercaTratte.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="ComponentiTemplate\GeRicercaTratte.ascx.vb">
+      <DependentUpon>GeRicercaTratte.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ComponentiTemplate\GeStorico.ascx.designer.vb">
+      <DependentUpon>GeStorico.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="ComponentiTemplate\GeStorico.ascx.vb">
+      <DependentUpon>GeStorico.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ComponentiTemplate\GeTratta.ascx.designer.vb">
+      <DependentUpon>GeTratta.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="ComponentiTemplate\GeTratta.ascx.vb">
+      <DependentUpon>GeTratta.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ComponentiTemplate\GeTrattaEvento.ascx.designer.vb">
+      <DependentUpon>GeTrattaEvento.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="ComponentiTemplate\GeTrattaEvento.ascx.vb">
+      <DependentUpon>GeTrattaEvento.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ComponentiTemplate\GoogleMaps.ascx.designer.vb">
+      <DependentUpon>GoogleMaps.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="ComponentiTemplate\GoogleMaps.ascx.vb">
+      <DependentUpon>GoogleMaps.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ComponentiTemplate\GeRicercaFornitori.ascx.designer.vb">
+      <DependentUpon>GeRicercaFornitori.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="ComponentiTemplate\GeRicercaFornitori.ascx.vb">
+      <DependentUpon>GeRicercaFornitori.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ComponentiTemplate\UploaderFascicolo.ascx.designer.vb">
+      <DependentUpon>UploaderFascicolo.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="ComponentiTemplate\UploaderFascicolo.ascx.vb">
+      <DependentUpon>UploaderFascicolo.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ComponentiTemplate\WebUserControl1.ascx.designer.vb">
+      <DependentUpon>WebUserControl1.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="ComponentiTemplate\WebUserControl1.ascx.vb">
+      <DependentUpon>WebUserControl1.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Documenti\AnticipoFatture.ascx.designer.vb">
+      <DependentUpon>AnticipoFatture.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Documenti\AnticipoFatture.ascx.vb">
+      <DependentUpon>AnticipoFatture.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Documenti\AttivazioneEnte.ascx.designer.vb">
+      <DependentUpon>AttivazioneEnte.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Documenti\AttivazioneEnte.ascx.vb">
+      <DependentUpon>AttivazioneEnte.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Documenti\DocumentoTrasparenza.ascx.designer.vb">
+      <DependentUpon>DocumentoTrasparenza.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Documenti\DocumentoTrasparenza.ascx.vb">
+      <DependentUpon>DocumentoTrasparenza.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Documenti\GestioneFormulario.ascx.designer.vb">
+      <DependentUpon>GestioneFormulario.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Documenti\GestioneFormulario.ascx.vb">
+      <DependentUpon>GestioneFormulario.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Documenti\Infrazione.ascx.designer.vb">
+      <DependentUpon>Infrazione.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Documenti\Infrazione.ascx.vb">
+      <DependentUpon>Infrazione.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Documenti\Pagamento.ascx.designer.vb">
+      <DependentUpon>Pagamento.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Documenti\Pagamento.ascx.vb">
+      <DependentUpon>Pagamento.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Documenti\Pratica.ascx.designer.vb">
+      <DependentUpon>Pratica.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Documenti\Pratica.ascx.vb">
+      <DependentUpon>Pratica.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Documenti\ProForma.ascx.designer.vb">
+      <DependentUpon>ProForma.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Documenti\ProForma.ascx.vb">
+      <DependentUpon>ProForma.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Funzioni\AllineamentoRid.aspx.designer.vb">
+      <DependentUpon>AllineamentoRid.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Funzioni\AllineamentoRid.aspx.vb">
+      <DependentUpon>AllineamentoRid.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Funzioni\AnagAgByVendCS.aspx.designer.vb">
+      <DependentUpon>AnagAgByVendCS.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Funzioni\AnagAgByVendCS.aspx.vb">
+      <DependentUpon>AnagAgByVendCS.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Funzioni\ConfermaAnticipoFatture.aspx.designer.vb">
+      <DependentUpon>ConfermaAnticipoFatture.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Funzioni\ConfermaAnticipoFatture.aspx.vb">
+      <DependentUpon>ConfermaAnticipoFatture.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Funzioni\ConfermaAttivazioniEnti.aspx.designer.vb">
+      <DependentUpon>ConfermaAttivazioniEnti.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Funzioni\ConfermaAttivazioniEnti.aspx.vb">
+      <DependentUpon>ConfermaAttivazioniEnti.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Funzioni\ConfermaPagamenti.aspx.designer.vb">
+      <DependentUpon>ConfermaPagamenti.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Funzioni\ConfermaPagamenti.aspx.vb">
+      <DependentUpon>ConfermaPagamenti.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Funzioni\GeneraProspettoContabile.aspx.designer.vb">
+      <DependentUpon>GeneraProspettoContabile.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Funzioni\GeneraProspettoContabile.aspx.vb">
+      <DependentUpon>GeneraProspettoContabile.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Funzioni\GestioneCartaServizi.aspx.designer.vb">
+      <DependentUpon>GestioneCartaServizi.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Funzioni\GestioneCartaServizi.aspx.vb">
+      <DependentUpon>GestioneCartaServizi.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Funzioni\ListaCarteServizi.aspx.designer.vb">
+      <DependentUpon>ListaCarteServizi.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Funzioni\ListaCarteServizi.aspx.vb">
+      <DependentUpon>ListaCarteServizi.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="Funzioni\MonitoraggioFax.aspx.designer.vb">
+      <DependentUpon>MonitoraggioFax.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Funzioni\MonitoraggioFax.aspx.vb">
+      <DependentUpon>MonitoraggioFax.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="Funzioni\RegistrazioneSIC.aspx.designer.vb">
+      <DependentUpon>RegistrazioneSIC.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Funzioni\RegistrazioneSIC.aspx.vb">
+      <DependentUpon>RegistrazioneSIC.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Funzioni\CreaPagamenti.aspx.designer.vb">
+      <DependentUpon>CreaPagamenti.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Funzioni\CreaPagamenti.aspx.vb">
+      <DependentUpon>CreaPagamenti.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Funzioni\DefinizioneRicerca.aspx.designer.vb">
+      <DependentUpon>DefinizioneRicerca.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Funzioni\DefinizioneRicerca.aspx.vb">
+      <DependentUpon>DefinizioneRicerca.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="Funzioni\VediPunti.aspx.designer.vb">
+      <DependentUpon>VediPunti.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Funzioni\VediPunti.aspx.vb">
+      <DependentUpon>VediPunti.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Funzioni\VerificaVerbaliNewGest.aspx.designer.vb">
+      <DependentUpon>VerificaVerbaliNewGest.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Funzioni\VerificaVerbaliNewGest.aspx.vb">
+      <DependentUpon>VerificaVerbaliNewGest.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="Funzioni\EmissioniRid.aspx.designer.vb">
+      <DependentUpon>EmissioniRid.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Funzioni\EmissioniRid.aspx.vb">
+      <DependentUpon>EmissioniRid.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Funzioni\EntiNonConvenzionati.aspx.designer.vb">
+      <DependentUpon>EntiNonConvenzionati.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Funzioni\EntiNonConvenzionati.aspx.vb">
+      <DependentUpon>EntiNonConvenzionati.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Funzioni\GeneraMesseInMoraCONSAP.aspx.designer.vb">
+      <DependentUpon>GeneraMesseInMoraCONSAP.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Funzioni\GeneraMesseInMoraCONSAP.aspx.vb">
+      <DependentUpon>GeneraMesseInMoraCONSAP.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Funzioni\GeneraProforme.aspx.designer.vb">
+      <DependentUpon>GeneraProforme.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Funzioni\GeneraProforme.aspx.vb">
+      <DependentUpon>GeneraProforme.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Funzioni\GeneraProformeCONSAP.aspx.designer.vb">
+      <DependentUpon>GeneraProformeCONSAP.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Funzioni\GeneraProformeCONSAP.aspx.vb">
+      <DependentUpon>GeneraProformeCONSAP.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Funzioni\GestioneFunzioni.aspx.designer.vb">
+      <DependentUpon>GestioneFunzioni.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Funzioni\GestioneFunzioni.aspx.vb">
+      <DependentUpon>GestioneFunzioni.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Funzioni\GestioneInfrazioni.aspx.designer.vb">
+      <DependentUpon>GestioneInfrazioni.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Funzioni\GestioneInfrazioni.aspx.vb">
+      <DependentUpon>GestioneInfrazioni.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Funzioni\GestioneIterLiquidativo.aspx.designer.vb">
+      <DependentUpon>GestioneIterLiquidativo.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Funzioni\GestioneIterLiquidativo.aspx.vb">
+      <DependentUpon>GestioneIterLiquidativo.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="Funzioni\GestioneLettereRC.aspx.designer.vb">
+      <DependentUpon>GestioneLettereRC.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Funzioni\GestioneLettereRC.aspx.vb">
+      <DependentUpon>GestioneLettereRC.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Funzioni\GestioneModelliDocumenti.aspx.designer.vb">
+      <DependentUpon>GestioneModelliDocumenti.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Funzioni\GestioneModelliDocumenti.aspx.vb">
+      <DependentUpon>GestioneModelliDocumenti.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Funzioni\GestionePassword.aspx.designer.vb">
+      <DependentUpon>GestionePassword.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Funzioni\GestionePassword.aspx.vb">
+      <DependentUpon>GestionePassword.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Funzioni\GestioneRichiestaVerbaleInterna.aspx.designer.vb">
+      <DependentUpon>GestioneRichiestaVerbaleInterna.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Funzioni\GestioneRichiestaVerbaleInterna.aspx.vb">
+      <DependentUpon>GestioneRichiestaVerbaleInterna.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="Funzioni\GestioneRuoliFunzioni.aspx.designer.vb">
+      <DependentUpon>GestioneRuoliFunzioni.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Funzioni\GestioneRuoliFunzioni.aspx.vb">
+      <DependentUpon>GestioneRuoliFunzioni.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Funzioni\ListeRichiesteVerbaleInterna.aspx.designer.vb">
+      <DependentUpon>ListeRichiesteVerbaleInterna.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Funzioni\ListeRichiesteVerbaleInterna.aspx.vb">
+      <DependentUpon>ListeRichiesteVerbaleInterna.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="Funzioni\RigeneraProforme.aspx.designer.vb">
+      <DependentUpon>RigeneraProforme.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Funzioni\RigeneraProforme.aspx.vb">
+      <DependentUpon>RigeneraProforme.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Funzioni\StatoUtentiPortaleCittadino.aspx.designer.vb">
+      <DependentUpon>StatoUtentiPortaleCittadino.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Funzioni\StatoUtentiPortaleCittadino.aspx.vb">
+      <DependentUpon>StatoUtentiPortaleCittadino.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="Funzioni\VerificaVerbaliNewLista.aspx.designer.vb">
+      <DependentUpon>VerificaVerbaliNewLista.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Funzioni\VerificaVerbaliNewLista.aspx.vb">
+      <DependentUpon>VerificaVerbaliNewLista.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Ricerche\COInterventiAperti.aspx.designer.vb">
+      <DependentUpon>COInterventiAperti.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Ricerche\COInterventiAperti.aspx.vb">
+      <DependentUpon>COInterventiAperti.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="Ricerche\PagamentiFattureCommerciali.aspx.designer.vb">
+      <DependentUpon>PagamentiFattureCommerciali.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Ricerche\PagamentiFattureCommerciali.aspx.vb">
+      <DependentUpon>PagamentiFattureCommerciali.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Ricerche\RicercaFattureAgenzie.aspx.designer.vb">
+      <DependentUpon>RicercaFattureAgenzie.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Ricerche\RicercaFattureAgenzie.aspx.vb">
+      <DependentUpon>RicercaFattureAgenzie.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="Servizi\AutoCompleterJSON.asmx.vb">
+      <DependentUpon>AutoCompleterJSON.asmx</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Ricerche\PraticheConVeicoliDaIndividuare.aspx.designer.vb">
+      <DependentUpon>PraticheConVeicoliDaIndividuare.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Ricerche\PraticheConVeicoliDaIndividuare.aspx.vb">
+      <DependentUpon>PraticheConVeicoliDaIndividuare.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="SitoEsterno\Agenzie\AgCliente.aspx.designer.vb">
+      <DependentUpon>AgCliente.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="SitoEsterno\Agenzie\AgCliente.aspx.vb">
+      <DependentUpon>AgCliente.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="SitoEsterno\Agenzie\AgClienteStep2.aspx.designer.vb">
+      <DependentUpon>AgClienteStep2.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="SitoEsterno\Agenzie\AgClienteStep2.aspx.vb">
+      <DependentUpon>AgClienteStep2.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="SitoEsterno\Agenzie\AgClienteStep3.aspx.designer.vb">
+      <DependentUpon>AgClienteStep3.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="SitoEsterno\Agenzie\AgClienteStep3.aspx.vb">
+      <DependentUpon>AgClienteStep3.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="SitoEsterno\CLO\ListePraticheCLO.aspx.designer.vb">
+      <DependentUpon>ListePraticheCLO.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="SitoEsterno\CLO\ListePraticheCLO.aspx.vb">
+      <DependentUpon>ListePraticheCLO.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="SitoEsterno\CLO\GestionePraticaCLO.aspx.designer.vb">
+      <DependentUpon>GestionePraticaCLO.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="SitoEsterno\CLO\GestionePraticaCLO.aspx.vb">
+      <DependentUpon>GestionePraticaCLO.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="SitoEsterno\GestioneRichiestaVerbale.aspx.designer.vb">
+      <DependentUpon>GestioneRichiestaVerbale.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="SitoEsterno\GestioneRichiestaVerbale.aspx.vb">
+      <DependentUpon>GestioneRichiestaVerbale.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="SitoEsterno\ListeRichiesteVerbale.aspx.designer.vb">
+      <DependentUpon>ListeRichiesteVerbale.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="SitoEsterno\ListeRichiesteVerbale.aspx.vb">
+      <DependentUpon>ListeRichiesteVerbale.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="SitoEsterno\Agenzie\RicercaAgenzie.aspx.designer.vb">
+      <DependentUpon>RicercaAgenzie.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="SitoEsterno\Agenzie\RicercaAgenzie.aspx.vb">
+      <DependentUpon>RicercaAgenzie.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="SitoEsterno\RicercaAnia.aspx.designer.vb">
+      <DependentUpon>RicercaAnia.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="SitoEsterno\RicercaAnia.aspx.vb">
+      <DependentUpon>RicercaAnia.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Funzioni\GestioneUtenti.aspx.designer.vb">
+      <DependentUpon>GestioneUtenti.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Funzioni\GestioneUtenti.aspx.vb">
+      <DependentUpon>GestioneUtenti.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="Funzioni\InterventiComplessi.aspx.designer.vb">
+      <DependentUpon>InterventiComplessi.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Funzioni\InterventiComplessi.aspx.vb">
+      <DependentUpon>InterventiComplessi.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Funzioni\InviaProformeViaPec.aspx.designer.vb">
+      <DependentUpon>InviaProformeViaPec.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Funzioni\InviaProformeViaPec.aspx.vb">
+      <DependentUpon>InviaProformeViaPec.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="Funzioni\IterLiquidativo.aspx.designer.vb">
+      <DependentUpon>IterLiquidativo.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Funzioni\IterLiquidativo.aspx.vb">
+      <DependentUpon>IterLiquidativo.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="Funzioni\MessaInMora.aspx.designer.vb">
+      <DependentUpon>MessaInMora.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Funzioni\MessaInMora.aspx.vb">
+      <DependentUpon>MessaInMora.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="Funzioni\MessaInMoraConsap.aspx.designer.vb">
+      <DependentUpon>MessaInMoraConsap.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Funzioni\MessaInMoraConsap.aspx.vb">
+      <DependentUpon>MessaInMoraConsap.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="Funzioni\MesseInMoraAttive.aspx.designer.vb">
+      <DependentUpon>MesseInMoraAttive.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Funzioni\MesseInMoraAttive.aspx.vb">
+      <DependentUpon>MesseInMoraAttive.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Funzioni\MonitorSpedizioni.aspx.designer.vb">
+      <DependentUpon>MonitorSpedizioni.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Funzioni\MonitorSpedizioni.aspx.vb">
+      <DependentUpon>MonitorSpedizioni.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="Funzioni\PraticheSospese.aspx.designer.vb">
+      <DependentUpon>PraticheSospese.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Funzioni\PraticheSospese.aspx.vb">
+      <DependentUpon>PraticheSospese.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Funzioni\ResocontoChiamate.aspx.designer.vb">
+      <DependentUpon>ResocontoChiamate.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Funzioni\ResocontoChiamate.aspx.vb">
+      <DependentUpon>ResocontoChiamate.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Funzioni\ResocontoCompensiACI.aspx.designer.vb">
+      <DependentUpon>ResocontoCompensiACI.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Funzioni\ResocontoCompensiACI.aspx.vb">
+      <DependentUpon>ResocontoCompensiACI.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Funzioni\ResocontoCompensiCLO.aspx.designer.vb">
+      <DependentUpon>ResocontoCompensiCLO.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Funzioni\ResocontoCompensiCLO.aspx.vb">
+      <DependentUpon>ResocontoCompensiCLO.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Funzioni\ResocontoPerProvincia.aspx.designer.vb">
+      <DependentUpon>ResocontoPerProvincia.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Funzioni\ResocontoPerProvincia.aspx.vb">
+      <DependentUpon>ResocontoPerProvincia.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Funzioni\RichiestaVerbaliIntegrali.aspx.designer.vb">
+      <DependentUpon>RichiestaVerbaliIntegrali.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Funzioni\RichiestaVerbaliIntegrali.aspx.vb">
+      <DependentUpon>RichiestaVerbaliIntegrali.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="Funzioni\RichiesteISVAP.aspx.designer.vb">
+      <DependentUpon>RichiesteISVAP.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Funzioni\RichiesteISVAP.aspx.vb">
+      <DependentUpon>RichiesteISVAP.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Funzioni\RiscontroLettereRC.aspx.designer.vb">
+      <DependentUpon>RiscontroLettereRC.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Funzioni\RiscontroLettereRC.aspx.vb">
+      <DependentUpon>RiscontroLettereRC.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Funzioni\SicurezzaDocumentiOrganizza.aspx.designer.vb">
+      <DependentUpon>SicurezzaDocumentiOrganizza.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Funzioni\SicurezzaDocumentiOrganizza.aspx.vb">
+      <DependentUpon>SicurezzaDocumentiOrganizza.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="Funzioni\SollecitiVerbaliIntegrali.aspx.designer.vb">
+      <DependentUpon>SollecitiVerbaliIntegrali.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Funzioni\SollecitiVerbaliIntegrali.aspx.vb">
+      <DependentUpon>SollecitiVerbaliIntegrali.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="Funzioni\StampaProforme.aspx.designer.vb">
+      <DependentUpon>StampaProforme.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Funzioni\StampaProforme.aspx.vb">
+      <DependentUpon>StampaProforme.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Funzioni\StatisticheACI.aspx.designer.vb">
+      <DependentUpon>StatisticheACI.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Funzioni\StatisticheACI.aspx.vb">
+      <DependentUpon>StatisticheACI.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Funzioni\StatisticheCommerciali.aspx.designer.vb">
+      <DependentUpon>StatisticheCommerciali.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Funzioni\StatisticheCommerciali.aspx.vb">
+      <DependentUpon>StatisticheCommerciali.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Funzioni\StatisticheCompagnieAssicurative.aspx.designer.vb">
+      <DependentUpon>StatisticheCompagnieAssicurative.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Funzioni\StatisticheCompagnieAssicurative.aspx.vb">
+      <DependentUpon>StatisticheCompagnieAssicurative.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Funzioni\StatisticheConsultazioni.aspx.designer.vb">
+      <DependentUpon>StatisticheConsultazioni.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Funzioni\StatisticheConsultazioni.aspx.vb">
+      <DependentUpon>StatisticheConsultazioni.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Funzioni\StatisticheControlloTerritorio.aspx.designer.vb">
+      <DependentUpon>StatisticheControlloTerritorio.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Funzioni\StatisticheControlloTerritorio.aspx.vb">
+      <DependentUpon>StatisticheControlloTerritorio.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Funzioni\StatisticheConvenzioniScadute.aspx.designer.vb">
+      <DependentUpon>StatisticheConvenzioniScadute.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Funzioni\StatisticheConvenzioniScadute.aspx.vb">
+      <DependentUpon>StatisticheConvenzioniScadute.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Funzioni\StatisticheCorpi.aspx.designer.vb">
+      <DependentUpon>StatisticheCorpi.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Funzioni\StatisticheCorpi.aspx.vb">
+      <DependentUpon>StatisticheCorpi.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Funzioni\StatisticheEntiGestori.aspx.designer.vb">
+      <DependentUpon>StatisticheEntiGestori.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Funzioni\StatisticheEntiGestori.aspx.vb">
+      <DependentUpon>StatisticheEntiGestori.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Funzioni\StatisticheGruppiAssicurativi.aspx.designer.vb">
+      <DependentUpon>StatisticheGruppiAssicurativi.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Funzioni\StatisticheGruppiAssicurativi.aspx.vb">
+      <DependentUpon>StatisticheGruppiAssicurativi.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Funzioni\StatistichePratiche.aspx.designer.vb">
+      <DependentUpon>StatistichePratiche.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Funzioni\StatistichePratiche.aspx.vb">
+      <DependentUpon>StatistichePratiche.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Funzioni\StatisticheProforme.aspx.designer.vb">
+      <DependentUpon>StatisticheProforme.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Funzioni\StatisticheProforme.aspx.vb">
+      <DependentUpon>StatisticheProforme.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Funzioni\StatisticheRichiestaVerbale.aspx.designer.vb">
+      <DependentUpon>StatisticheRichiestaVerbale.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Funzioni\StatisticheRichiestaVerbale.aspx.vb">
+      <DependentUpon>StatisticheRichiestaVerbale.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Funzioni\StatisticheRiepilogoCompagnie.aspx.designer.vb">
+      <DependentUpon>StatisticheRiepilogoCompagnie.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Funzioni\StatisticheRiepilogoCompagnie.aspx.vb">
+      <DependentUpon>StatisticheRiepilogoCompagnie.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Funzioni\StatisticheRifiuti.aspx.designer.vb">
+      <DependentUpon>StatisticheRifiuti.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Funzioni\StatisticheRifiuti.aspx.vb">
+      <DependentUpon>StatisticheRifiuti.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Funzioni\StatisticheVerbaliRichiesti.aspx.designer.vb">
+      <DependentUpon>StatisticheVerbaliRichiesti.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Funzioni\StatisticheVerbaliRichiesti.aspx.vb">
+      <DependentUpon>StatisticheVerbaliRichiesti.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Funzioni\SveFaxSchedulazioni.aspx.designer.vb">
+      <DependentUpon>SveFaxSchedulazioni.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Funzioni\SveFaxSchedulazioni.aspx.vb">
+      <DependentUpon>SveFaxSchedulazioni.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Funzioni\VerificaVerbali.aspx.designer.vb">
+      <DependentUpon>VerificaVerbali.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Funzioni\VerificaVerbali.aspx.vb">
+      <DependentUpon>VerificaVerbali.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Funzioni\VisioneRichiestaVerbaliIntegrali.aspx.designer.vb">
+      <DependentUpon>VisioneRichiestaVerbaliIntegrali.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Funzioni\VisioneRichiestaVerbaliIntegrali.aspx.vb">
+      <DependentUpon>VisioneRichiestaVerbaliIntegrali.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="Handler\EsportaExcel.ashx.vb">
+      <DependentUpon>EsportaExcel.ashx</DependentUpon>
+    </Compile>
+    <Compile Include="Handler\ExportExcel.ashx.vb">
+      <DependentUpon>ExportExcel.ashx</DependentUpon>
+    </Compile>
+    <Compile Include="Handler\PreviewCartaIntestata.ashx.vb">
+      <DependentUpon>PreviewCartaIntestata.ashx</DependentUpon>
+    </Compile>
+    <Compile Include="Handler\rss.ashx.vb">
+      <DependentUpon>rss.ashx</DependentUpon>
+    </Compile>
+    <Compile Include="Mappa.aspx.designer.vb">
+      <DependentUpon>Mappa.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Mappa.aspx.vb">
+      <DependentUpon>Mappa.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="OggettiAnagrafica\Assicurazioni.aspx.designer.vb">
+      <DependentUpon>Assicurazioni.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="OggettiAnagrafica\Assicurazioni.aspx.vb">
+      <DependentUpon>Assicurazioni.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="OggettiAnagrafica\Dotazioni.aspx.designer.vb">
+      <DependentUpon>Dotazioni.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="OggettiAnagrafica\Dotazioni.aspx.vb">
+      <DependentUpon>Dotazioni.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="OggettiAnagrafica\Fornitori.aspx.designer.vb">
+      <DependentUpon>Fornitori.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="OggettiAnagrafica\Fornitori.aspx.vb">
+      <DependentUpon>Fornitori.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="OggettiAnagrafica\Strade.aspx.designer.vb">
+      <DependentUpon>Strade.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="OggettiAnagrafica\Strade.aspx.vb">
+      <DependentUpon>Strade.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="OggettiAnagrafica\Tariffari.aspx.designer.vb">
+      <DependentUpon>Tariffari.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="OggettiAnagrafica\Tariffari.aspx.vb">
+      <DependentUpon>Tariffari.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="OggettiAnagrafica\TipiGenerici.aspx.designer.vb">
+      <DependentUpon>TipiGenerici.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="OggettiAnagrafica\TipiGenerici.aspx.vb">
+      <DependentUpon>TipiGenerici.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="OggettiAnagrafica\TipoRifiuto.aspx.designer.vb">
+      <DependentUpon>TipoRifiuto.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="OggettiAnagrafica\TipoRifiuto.aspx.vb">
+      <DependentUpon>TipoRifiuto.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="OggettiAnagrafica\Utenti.aspx.designer.vb">
+      <DependentUpon>Utenti.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="OggettiAnagrafica\Utenti.aspx.vb">
+      <DependentUpon>Utenti.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Ricerche\CentraleOperativa.aspx.designer.vb">
+      <DependentUpon>CentraleOperativa.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Ricerche\CentraleOperativa.aspx.vb">
+      <DependentUpon>CentraleOperativa.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Ricerche\CentraleOperativa1.aspx.designer.vb">
+      <DependentUpon>CentraleOperativa1.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Ricerche\CentraleOperativa1.aspx.vb">
+      <DependentUpon>CentraleOperativa1.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Ricerche\MancateConsegnePEC.aspx.designer.vb">
+      <DependentUpon>MancateConsegnePEC.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Ricerche\MancateConsegnePEC.aspx.vb">
+      <DependentUpon>MancateConsegnePEC.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Ricerche\PagamentiTrasparenza.aspx.designer.vb">
+      <DependentUpon>PagamentiTrasparenza.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Ricerche\PagamentiTrasparenza.aspx.vb">
+      <DependentUpon>PagamentiTrasparenza.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Ricerche\RicercaConvenzioniInScadenza.aspx.designer.vb">
+      <DependentUpon>RicercaConvenzioniInScadenza.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Ricerche\RicercaConvenzioniInScadenza.aspx.vb">
+      <DependentUpon>RicercaConvenzioniInScadenza.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Ricerche\RicercaPagamenti.aspx.designer.vb">
+      <DependentUpon>RicercaPagamenti.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Ricerche\RicercaPagamenti.aspx.vb">
+      <DependentUpon>RicercaPagamenti.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Ricerche\RicercaPraticheEnteGestore.aspx.designer.vb">
+      <DependentUpon>RicercaPraticheEnteGestore.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Ricerche\RicercaPraticheEnteGestore.aspx.vb">
+      <DependentUpon>RicercaPraticheEnteGestore.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Ricerche\PagamentiFattureEnti.aspx.designer.vb">
+      <DependentUpon>PagamentiFattureEnti.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Ricerche\PagamentiFattureEnti.aspx.vb">
+      <DependentUpon>PagamentiFattureEnti.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Ricerche\RapportiDiServizio.aspx.designer.vb">
+      <DependentUpon>RapportiDiServizio.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Ricerche\RapportiDiServizio.aspx.vb">
+      <DependentUpon>RapportiDiServizio.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Ricerche\RicercaDocumenti.aspx.designer.vb">
+      <DependentUpon>RicercaDocumenti.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Ricerche\RicercaDocumenti.aspx.vb">
+      <DependentUpon>RicercaDocumenti.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="Ricerche\RicercaDocumentiTuring.ascx.designer.vb">
+      <DependentUpon>RicercaDocumentiTuring.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Ricerche\RicercaDocumentiTuring.ascx.vb">
+      <DependentUpon>RicercaDocumentiTuring.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Ricerche\RicercaSpedizioniPEC.aspx.designer.vb">
+      <DependentUpon>RicercaSpedizioniPEC.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Ricerche\RicercaSpedizioniPEC.aspx.vb">
+      <DependentUpon>RicercaSpedizioniPEC.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Ricerche\RicercheAnia.aspx.designer.vb">
+      <DependentUpon>RicercheAnia.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Ricerche\RicercheAnia.aspx.vb">
+      <DependentUpon>RicercheAnia.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Ricerche\RicercheProforme1.aspx.designer.vb">
+      <DependentUpon>RicercheProforme1.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Ricerche\RicercheProforme1.aspx.vb">
+      <DependentUpon>RicercheProforme1.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Ricerche\RicercheProforme2.aspx.designer.vb">
+      <DependentUpon>RicercheProforme2.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Ricerche\RicercheProforme2.aspx.vb">
+      <DependentUpon>RicercheProforme2.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Ricerche\RicercheProforme3.aspx.designer.vb">
+      <DependentUpon>RicercheProforme3.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Ricerche\RicercheProforme3.aspx.vb">
+      <DependentUpon>RicercheProforme3.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Servizi\AutoCompleter.asmx.vb">
+      <DependentUpon>AutoCompleter.asmx</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="default.aspx.designer.vb">
+      <DependentUpon>default.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="default.aspx.vb">
+      <DependentUpon>default.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Classi\Utilities\StrumentiControllo.vb" />
+    <Compile Include="Classi\ControlloDocumentoBase.vb">
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ComponentiTemplate\Allegati.ascx.designer.vb">
+      <DependentUpon>Allegati.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="ComponentiTemplate\Allegati.ascx.vb">
+      <DependentUpon>Allegati.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ComponentiTemplate\ComponentiStep\Alternativa.ascx.designer.vb">
+      <DependentUpon>Alternativa.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="ComponentiTemplate\ComponentiStep\Alternativa.ascx.vb">
+      <DependentUpon>Alternativa.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ComponentiTemplate\ComponentiStep\Azione_Conferma.ascx.designer.vb">
+      <DependentUpon>Azione_Conferma.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="ComponentiTemplate\ComponentiStep\Azione_Conferma.ascx.vb">
+      <DependentUpon>Azione_Conferma.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ComponentiTemplate\ComponentiStep\SottoProcesso.ascx.designer.vb">
+      <DependentUpon>SottoProcesso.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="ComponentiTemplate\ComponentiStep\SottoProcesso.ascx.vb">
+      <DependentUpon>SottoProcesso.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ComponentiTemplate\BoxFunzioni.ascx.designer.vb">
+      <DependentUpon>BoxFunzioni.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="ComponentiTemplate\BoxFunzioni.ascx.vb">
+      <DependentUpon>BoxFunzioni.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ComponentiTemplate\GeContatti.ascx.designer.vb">
+      <DependentUpon>GeContatti.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="ComponentiTemplate\GeContatti.ascx.vb">
+      <DependentUpon>GeContatti.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ComponentiTemplate\GeControlloPersona.ascx.designer.vb">
+      <DependentUpon>GeControlloPersona.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="ComponentiTemplate\GeControlloPersona.ascx.vb">
+      <DependentUpon>GeControlloPersona.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ComponentiTemplate\GeIndirizzo.ascx.designer.vb">
+      <DependentUpon>GeIndirizzo.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="ComponentiTemplate\GeIndirizzo.ascx.vb">
+      <DependentUpon>GeIndirizzo.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ComponentiTemplate\GePersona.ascx.designer.vb">
+      <DependentUpon>GePersona.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="ComponentiTemplate\GePersona.ascx.vb">
+      <DependentUpon>GePersona.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ComponentiTemplate\GePopUp.ascx.designer.vb">
+      <DependentUpon>GePopUp.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="ComponentiTemplate\GePopUp.ascx.vb">
+      <DependentUpon>GePopUp.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ComponentiTemplate\GeRisorsaManager.ascx.designer.vb">
+      <DependentUpon>GeRisorsaManager.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="ComponentiTemplate\GeRisorsaManager.ascx.vb">
+      <DependentUpon>GeRisorsaManager.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ComponentiTemplate\IntestazioneDocumento.ascx.designer.vb">
+      <DependentUpon>IntestazioneDocumento.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="ComponentiTemplate\IntestazioneDocumento.ascx.vb">
+      <DependentUpon>IntestazioneDocumento.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ComponentiTemplate\Ricerca.ascx.designer.vb">
+      <DependentUpon>Ricerca.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="ComponentiTemplate\Ricerca.ascx.vb">
+      <DependentUpon>Ricerca.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Documenti\Prove\CiccioMiccio.ascx.designer.vb">
+      <DependentUpon>CiccioMiccio.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Documenti\Prove\CiccioMiccio.ascx.vb">
+      <DependentUpon>CiccioMiccio.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Global.asax.vb">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="Handler\VisualizzaImmagineUtente.ashx.vb">
+      <DependentUpon>VisualizzaImmagineUtente.ashx</DependentUpon>
+    </Compile>
+    <Compile Include="Handler\VisualizzaRisorsa.ashx.vb">
+      <DependentUpon>VisualizzaRisorsa.ashx</DependentUpon>
+    </Compile>
+    <Compile Include="Login.aspx.designer.vb">
+      <DependentUpon>Login.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Login.aspx.vb">
+      <DependentUpon>Login.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="My Project\AssemblyInfo.vb" />
+    <Compile Include="My Project\Application.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Application.myapp</DependentUpon>
+    </Compile>
+    <Compile Include="My Project\Resources.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="My Project\Settings.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <Compile Include="Classi\PaginaBase.vb">
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Ricerche\ListeDinamiche.aspx.designer.vb">
+      <DependentUpon>ListeDinamiche.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Ricerche\ListeDinamiche.aspx.vb">
+      <DependentUpon>ListeDinamiche.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="MasterPage.Master.designer.vb">
+      <DependentUpon>MasterPage.Master</DependentUpon>
+    </Compile>
+    <Compile Include="MasterPage.Master.vb">
+      <DependentUpon>MasterPage.Master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="prove.aspx.designer.vb">
+      <DependentUpon>prove.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="prove.aspx.vb">
+      <DependentUpon>prove.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Classi\Utilities\ThemeSwitcherModule.vb" />
+    <Compile Include="ProveInMaster.aspx.designer.vb">
+      <DependentUpon>ProveInMaster.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ProveInMaster.aspx.vb">
+      <DependentUpon>ProveInMaster.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Funzioni\SicurezzaDocumenti.aspx.designer.vb">
+      <DependentUpon>SicurezzaDocumenti.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Funzioni\SicurezzaDocumenti.aspx.vb">
+      <DependentUpon>SicurezzaDocumenti.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="Servizi\ServiziWeb.asmx.vb">
+      <DependentUpon>ServiziWeb.asmx</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="SitoEsterno2\Dettaglio.aspx.designer.vb">
+      <DependentUpon>Dettaglio.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="SitoEsterno2\Dettaglio.aspx.vb">
+      <DependentUpon>Dettaglio.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="SitoEsterno2\Ricerca.aspx.designer.vb">
+      <DependentUpon>Ricerca.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="SitoEsterno2\Ricerca.aspx.vb">
+      <DependentUpon>Ricerca.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="SitoEsterno2\Test.aspx.designer.vb">
+      <DependentUpon>Test.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="SitoEsterno2\Test.aspx.vb">
+      <DependentUpon>Test.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="SitoEsterno\RicercaPagamentiSitoEsterno.aspx.designer.vb">
+      <DependentUpon>RicercaPagamentiSitoEsterno.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="SitoEsterno\RicercaPagamentiSitoEsterno.aspx.vb">
+      <DependentUpon>RicercaPagamentiSitoEsterno.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="SitoEsterno\Soft\Disclaimer.aspx.designer.vb">
+      <DependentUpon>Disclaimer.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="SitoEsterno\Soft\Disclaimer.aspx.vb">
+      <DependentUpon>Disclaimer.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="SitoEsterno\MascheraSinistroFAI.aspx.designer.vb">
+      <DependentUpon>MascheraSinistroFAI.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="SitoEsterno\MascheraSinistroFAI.aspx.vb">
+      <DependentUpon>MascheraSinistroFAI.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="SitoEsterno\RicercaACI.aspx.designer.vb">
+      <DependentUpon>RicercaACI.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="SitoEsterno\RicercaACI.aspx.vb">
+      <DependentUpon>RicercaACI.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="SitoEsterno\RicercaEntiConvenzionati.aspx.designer.vb">
+      <DependentUpon>RicercaEntiConvenzionati.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="SitoEsterno\RicercaEntiConvenzionati.aspx.vb">
+      <DependentUpon>RicercaEntiConvenzionati.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="SitoEsterno\DocumentiAssicurazioni.aspx.designer.vb">
+      <DependentUpon>DocumentiAssicurazioni.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="SitoEsterno\DocumentiAssicurazioni.aspx.vb">
+      <DependentUpon>DocumentiAssicurazioni.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="SitoEsterno\FormularioAssicurazioni.aspx.designer.vb">
+      <DependentUpon>FormularioAssicurazioni.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="SitoEsterno\FormularioAssicurazioni.aspx.vb">
+      <DependentUpon>FormularioAssicurazioni.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="SitoEsterno\MascheraSinistroEnte.aspx.designer.vb">
+      <DependentUpon>MascheraSinistroEnte.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="SitoEsterno\MascheraSinistroEnte.aspx.vb">
+      <DependentUpon>MascheraSinistroEnte.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="SitoEsterno\ProformaAssicurazioni.aspx.designer.vb">
+      <DependentUpon>ProformaAssicurazioni.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="SitoEsterno\ProformaAssicurazioni.aspx.vb">
+      <DependentUpon>ProformaAssicurazioni.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="SitoEsterno\RicercaAssicurazioni.aspx.designer.vb">
+      <DependentUpon>RicercaAssicurazioni.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="SitoEsterno\RicercaAssicurazioni.aspx.vb">
+      <DependentUpon>RicercaAssicurazioni.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="SitoEsterno\RicercaCommerciali.aspx.designer.vb">
+      <DependentUpon>RicercaCommerciali.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="SitoEsterno\RicercaCommerciali.aspx.vb">
+      <DependentUpon>RicercaCommerciali.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="SitoEsterno\RicercaCorpi.aspx.designer.vb">
+      <DependentUpon>RicercaCorpi.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="SitoEsterno\RicercaCorpi.aspx.vb">
+      <DependentUpon>RicercaCorpi.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="SitoEsterno\RicercaEntiGestori.aspx.designer.vb">
+      <DependentUpon>RicercaEntiGestori.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="SitoEsterno\RicercaEntiGestori.aspx.vb">
+      <DependentUpon>RicercaEntiGestori.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Ricerche\RicercaFormulari.aspx.designer.vb">
+      <DependentUpon>RicercaFormulari.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Ricerche\RicercaFormulari.aspx.vb">
+      <DependentUpon>RicercaFormulari.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="SitoEsterno\RicercaFAI.aspx.designer.vb">
+      <DependentUpon>RicercaFAI.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="SitoEsterno\RicercaFAI.aspx.vb">
+      <DependentUpon>RicercaFAI.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="SitoEsterno\RicercaFormulariAss.aspx.designer.vb">
+      <DependentUpon>RicercaFormulariAss.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="SitoEsterno\RicercaFormulariAss.aspx.vb">
+      <DependentUpon>RicercaFormulariAss.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="SitoEsterno\Soft\GestioneSoft.aspx.designer.vb">
+      <DependentUpon>GestioneSoft.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="SitoEsterno\Soft\GestioneSoft.aspx.vb">
+      <DependentUpon>GestioneSoft.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="SitoEsterno\Soft\ListeProforme.aspx.designer.vb">
+      <DependentUpon>ListeProforme.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="SitoEsterno\Soft\ListeProforme.aspx.vb">
+      <DependentUpon>ListeProforme.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="welcome.aspx.designer.vb">
+      <DependentUpon>welcome.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="welcome.aspx.vb">
+      <DependentUpon>welcome.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="WorkFlow\DefinizioneOrganigramma.aspx.designer.vb">
+      <DependentUpon>DefinizioneOrganigramma.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="WorkFlow\DefinizioneOrganigramma.aspx.vb">
+      <DependentUpon>DefinizioneOrganigramma.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="WorkFlow\DefinizioneRuoloOrganizzativo.aspx.designer.vb">
+      <DependentUpon>DefinizioneRuoloOrganizzativo.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="WorkFlow\DefinizioneRuoloOrganizzativo.aspx.vb">
+      <DependentUpon>DefinizioneRuoloOrganizzativo.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="WorkFlow\DefinizioneStep.aspx.designer.vb">
+      <DependentUpon>DefinizioneStep.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="WorkFlow\DefinizioneStep.aspx.vb">
+      <DependentUpon>DefinizioneStep.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="WorkFlow\GestioneWorkFlow.aspx.designer.vb">
+      <DependentUpon>GestioneWorkFlow.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="WorkFlow\GestioneWorkFlow.aspx.vb">
+      <DependentUpon>GestioneWorkFlow.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="WorkFlow\RicercaDocumento.aspx.designer.vb">
+      <DependentUpon>RicercaDocumento.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="WorkFlow\RicercaDocumento.aspx.vb">
+      <DependentUpon>RicercaDocumento.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="WorkFlow\Turing.aspx.designer.vb">
+      <DependentUpon>Turing.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="WorkFlow\Turing.aspx.vb">
+      <DependentUpon>Turing.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="App_GlobalResources\Common.resx">
+      <Generator>GlobalResourceProxyGenerator</Generator>
+      <LastGenOutput>Common.Designer.vb</LastGenOutput>
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_GlobalResources\Common.pt-PT.resx">
+      <Generator>GlobalResourceProxyGenerator</Generator>
+      <LastGenOutput>Common.pt-PT.designer.vb</LastGenOutput>
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_GlobalResources\Reports.resx">
+      <Generator>GlobalResourceProxyGenerator</Generator>
+      <LastGenOutput>Reports.Designer.vb</LastGenOutput>
+    </Content>
+    <Content Include="App_GlobalResources\Reports.pt-PT.resx">
+      <Generator>GlobalResourceProxyGenerator</Generator>
+      <LastGenOutput>Reports.pt-PT.designer.vb</LastGenOutput>
+    </Content>
+    <Content Include="App_GlobalResources\Reports.fr-FR.resx">
+      <Generator>GlobalResourceProxyGenerator</Generator>
+      <LastGenOutput>Reports.fr-FR.designer.vb</LastGenOutput>
+    </Content>
+    <Content Include="App_GlobalResources\Common.fr-FR.resx">
+      <Generator>GlobalResourceProxyGenerator</Generator>
+      <LastGenOutput>Common.fr-FR.designer.vb</LastGenOutput>
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_GlobalResources\Common.ro-RO.resx">
+      <Generator>GlobalResourceProxyGenerator</Generator>
+      <LastGenOutput>Common.ro-RO.designer.vb</LastGenOutput>
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_GlobalResources\Reports.ro-RO.resx">
+      <Generator>GlobalResourceProxyGenerator</Generator>
+      <LastGenOutput>Reports.ro-RO.designer.vb</LastGenOutput>
+    </Content>
+    <EmbeddedResource Include="My Project\Resources.resx">
+      <Generator>VbMyResourcesResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.vb</LastGenOutput>
+      <CustomToolNamespace>My.Resources</CustomToolNamespace>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="App_Themes\BloodyMary\images\back.png" />
+    <Content Include="App_Themes\BloodyMary\images\BoxCentrale\Bottom.png" />
+    <Content Include="App_Themes\BloodyMary\images\BoxCentrale\BottomLeft.png" />
+    <Content Include="App_Themes\BloodyMary\images\BoxCentrale\BottomRight.png" />
+    <Content Include="App_Themes\BloodyMary\images\BoxCentrale\Fondo.png" />
+    <Content Include="App_Themes\BloodyMary\images\BoxCentrale\Left.png" />
+    <Content Include="App_Themes\BloodyMary\images\BoxCentrale\Right.png" />
+    <Content Include="App_Themes\BloodyMary\images\BoxCentrale\Top.png" />
+    <Content Include="App_Themes\BloodyMary\images\BoxCentrale\TopLeft.png" />
+    <Content Include="App_Themes\BloodyMary\images\BoxCentrale\TopRight.png" />
+    <Content Include="App_Themes\BloodyMary\images\Box\Bottom.png" />
+    <Content Include="App_Themes\BloodyMary\images\Box\BottomLeft.png" />
+    <Content Include="App_Themes\BloodyMary\images\Box\BottomRight.png" />
+    <Content Include="App_Themes\BloodyMary\images\Box\Fondo.png" />
+    <Content Include="App_Themes\BloodyMary\images\Box\Left.png" />
+    <Content Include="App_Themes\BloodyMary\images\Box\Right.png" />
+    <Content Include="App_Themes\BloodyMary\images\Box\Top.png" />
+    <Content Include="App_Themes\BloodyMary\images\Box\TopLeft.png" />
+    <Content Include="App_Themes\BloodyMary\images\Box\TopRight.png" />
+    <Content Include="App_Themes\BloodyMary\images\home.png" />
+    <Content Include="App_Themes\BloodyMary\images\next.png" />
+    <Content Include="App_Themes\BloodyMary\images\Tab\bg.gif" />
+    <Content Include="App_Themes\BloodyMary\images\Tab\left.gif" />
+    <Content Include="App_Themes\BloodyMary\images\Tab\right.gif" />
+    <Content Include="App_Themes\BloodyMary\BloodyMary.css" />
+    <Content Include="App_Themes\Cateyes\images\Tab\bg.gif" />
+    <Content Include="App_Themes\Cateyes\images\Tab\left.gif" />
+    <Content Include="App_Themes\Cateyes\images\Tab\right.gif" />
+    <Content Include="App_Themes\Cateyes\Cateyes.css" />
+    <Content Include="App_Themes\Desert\images\Tab\bg.gif" />
+    <Content Include="App_Themes\Desert\images\Tab\left.gif" />
+    <Content Include="App_Themes\Desert\images\Tab\right.gif" />
+    <Content Include="App_Themes\Golf\images\back.png" />
+    <Content Include="App_Themes\Golf\images\BoxCentrale\Bottom.png" />
+    <Content Include="App_Themes\Golf\images\BoxCentrale\BottomLeft.png" />
+    <Content Include="App_Themes\Golf\images\BoxCentrale\BottomRight.png" />
+    <Content Include="App_Themes\Golf\images\BoxCentrale\Fondo.png" />
+    <Content Include="App_Themes\Golf\images\BoxCentrale\Left.png" />
+    <Content Include="App_Themes\Golf\images\BoxCentrale\Right.png" />
+    <Content Include="App_Themes\Golf\images\BoxCentrale\spaziatore.gif" />
+    <Content Include="App_Themes\Golf\images\BoxCentrale\Top.png" />
+    <Content Include="App_Themes\Golf\images\BoxCentrale\TopLeft.png" />
+    <Content Include="App_Themes\Golf\images\BoxCentrale\TopRight.png" />
+    <Content Include="App_Themes\Golf\images\Box\Bottom.png" />
+    <Content Include="App_Themes\Golf\images\Box\BottomLeft.png" />
+    <Content Include="App_Themes\Golf\images\Box\BottomRight.png" />
+    <Content Include="App_Themes\Golf\images\Box\Fondo.png" />
+    <Content Include="App_Themes\Golf\images\Box\Left.png" />
+    <Content Include="App_Themes\Golf\images\Box\Right.png" />
+    <Content Include="App_Themes\Golf\images\Box\spaziatore.gif" />
+    <Content Include="App_Themes\Golf\images\Box\Top.png" />
+    <Content Include="App_Themes\Golf\images\Box\TopLeft.png" />
+    <Content Include="App_Themes\Golf\images\Box\TopRight.png" />
+    <Content Include="App_Themes\Golf\images\Home.png" />
+    <Content Include="App_Themes\Golf\images\next.png" />
+    <Content Include="App_Themes\Golf\images\Tab\bg.gif" />
+    <Content Include="App_Themes\Golf\images\Tab\left.gif" />
+    <Content Include="App_Themes\Golf\images\Tab\right.gif" />
+    <Content Include="App_Themes\Golf\Golf.css" />
+    <Content Include="App_Themes\Images\animated-overlay.gif" />
+    <Content Include="App_Themes\Images\ui-bg_diagonals-thick_90_eeeeee_40x40.png" />
+    <Content Include="App_Themes\Images\ui-bg_flat_15_cd0a0a_40x100.png" />
+    <Content Include="App_Themes\Images\ui-bg_glass_100_e4f1fb_1x400.png" />
+    <Content Include="App_Themes\Images\ui-bg_glass_50_3baae3_1x400.png" />
+    <Content Include="App_Themes\Images\ui-bg_glass_80_d7ebf9_1x400.png" />
+    <Content Include="App_Themes\Images\ui-bg_highlight-hard_100_f2f5f7_1x100.png" />
+    <Content Include="App_Themes\Images\ui-bg_highlight-hard_70_000000_1x100.png" />
+    <Content Include="App_Themes\Images\ui-bg_highlight-soft_100_deedf7_1x100.png" />
+    <Content Include="App_Themes\Images\ui-bg_highlight-soft_25_ffef8f_1x100.png" />
+    <Content Include="App_Themes\Images\ui-icons_2694e8_256x240.png" />
+    <Content Include="App_Themes\Images\ui-icons_2e83ff_256x240.png" />
+    <Content Include="App_Themes\Images\ui-icons_3d80b3_256x240.png" />
+    <Content Include="App_Themes\Images\ui-icons_72a7cf_256x240.png" />
+    <Content Include="App_Themes\Images\ui-icons_ffffff_256x240.png" />
+    <Content Include="App_Themes\jquery-ui-1.10.3.custom.min.css" />
+    <Content Include="App_Themes\SitoEsterno\images\ui-bg_flat_0_aaaaaa_40x100.png" />
+    <Content Include="App_Themes\SitoEsterno\images\ui-bg_flat_55_fbec88_40x100.png" />
+    <Content Include="App_Themes\SitoEsterno\images\ui-bg_glass_75_d0e5f5_1x400.png" />
+    <Content Include="App_Themes\SitoEsterno\images\ui-bg_glass_85_dfeffc_1x400.png" />
+    <Content Include="App_Themes\SitoEsterno\images\ui-bg_glass_95_fef1ec_1x400.png" />
+    <Content Include="App_Themes\SitoEsterno\images\ui-bg_gloss-wave_55_5c9ccc_500x100.png" />
+    <Content Include="App_Themes\SitoEsterno\images\ui-bg_inset-hard_100_f5f8f9_1x100.png" />
+    <Content Include="App_Themes\SitoEsterno\images\ui-bg_inset-hard_100_fcfdfd_1x100.png" />
+    <Content Include="App_Themes\SitoEsterno\images\ui-icons_217bc0_256x240.png" />
+    <Content Include="App_Themes\SitoEsterno\images\ui-icons_2e83ff_256x240.png" />
+    <Content Include="App_Themes\SitoEsterno\images\ui-icons_469bdd_256x240.png" />
+    <Content Include="App_Themes\SitoEsterno\images\ui-icons_6da8d5_256x240.png" />
+    <Content Include="App_Themes\SitoEsterno\images\ui-icons_cd0a0a_256x240.png" />
+    <Content Include="App_Themes\SitoEsterno\images\ui-icons_d8e7f3_256x240.png" />
+    <Content Include="App_Themes\SitoEsterno\images\ui-icons_f9bd01_256x240.png" />
+    <Content Include="App_Themes\SitoEsterno\jquery-ui-1.8.21.custom.css" />
+    <Content Include="App_Themes\SitoEsterno\jquery-ui-1.9.0.custom.css" />
+    <Content Include="App_Themes\SitoEsterno\jquery.fileupload-ui.css" />
+    <Content Include="App_Themes\SitoEsterno\jquery.ui.accordion.css" />
+    <Content Include="App_Themes\SitoEsterno\jquery.ui.all.css" />
+    <Content Include="App_Themes\SitoEsterno\jquery.ui.autocomplete.css" />
+    <Content Include="App_Themes\SitoEsterno\jquery.ui.base.css" />
+    <Content Include="App_Themes\SitoEsterno\jquery.ui.button.css" />
+    <Content Include="App_Themes\SitoEsterno\jquery.ui.core.css" />
+    <Content Include="App_Themes\SitoEsterno\jquery.ui.datepicker.css" />
+    <Content Include="App_Themes\SitoEsterno\jquery.ui.dialog.css" />
+    <Content Include="App_Themes\SitoEsterno\jquery.ui.progressbar.css" />
+    <Content Include="App_Themes\SitoEsterno\jquery.ui.resizable.css" />
+    <Content Include="App_Themes\SitoEsterno\jquery.ui.selectable.css" />
+    <Content Include="App_Themes\SitoEsterno\jquery.ui.slider.css" />
+    <Content Include="App_Themes\SitoEsterno\jquery.ui.tabs.css" />
+    <Content Include="App_Themes\SitoEsterno\jquery.ui.theme.css" />
+    <Content Include="App_Themes\SitoEsterno\pbar-ani.gif" />
+    <Content Include="App_Themes\SitoEsterno\Site.css" />
+    <Content Include="App_Themes\SitoEsterno\style.css" />
+    <Content Include="ComponentiTemplate\ComponentiDocumenti\GeChiamante.ascx" />
+    <Content Include="ComponentiTemplate\ComponentiDocumenti\VeicoliTrasparenza.ascx" />
+    <Content Include="ComponentiTemplate\ComponentiDocumenti\GestioneFornitori.ascx" />
+    <Content Include="ComponentiTemplate\ComponentiDocumenti\GestioneFornitoriIntervenuti.ascx" />
+    <Content Include="ComponentiTemplate\ComponentiDocumenti\GestioneVeicoli.ascx" />
+    <Content Include="ComponentiTemplate\DettaglioIterLiquidativo.ascx" />
+    <Content Include="ComponentiTemplate\Fascicolo.ascx" />
+    <Content Include="ComponentiTemplate\GeAutoCompleter.ascx" />
+    <Content Include="ComponentiTemplate\GecGoogleMapComponent.ascx" />
+    <Content Include="ComponentiTemplate\GeFascicoloAnteprima.ascx" />
+    <Content Include="ComponentiTemplate\GeRicercaTratte.ascx" />
+    <Content Include="ComponentiTemplate\GeTratta.ascx" />
+    <Content Include="ComponentiTemplate\GeTrattaEvento.ascx" />
+    <Content Include="ComponentiTemplate\GoogleMaps.ascx" />
+    <Content Include="ComponentiTemplate\GeRicercaFornitori.ascx" />
+    <Content Include="ComponentiTemplate\UploaderFascicolo.ascx" />
+    <Content Include="ComponentiTemplate\WebUserControl1.ascx" />
+    <Content Include="Documenti\AnticipoFatture.ascx" />
+    <Content Include="Documenti\AttivazioneEnte.ascx" />
+    <Content Include="Documenti\DocumentoTrasparenza.ascx" />
+    <Content Include="Documenti\GestioneFormulario.ascx" />
+    <Content Include="Documenti\Infrazione.ascx" />
+    <Content Include="Documenti\Pagamento.ascx" />
+    <Content Include="Documenti\Pratica.ascx" />
+    <Content Include="Documenti\ProForma.ascx" />
+    <Content Include="favicon.ico" />
+    <Content Include="Funzioni\AllineamentoRid.aspx" />
+    <Content Include="Funzioni\AnagAgByVendCS.aspx" />
+    <Content Include="Funzioni\ConfermaAnticipoFatture.aspx" />
+    <Content Include="Funzioni\ConfermaAttivazioniEnti.aspx" />
+    <Content Include="Funzioni\ConfermaPagamenti.aspx" />
+    <Content Include="Funzioni\GeneraProspettoContabile.aspx" />
+    <Content Include="Funzioni\GestioneCartaServizi.aspx" />
+    <Content Include="Funzioni\ListaCarteServizi.aspx" />
+    <Content Include="Funzioni\MonitoraggioFax.aspx" />
+    <Content Include="Funzioni\RegistrazioneSIC.aspx" />
+    <Content Include="Funzioni\CreaPagamenti.aspx" />
+    <Content Include="Funzioni\VediPunti.aspx" />
+    <Content Include="Funzioni\VerificaVerbaliNewGest.aspx" />
+    <Content Include="Funzioni\EmissioniRid.aspx" />
+    <Content Include="Funzioni\EntiNonConvenzionati.aspx" />
+    <Content Include="Funzioni\GeneraMesseInMoraCONSAP.aspx" />
+    <Content Include="Funzioni\GeneraProforme.aspx" />
+    <Content Include="Funzioni\GeneraProformeCONSAP.aspx" />
+    <Content Include="Funzioni\GestioneInfrazioni.aspx" />
+    <Content Include="Funzioni\GestioneIterLiquidativo.aspx" />
+    <Content Include="Funzioni\GestioneLettereRC.aspx" />
+    <Content Include="Funzioni\GestioneModelliDocumenti.aspx" />
+    <Content Include="Funzioni\GestioneRichiestaVerbaleInterna.aspx" />
+    <Content Include="Funzioni\ListeRichiesteVerbaleInterna.aspx" />
+    <Content Include="Funzioni\RigeneraProforme.aspx" />
+    <Content Include="Funzioni\StatoUtentiPortaleCittadino.aspx" />
+    <Content Include="Funzioni\VerificaVerbaliNewLista.aspx" />
+    <Content Include="images\LogoSA.png" />
+    <Content Include="images\simboli\allegato.gif" />
+    <Content Include="images\simboli\Check32x32.png" />
+    <Content Include="images\simboli\document16x16.png" />
+    <Content Include="images\simboli\document32x32.png" />
+    <Content Include="images\simboli\map-32.png" />
+    <Content Include="images\simboli\message_already_read.png" />
+    <Content Include="images\simboli\new_message.png" />
+    <Content Include="images\simboli\next32x32.png" />
+    <Content Include="images\simboli\previous32x32.png" />
+    <Content Include="images\simboli\save32x32.png" />
+    <Content Include="images\simboli\trash_yellow.png" />
+    <Content Include="images\simboli\trash.png" />
+    <Content Include="images\virtualfilesystem\Add_Symbol.png" />
+    <Content Include="images\virtualfilesystem\bmp.png" />
+    <Content Include="images\virtualfilesystem\Button_Up.png" />
+    <Content Include="images\virtualfilesystem\doc.png" />
+    <Content Include="images\virtualfilesystem\docx.png" />
+    <Content Include="images\virtualfilesystem\Error.png" />
+    <Content Include="images\virtualfilesystem\Error_Symbol.png" />
+    <Content Include="images\virtualfilesystem\File.png" />
+    <Content Include="images\virtualfilesystem\File_Edit.png" />
+    <Content Include="images\virtualfilesystem\Folder.png" />
+    <Content Include="images\virtualfilesystem\Folder_Add.png" />
+    <Content Include="images\virtualfilesystem\Folder_Empty.png" />
+    <Content Include="images\virtualfilesystem\gif.png" />
+    <Content Include="images\virtualfilesystem\Home.png" />
+    <Content Include="images\virtualfilesystem\jpeg.png" />
+    <Content Include="images\virtualfilesystem\jpg.png" />
+    <Content Include="images\virtualfilesystem\pdf.png" />
+    <Content Include="images\virtualfilesystem\png.png" />
+    <Content Include="images\virtualfilesystem\ppt.png" />
+    <Content Include="images\virtualfilesystem\pptx.png" />
+    <Content Include="images\virtualfilesystem\rar.png" />
+    <Content Include="images\virtualfilesystem\Search.png" />
+    <Content Include="images\virtualfilesystem\Valid.png" />
+    <Content Include="images\virtualfilesystem\Wooden_Box.png" />
+    <Content Include="images\virtualfilesystem\xls.png" />
+    <Content Include="images\virtualfilesystem\xlsx.png" />
+    <Content Include="images\virtualfilesystem\zip.png" />
+    <Content Include="js\App_Themes\BloodyMary\BloodyMary.css" />
+    <Content Include="js\App_Themes\BloodyMary\images\back.png" />
+    <Content Include="js\App_Themes\BloodyMary\images\BoxCentrale\Bottom.png" />
+    <Content Include="js\App_Themes\BloodyMary\images\BoxCentrale\BottomLeft.png" />
+    <Content Include="js\App_Themes\BloodyMary\images\BoxCentrale\BottomRight.png" />
+    <Content Include="js\App_Themes\BloodyMary\images\BoxCentrale\Fondo.png" />
+    <Content Include="js\App_Themes\BloodyMary\images\BoxCentrale\Left.png" />
+    <Content Include="js\App_Themes\BloodyMary\images\BoxCentrale\Right.png" />
+    <Content Include="js\App_Themes\BloodyMary\images\BoxCentrale\Top.png" />
+    <Content Include="js\App_Themes\BloodyMary\images\BoxCentrale\TopLeft.png" />
+    <Content Include="js\App_Themes\BloodyMary\images\BoxCentrale\TopRight.png" />
+    <Content Include="js\App_Themes\BloodyMary\images\Box\Bottom.png" />
+    <Content Include="js\App_Themes\BloodyMary\images\Box\BottomLeft.png" />
+    <Content Include="js\App_Themes\BloodyMary\images\Box\BottomRight.png" />
+    <Content Include="js\App_Themes\BloodyMary\images\Box\Fondo.png" />
+    <Content Include="js\App_Themes\BloodyMary\images\Box\Left.png" />
+    <Content Include="js\App_Themes\BloodyMary\images\Box\Right.png" />
+    <Content Include="js\App_Themes\BloodyMary\images\Box\Top.png" />
+    <Content Include="js\App_Themes\BloodyMary\images\Box\TopLeft.png" />
+    <Content Include="js\App_Themes\BloodyMary\images\Box\TopRight.png" />
+    <Content Include="js\App_Themes\BloodyMary\images\home.png" />
+    <Content Include="js\App_Themes\BloodyMary\images\next.png" />
+    <Content Include="js\App_Themes\BloodyMary\images\Tab\bg.gif" />
+    <Content Include="js\App_Themes\BloodyMary\images\Tab\left.gif" />
+    <Content Include="js\App_Themes\BloodyMary\images\Tab\right.gif" />
+    <Content Include="js\App_Themes\Cateyes\Cateyes.css" />
+    <Content Include="js\App_Themes\Cateyes\images\back.png" />
+    <Content Include="js\App_Themes\Cateyes\images\BoxCentrale\Bottom.png" />
+    <Content Include="js\App_Themes\Cateyes\images\BoxCentrale\BottomLeft.png" />
+    <Content Include="js\App_Themes\Cateyes\images\BoxCentrale\BottomRight.png" />
+    <Content Include="js\App_Themes\Cateyes\images\BoxCentrale\Fondo.png" />
+    <Content Include="js\App_Themes\Cateyes\images\BoxCentrale\Left.png" />
+    <Content Include="js\App_Themes\Cateyes\images\BoxCentrale\Right.png" />
+    <Content Include="js\App_Themes\Cateyes\images\BoxCentrale\Top.png" />
+    <Content Include="js\App_Themes\Cateyes\images\BoxCentrale\TopLeft.png" />
+    <Content Include="js\App_Themes\Cateyes\images\BoxCentrale\TopRight.png" />
+    <Content Include="js\App_Themes\Cateyes\images\Box\Bottom.png" />
+    <Content Include="js\App_Themes\Cateyes\images\Box\BottomLeft.png" />
+    <Content Include="js\App_Themes\Cateyes\images\Box\BottomRight.png" />
+    <Content Include="js\App_Themes\Cateyes\images\Box\Fondo.png" />
+    <Content Include="js\App_Themes\Cateyes\images\Box\Left.png" />
+    <Content Include="js\App_Themes\Cateyes\images\Box\Right.png" />
+    <Content Include="js\App_Themes\Cateyes\images\Box\Top.png" />
+    <Content Include="js\App_Themes\Cateyes\images\Box\TopLeft.png" />
+    <Content Include="js\App_Themes\Cateyes\images\Box\TopRight.png" />
+    <Content Include="js\App_Themes\Cateyes\images\home.png" />
+    <Content Include="js\App_Themes\Cateyes\images\next.png" />
+    <Content Include="js\App_Themes\Cateyes\images\Tab\bg.gif" />
+    <Content Include="js\App_Themes\Cateyes\images\Tab\left.gif" />
+    <Content Include="js\App_Themes\Cateyes\images\Tab\right.gif" />
+    <Content Include="js\App_Themes\Desert\Desert.css" />
+    <Content Include="js\App_Themes\Desert\images\back.png" />
+    <Content Include="js\App_Themes\Desert\images\BoxCentrale\Bottom.png" />
+    <Content Include="js\App_Themes\Desert\images\BoxCentrale\BottomLeft.png" />
+    <Content Include="js\App_Themes\Desert\images\BoxCentrale\BottomRight.png" />
+    <Content Include="js\App_Themes\Desert\images\BoxCentrale\Fondo.png" />
+    <Content Include="js\App_Themes\Desert\images\BoxCentrale\Left.png" />
+    <Content Include="js\App_Themes\Desert\images\BoxCentrale\Right.png" />
+    <Content Include="js\App_Themes\Desert\images\BoxCentrale\Top.png" />
+    <Content Include="js\App_Themes\Desert\images\BoxCentrale\TopLeft.png" />
+    <Content Include="js\App_Themes\Desert\images\BoxCentrale\TopRight.png" />
+    <Content Include="js\App_Themes\Desert\images\Box\Bottom.png" />
+    <Content Include="js\App_Themes\Desert\images\Box\BottomLeft.png" />
+    <Content Include="js\App_Themes\Desert\images\Box\BottomRight.png" />
+    <Content Include="js\App_Themes\Desert\images\Box\Fondo.png" />
+    <Content Include="js\App_Themes\Desert\images\Box\Left.png" />
+    <Content Include="js\App_Themes\Desert\images\Box\Right.png" />
+    <Content Include="js\App_Themes\Desert\images\Box\Top.png" />
+    <Content Include="js\App_Themes\Desert\images\Box\TopLeft.png" />
+    <Content Include="js\App_Themes\Desert\images\Box\TopRight.png" />
+    <Content Include="js\App_Themes\Desert\images\Home.png" />
+    <Content Include="js\App_Themes\Desert\images\next.png" />
+    <Content Include="js\App_Themes\Desert\images\Tab\bg.gif" />
+    <Content Include="js\App_Themes\Desert\images\Tab\left.gif" />
+    <Content Include="js\App_Themes\Desert\images\Tab\right.gif" />
+    <Content Include="js\App_Themes\Globale.css" />
+    <Content Include="js\App_Themes\Golf\Golf.css" />
+    <Content Include="js\App_Themes\Golf\images\back.png" />
+    <Content Include="js\App_Themes\Golf\images\BoxCentrale\Bottom.png" />
+    <Content Include="js\App_Themes\Golf\images\BoxCentrale\BottomLeft.png" />
+    <Content Include="js\App_Themes\Golf\images\BoxCentrale\BottomRight.png" />
+    <Content Include="js\App_Themes\Golf\images\BoxCentrale\Fondo.png" />
+    <Content Include="js\App_Themes\Golf\images\BoxCentrale\Left.png" />
+    <Content Include="js\App_Themes\Golf\images\BoxCentrale\Right.png" />
+    <Content Include="js\App_Themes\Golf\images\BoxCentrale\spaziatore.gif" />
+    <Content Include="js\App_Themes\Golf\images\BoxCentrale\Top.png" />
+    <Content Include="js\App_Themes\Golf\images\BoxCentrale\TopLeft.png" />
+    <Content Include="js\App_Themes\Golf\images\BoxCentrale\TopRight.png" />
+    <Content Include="js\App_Themes\Golf\images\Box\Bottom.png" />
+    <Content Include="js\App_Themes\Golf\images\Box\BottomLeft.png" />
+    <Content Include="js\App_Themes\Golf\images\Box\BottomRight.png" />
+    <Content Include="js\App_Themes\Golf\images\Box\Fondo.png" />
+    <Content Include="js\App_Themes\Golf\images\Box\Left.png" />
+    <Content Include="js\App_Themes\Golf\images\Box\Right.png" />
+    <Content Include="js\App_Themes\Golf\images\Box\spaziatore.gif" />
+    <Content Include="js\App_Themes\Golf\images\Box\Top.png" />
+    <Content Include="js\App_Themes\Golf\images\Box\TopLeft.png" />
+    <Content Include="js\App_Themes\Golf\images\Box\TopRight.png" />
+    <Content Include="js\App_Themes\Golf\images\Home.png" />
+    <Content Include="js\App_Themes\Golf\images\next.png" />
+    <Content Include="js\App_Themes\Golf\images\Tab\bg.gif" />
+    <Content Include="js\App_Themes\Golf\images\Tab\left.gif" />
+    <Content Include="js\App_Themes\Golf\images\Tab\right.gif" />
+    <Content Include="js\App_Themes\Images\animated-overlay.gif" />
+    <Content Include="js\App_Themes\Images\Calendario\next.gif" />
+    <Content Include="js\App_Themes\Images\Calendario\prev.gif" />
+    <Content Include="js\App_Themes\Images\errore.png" />
+    <Content Include="js\App_Themes\Images\FrecciaGrigia.png" />
+    <Content Include="js\App_Themes\Images\img\bg.gif" />
+    <Content Include="js\App_Themes\Images\img\left.gif" />
+    <Content Include="js\App_Themes\Images\img\right.gif" />
+    <Content Include="js\App_Themes\Images\list.png" />
+    <Content Include="js\App_Themes\Images\menu\arrows.png" />
+    <Content Include="js\App_Themes\Images\menu\bgDIVIDER.gif" />
+    <Content Include="js\App_Themes\Images\menu\bgOFF.gif" />
+    <Content Include="js\App_Themes\Images\menu\bgON.gif" />
+    <Content Include="js\App_Themes\Images\menu\bullet.png" />
+    <Content Include="js\App_Themes\Images\ui-bg_diagonals-thick_18_b81900_40x40.png" />
+    <Content Include="js\App_Themes\Images\ui-bg_diagonals-thick_20_666666_40x40.png" />
+    <Content Include="js\App_Themes\Images\ui-bg_flat_10_000000_40x100.png" />
+    <Content Include="js\App_Themes\Images\ui-bg_glass_100_f6f6f6_1x400.png" />
+    <Content Include="js\App_Themes\Images\ui-bg_glass_100_fdf5ce_1x400.png" />
+    <Content Include="js\App_Themes\Images\ui-bg_glass_65_ffffff_1x400.png" />
+    <Content Include="js\App_Themes\Images\ui-bg_gloss-wave_35_f6a828_500x100.png" />
+    <Content Include="js\App_Themes\Images\ui-bg_highlight-soft_100_eeeeee_1x100.png" />
+    <Content Include="js\App_Themes\Images\ui-bg_highlight-soft_75_ffe45c_1x100.png" />
+    <Content Include="js\App_Themes\Images\ui-icons_222222_256x240.png" />
+    <Content Include="js\App_Themes\Images\ui-icons_228ef1_256x240.png" />
+    <Content Include="js\App_Themes\Images\ui-icons_ef8c08_256x240.png" />
+    <Content Include="js\App_Themes\Images\ui-icons_ffd27a_256x240.png" />
+    <Content Include="js\App_Themes\Images\ui-icons_ffffff_256x240.png" />
+    <Content Include="js\App_Themes\jquery-ui-1.10.3.custom.min.css" />
+    <Content Include="js\App_Themes\LaserBlu\images\back.png" />
+    <Content Include="js\App_Themes\LaserBlu\images\BoxCentrale\Bottom.png" />
+    <Content Include="js\App_Themes\LaserBlu\images\BoxCentrale\BottomLeft.png" />
+    <Content Include="js\App_Themes\LaserBlu\images\BoxCentrale\BottomRight.png" />
+    <Content Include="js\App_Themes\LaserBlu\images\BoxCentrale\Fondo.png" />
+    <Content Include="js\App_Themes\LaserBlu\images\BoxCentrale\Left.png" />
+    <Content Include="js\App_Themes\LaserBlu\images\BoxCentrale\Right.png" />
+    <Content Include="js\App_Themes\LaserBlu\images\BoxCentrale\Top.png" />
+    <Content Include="js\App_Themes\LaserBlu\images\BoxCentrale\TopLeft.png" />
+    <Content Include="js\App_Themes\LaserBlu\images\BoxCentrale\TopRight.png" />
+    <Content Include="js\App_Themes\LaserBlu\images\Box\Bottom.png" />
+    <Content Include="js\App_Themes\LaserBlu\images\Box\BottomLeft.png" />
+    <Content Include="js\App_Themes\LaserBlu\images\Box\BottomRight.png" />
+    <Content Include="js\App_Themes\LaserBlu\images\Box\Fondo.png" />
+    <Content Include="js\App_Themes\LaserBlu\images\Box\Left.png" />
+    <Content Include="js\App_Themes\LaserBlu\images\Box\Right.png" />
+    <Content Include="js\App_Themes\LaserBlu\images\Box\Top.png" />
+    <Content Include="js\App_Themes\LaserBlu\images\Box\TopLeft.png" />
+    <Content Include="js\App_Themes\LaserBlu\images\Box\TopRight.png" />
+    <Content Include="js\App_Themes\LaserBlu\images\Home.png" />
+    <Content Include="js\App_Themes\LaserBlu\images\next.png" />
+    <Content Include="js\App_Themes\LaserBlu\images\Tab\bg.gif" />
+    <Content Include="js\App_Themes\LaserBlu\images\Tab\left.gif" />
+    <Content Include="js\App_Themes\LaserBlu\images\Tab\right.gif" />
+    <Content Include="js\App_Themes\LaserBlu\LaserBlu.css" />
+    <Content Include="js\App_Themes\Lemon\images\back.png" />
+    <Content Include="js\App_Themes\Lemon\images\BoxCentrale\Bottom.png" />
+    <Content Include="js\App_Themes\Lemon\images\BoxCentrale\BottomLeft.png" />
+    <Content Include="js\App_Themes\Lemon\images\BoxCentrale\BottomRight.png" />
+    <Content Include="js\App_Themes\Lemon\images\BoxCentrale\Fondo.png" />
+    <Content Include="js\App_Themes\Lemon\images\BoxCentrale\Left.png" />
+    <Content Include="js\App_Themes\Lemon\images\BoxCentrale\Right.png" />
+    <Content Include="js\App_Themes\Lemon\images\BoxCentrale\Top.png" />
+    <Content Include="js\App_Themes\Lemon\images\BoxCentrale\TopLeft.png" />
+    <Content Include="js\App_Themes\Lemon\images\BoxCentrale\TopRight.png" />
+    <Content Include="js\App_Themes\Lemon\images\Box\Bottom.png" />
+    <Content Include="js\App_Themes\Lemon\images\Box\BottomLeft.png" />
+    <Content Include="js\App_Themes\Lemon\images\Box\BottomRight.png" />
+    <Content Include="js\App_Themes\Lemon\images\Box\Fondo.png" />
+    <Content Include="js\App_Themes\Lemon\images\Box\Left.png" />
+    <Content Include="js\App_Themes\Lemon\images\Box\Right.png" />
+    <Content Include="js\App_Themes\Lemon\images\Box\Top.png" />
+    <Content Include="js\App_Themes\Lemon\images\Box\TopLeft.png" />
+    <Content Include="js\App_Themes\Lemon\images\Box\TopRight.png" />
+    <Content Include="js\App_Themes\Lemon\images\Home.png" />
+    <Content Include="js\App_Themes\Lemon\images\next.png" />
+    <Content Include="js\App_Themes\Lemon\images\Tab\bg.gif" />
+    <Content Include="js\App_Themes\Lemon\images\Tab\left.gif" />
+    <Content Include="js\App_Themes\Lemon\images\Tab\right.gif" />
+    <Content Include="js\App_Themes\Lemon\Lemon.css" />
+    <Content Include="js\App_Themes\Marine\images\back.png" />
+    <Content Include="js\App_Themes\Marine\images\BoxCentrale\Bottom.png" />
+    <Content Include="js\App_Themes\Marine\images\BoxCentrale\BottomLeft.png" />
+    <Content Include="js\App_Themes\Marine\images\BoxCentrale\BottomRight.png" />
+    <Content Include="js\App_Themes\Marine\images\BoxCentrale\Fondo.png" />
+    <Content Include="js\App_Themes\Marine\images\BoxCentrale\Left.png" />
+    <Content Include="js\App_Themes\Marine\images\BoxCentrale\Right.png" />
+    <Content Include="js\App_Themes\Marine\images\BoxCentrale\Top.png" />
+    <Content Include="js\App_Themes\Marine\images\BoxCentrale\TopLeft.png" />
+    <Content Include="js\App_Themes\Marine\images\BoxCentrale\TopRight.png" />
+    <Content Include="js\App_Themes\Marine\images\Box\Bottom.png" />
+    <Content Include="js\App_Themes\Marine\images\Box\BottomLeft.png" />
+    <Content Include="js\App_Themes\Marine\images\Box\BottomRight.png" />
+    <Content Include="js\App_Themes\Marine\images\Box\Fondo.png" />
+    <Content Include="js\App_Themes\Marine\images\Box\Left.png" />
+    <Content Include="js\App_Themes\Marine\images\Box\Right.png" />
+    <Content Include="js\App_Themes\Marine\images\Box\Top.png" />
+    <Content Include="js\App_Themes\Marine\images\Box\TopLeft.png" />
+    <Content Include="js\App_Themes\Marine\images\Box\TopRight.png" />
+    <Content Include="js\App_Themes\Marine\images\Home.png" />
+    <Content Include="js\App_Themes\Marine\images\next.png" />
+    <Content Include="js\App_Themes\Marine\images\Tab\bg.gif" />
+    <Content Include="js\App_Themes\Marine\images\Tab\left.gif" />
+    <Content Include="js\App_Themes\Marine\images\Tab\right.gif" />
+    <Content Include="js\App_Themes\Marine\Marine.css" />
+    <Content Include="js\App_Themes\Orange\images\back.png" />
+    <Content Include="js\App_Themes\Orange\images\BoxCentrale\Bottom.png" />
+    <Content Include="js\App_Themes\Orange\images\BoxCentrale\BottomLeft.png" />
+    <Content Include="js\App_Themes\Orange\images\BoxCentrale\BottomRight.png" />
+    <Content Include="js\App_Themes\Orange\images\BoxCentrale\Fondo.png" />
+    <Content Include="js\App_Themes\Orange\images\BoxCentrale\Left.png" />
+    <Content Include="js\App_Themes\Orange\images\BoxCentrale\Right.png" />
+    <Content Include="js\App_Themes\Orange\images\BoxCentrale\Top.png" />
+    <Content Include="js\App_Themes\Orange\images\BoxCentrale\TopLeft.png" />
+    <Content Include="js\App_Themes\Orange\images\BoxCentrale\TopRight.png" />
+    <Content Include="js\App_Themes\Orange\images\Box\Bottom.png" />
+    <Content Include="js\App_Themes\Orange\images\Box\BottomLeft.png" />
+    <Content Include="js\App_Themes\Orange\images\Box\BottomRight.png" />
+    <Content Include="js\App_Themes\Orange\images\Box\Fondo.png" />
+    <Content Include="js\App_Themes\Orange\images\Box\Left.png" />
+    <Content Include="js\App_Themes\Orange\images\Box\Right.png" />
+    <Content Include="js\App_Themes\Orange\images\Box\Top.png" />
+    <Content Include="js\App_Themes\Orange\images\Box\TopLeft.png" />
+    <Content Include="js\App_Themes\Orange\images\Box\TopRight.png" />
+    <Content Include="js\App_Themes\Orange\images\home.png" />
+    <Content Include="js\App_Themes\Orange\images\next.png" />
+    <Content Include="js\App_Themes\Orange\images\Tab\bg.gif" />
+    <Content Include="js\App_Themes\Orange\images\Tab\left.gif" />
+    <Content Include="js\App_Themes\Orange\images\Tab\right.gif" />
+    <Content Include="js\App_Themes\Orange\Orange.css" />
+    <Content Include="js\App_Themes\Pagliaccio\images\back.png" />
+    <Content Include="js\App_Themes\Pagliaccio\images\BoxCentrale\Bottom.png" />
+    <Content Include="js\App_Themes\Pagliaccio\images\BoxCentrale\BottomLeft.png" />
+    <Content Include="js\App_Themes\Pagliaccio\images\BoxCentrale\BottomRight.png" />
+    <Content Include="js\App_Themes\Pagliaccio\images\BoxCentrale\Fondo.png" />
+    <Content Include="js\App_Themes\Pagliaccio\images\BoxCentrale\Left.png" />
+    <Content Include="js\App_Themes\Pagliaccio\images\BoxCentrale\Right.png" />
+    <Content Include="js\App_Themes\Pagliaccio\images\BoxCentrale\Top.png" />
+    <Content Include="js\App_Themes\Pagliaccio\images\BoxCentrale\TopLeft.png" />
+    <Content Include="js\App_Themes\Pagliaccio\images\BoxCentrale\TopRight.png" />
+    <Content Include="js\App_Themes\Pagliaccio\images\Box\Bottom.png" />
+    <Content Include="js\App_Themes\Pagliaccio\images\Box\BottomLeft.png" />
+    <Content Include="js\App_Themes\Pagliaccio\images\Box\BottomRight.png" />
+    <Content Include="js\App_Themes\Pagliaccio\images\Box\Fondo.png" />
+    <Content Include="js\App_Themes\Pagliaccio\images\Box\Left.png" />
+    <Content Include="js\App_Themes\Pagliaccio\images\Box\Right.png" />
+    <Content Include="js\App_Themes\Pagliaccio\images\Box\Top.png" />
+    <Content Include="js\App_Themes\Pagliaccio\images\Box\TopLeft.png" />
+    <Content Include="js\App_Themes\Pagliaccio\images\Box\TopRight.png" />
+    <Content Include="js\App_Themes\Pagliaccio\images\Home.png" />
+    <Content Include="js\App_Themes\Pagliaccio\images\next.png" />
+    <Content Include="js\App_Themes\Pagliaccio\images\Tab\bg.gif" />
+    <Content Include="js\App_Themes\Pagliaccio\images\Tab\left.gif" />
+    <Content Include="js\App_Themes\Pagliaccio\images\Tab\right.gif" />
+    <Content Include="js\App_Themes\Pagliaccio\Pagliaccio.css" />
+    <Content Include="js\App_Themes\Professionale\images\back.png" />
+    <Content Include="js\App_Themes\Professionale\images\BoxCentrale\Bottom.png" />
+    <Content Include="js\App_Themes\Professionale\images\BoxCentrale\BottomLeft.png" />
+    <Content Include="js\App_Themes\Professionale\images\BoxCentrale\BottomRight.png" />
+    <Content Include="js\App_Themes\Professionale\images\BoxCentrale\Fondo.png" />
+    <Content Include="js\App_Themes\Professionale\images\BoxCentrale\Left.png" />
+    <Content Include="js\App_Themes\Professionale\images\BoxCentrale\Right.png" />
+    <Content Include="js\App_Themes\Professionale\images\BoxCentrale\Top.png" />
+    <Content Include="js\App_Themes\Professionale\images\BoxCentrale\TopLeft.png" />
+    <Content Include="js\App_Themes\Professionale\images\BoxCentrale\TopRight.png" />
+    <Content Include="js\App_Themes\Professionale\images\Box\Bottom.png" />
+    <Content Include="js\App_Themes\Professionale\images\Box\BottomLeft.png" />
+    <Content Include="js\App_Themes\Professionale\images\Box\BottomRight.png" />
+    <Content Include="js\App_Themes\Professionale\images\Box\Fondo.png" />
+    <Content Include="js\App_Themes\Professionale\images\Box\Left.png" />
+    <Content Include="js\App_Themes\Professionale\images\Box\Right.png" />
+    <Content Include="js\App_Themes\Professionale\images\Box\Top.png" />
+    <Content Include="js\App_Themes\Professionale\images\Box\TopLeft.png" />
+    <Content Include="js\App_Themes\Professionale\images\Box\TopRight.png" />
+    <Content Include="js\App_Themes\Professionale\images\Home.png" />
+    <Content Include="js\App_Themes\Professionale\images\next.png" />
+    <Content Include="js\App_Themes\Professionale\images\Tab\bg.gif" />
+    <Content Include="js\App_Themes\Professionale\images\Tab\left.gif" />
+    <Content Include="js\App_Themes\Professionale\images\Tab\right.gif" />
+    <Content Include="js\App_Themes\Professionale\Professionale.css" />
+    <Content Include="js\App_Themes\SitoEsterno\images\ui-bg_flat_0_aaaaaa_40x100.png" />
+    <Content Include="js\App_Themes\SitoEsterno\images\ui-bg_flat_55_fbec88_40x100.png" />
+    <Content Include="js\App_Themes\SitoEsterno\images\ui-bg_glass_75_d0e5f5_1x400.png" />
+    <Content Include="js\App_Themes\SitoEsterno\images\ui-bg_glass_85_dfeffc_1x400.png" />
+    <Content Include="js\App_Themes\SitoEsterno\images\ui-bg_glass_95_fef1ec_1x400.png" />
+    <Content Include="js\App_Themes\SitoEsterno\images\ui-bg_gloss-wave_55_5c9ccc_500x100.png" />
+    <Content Include="js\App_Themes\SitoEsterno\images\ui-bg_inset-hard_100_f5f8f9_1x100.png" />
+    <Content Include="js\App_Themes\SitoEsterno\images\ui-bg_inset-hard_100_fcfdfd_1x100.png" />
+    <Content Include="js\App_Themes\SitoEsterno\images\ui-icons_217bc0_256x240.png" />
+    <Content Include="js\App_Themes\SitoEsterno\images\ui-icons_2e83ff_256x240.png" />
+    <Content Include="js\App_Themes\SitoEsterno\images\ui-icons_469bdd_256x240.png" />
+    <Content Include="js\App_Themes\SitoEsterno\images\ui-icons_6da8d5_256x240.png" />
+    <Content Include="js\App_Themes\SitoEsterno\images\ui-icons_cd0a0a_256x240.png" />
+    <Content Include="js\App_Themes\SitoEsterno\images\ui-icons_d8e7f3_256x240.png" />
+    <Content Include="js\App_Themes\SitoEsterno\images\ui-icons_f9bd01_256x240.png" />
+    <Content Include="js\App_Themes\SitoEsterno\jquery-ui-1.8.21.custom.css" />
+    <Content Include="js\App_Themes\SitoEsterno\jquery-ui-1.9.0.custom.css" />
+    <Content Include="js\App_Themes\SitoEsterno\jquery.fileupload-ui.css" />
+    <Content Include="js\App_Themes\SitoEsterno\jquery.ui.accordion.css" />
+    <Content Include="js\App_Themes\SitoEsterno\jquery.ui.all.css" />
+    <Content Include="js\App_Themes\SitoEsterno\jquery.ui.autocomplete.css" />
+    <Content Include="js\App_Themes\SitoEsterno\jquery.ui.base.css" />
+    <Content Include="js\App_Themes\SitoEsterno\jquery.ui.button.css" />
+    <Content Include="js\App_Themes\SitoEsterno\jquery.ui.core.css" />
+    <Content Include="js\App_Themes\SitoEsterno\jquery.ui.datepicker.css" />
+    <Content Include="js\App_Themes\SitoEsterno\jquery.ui.dialog.css" />
+    <Content Include="js\App_Themes\SitoEsterno\jquery.ui.progressbar.css" />
+    <Content Include="js\App_Themes\SitoEsterno\jquery.ui.resizable.css" />
+    <Content Include="js\App_Themes\SitoEsterno\jquery.ui.selectable.css" />
+    <Content Include="js\App_Themes\SitoEsterno\jquery.ui.slider.css" />
+    <Content Include="js\App_Themes\SitoEsterno\jquery.ui.tabs.css" />
+    <Content Include="js\App_Themes\SitoEsterno\jquery.ui.theme.css" />
+    <Content Include="js\App_Themes\SitoEsterno\pbar-ani.gif" />
+    <Content Include="js\App_Themes\SitoEsterno\Site.css" />
+    <Content Include="js\App_Themes\SitoEsterno\style.css" />
+    <Content Include="js\jcarousellite_1.0.1.min.js" />
+    <Content Include="js\jquery-1.9.1.min.js" />
+    <Content Include="js\jquery-ui-1.10.3.custom.min.js" />
+    <Content Include="js\jquery.imagetick.js" />
+    <Content Include="js\jquery.pyotty.preview.js" />
+    <Content Include="Ricerche\COInterventiAperti.aspx">
+      <BrowseToURL>~/Ricerche/COInterventiAperti.aspx</BrowseToURL>
+    </Content>
+    <Content Include="Ricerche\PagamentiFattureCommerciali.aspx" />
+    <Content Include="Ricerche\RicercaFattureAgenzie.aspx" />
+    <Content Include="Servizi\AutoCompleterJSON.asmx" />
+    <Content Include="images\simboli\back.png" />
+    <Content Include="images\simboli\camera16x16.png" />
+    <Content Include="images\simboli\Consap.PNG" />
+    <Content Include="images\simboli\lista16x16.png" />
+    <Content Include="images\simboli\maps48x48.png" />
+    <Content Include="images\simboli\notifica.png" />
+    <Content Include="images\simboli\notifica16x16.png" />
+    <Content Include="images\simboli\notificaPersonale.png" />
+    <Content Include="images\simboli\notificaPersonale16x16.png" />
+    <Content Include="images\simboli\soft.png" />
+    <Content Include="images\simboli\warn.gif" />
+    <Content Include="images\Soft\NorInf.png" />
+    <Content Include="images\Soft\notifica.png" />
+    <Content Include="images\Soft\RilInf.png" />
+    <Content Include="images\Soft\Soft.png" />
+    <Content Include="js\application.js" />
+    <Content Include="js\jquery-1.7.2.min.js" />
+    <Content Include="js\jquery-1.8.3.min.js" />
+    <Content Include="js\jquery.fileupload-ui.js" />
+    <Content Include="js\jquery.fileupload.js" />
+    <Content Include="js\jquery.iframe-transport.js" />
+    <Content Include="js\jquery.pyotty.autocomplete.js" />
+    <Content Include="js\jquery.tmpl.min.js" />
+    <Content Include="js\jQuery\1.8.13\jquery-ui.min.js" />
+    <Content Include="js\jQuery\1.8.2\jquery-1.8.2.js" />
+    <Content Include="js\jQuery\1.9.0\jquery-ui.js" />
+    <Content Include="js\jQuery\beta1\jquery.tmpl.min.js" />
+    <Content Include="js\jQuery\external\jquery.bgiframe-2.1.2.js" />
+    <Content Include="Ricerche\PraticheConVeicoliDaIndividuare.aspx" />
+    <Content Include="SitoEsterno\Agenzie\AgCliente.aspx" />
+    <Content Include="SitoEsterno\Agenzie\AgClienteStep2.aspx" />
+    <Content Include="SitoEsterno\Agenzie\AgClienteStep3.aspx" />
+    <Content Include="SitoEsterno\CLO\GestionePraticaCLO.aspx" />
+    <Content Include="SitoEsterno\CLO\ListePraticheCLO.aspx" />
+    <Content Include="SitoEsterno\GestioneRichiestaVerbale.aspx" />
+    <Content Include="SitoEsterno\ListeRichiesteVerbale.aspx" />
+    <Content Include="SitoEsterno\Agenzie\RicercaAgenzie.aspx" />
+    <Content Include="SitoEsterno\RicercaAnia.aspx" />
+    <Content Include="Funzioni\InterventiComplessi.aspx" />
+    <Content Include="Funzioni\InviaProformeViaPec.aspx" />
+    <Content Include="Funzioni\IterLiquidativo.aspx" />
+    <Content Include="Funzioni\MessaInMora.aspx" />
+    <Content Include="Funzioni\MessaInMoraConsap.aspx" />
+    <Content Include="Funzioni\MesseInMoraAttive.aspx" />
+    <Content Include="Funzioni\MonitorSpedizioni.aspx" />
+    <Content Include="Funzioni\Organizzazione.swf" />
+    <Content Include="Funzioni\PraticheSospese.aspx" />
+    <Content Include="Funzioni\ResocontoChiamate.aspx" />
+    <Content Include="Funzioni\ResocontoCompensiACI.aspx" />
+    <Content Include="Funzioni\ResocontoCompensiCLO.aspx" />
+    <Content Include="Funzioni\ResocontoPerProvincia.aspx" />
+    <Content Include="Funzioni\RichiestaVerbaliIntegrali.aspx" />
+    <Content Include="Funzioni\RichiesteISVAP.aspx" />
+    <Content Include="Funzioni\RiscontroLettereRC.aspx" />
+    <Content Include="Funzioni\SollecitiVerbaliIntegrali.aspx" />
+    <Content Include="Funzioni\StampaProforme.aspx" />
+    <Content Include="Funzioni\StatisticheACI.aspx" />
+    <Content Include="Funzioni\StatisticheCommerciali.aspx" />
+    <Content Include="Funzioni\StatisticheCompagnieAssicurative.aspx" />
+    <Content Include="Funzioni\StatisticheConsultazioni.aspx" />
+    <Content Include="Funzioni\StatisticheControlloTerritorio.aspx" />
+    <Content Include="Funzioni\StatisticheConvenzioniScadute.aspx" />
+    <Content Include="Funzioni\StatisticheCorpi.aspx" />
+    <Content Include="Funzioni\StatisticheEntiGestori.aspx" />
+    <Content Include="Funzioni\StatisticheGruppiAssicurativi.aspx" />
+    <Content Include="Funzioni\StatistichePratiche.aspx" />
+    <Content Include="Funzioni\StatisticheProforme.aspx" />
+    <Content Include="Funzioni\StatisticheRichiestaVerbale.aspx" />
+    <Content Include="Funzioni\StatisticheRiepilogoCompagnie.aspx" />
+    <Content Include="Funzioni\StatisticheRifiuti.aspx" />
+    <Content Include="Funzioni\StatisticheVerbaliRichiesti.aspx" />
+    <Content Include="Funzioni\SveFaxSchedulazioni.aspx" />
+    <Content Include="Funzioni\VerificaVerbali.aspx" />
+    <Content Include="Funzioni\VisioneRichiestaVerbaliIntegrali.aspx" />
+    <Content Include="images\albero\folder.gif" />
+    <Content Include="images\Contatti\cell.png" />
+    <Content Include="images\Contatti\email.png" />
+    <Content Include="images\Contatti\tel.png" />
+    <Content Include="images\dialog_warning64_64.jpg" />
+    <Content Include="images\eye.png" />
+    <Content Include="images\master\bottoni\notification_bell.png" />
+    <Content Include="images\simboli\allegati.png" />
+    <Content Include="images\simboli\bacchetta.png" />
+    <Content Include="images\simboli\comunicazione.png" />
+    <Content Include="images\simboli\IterAttivi16x16.png" />
+    <Content Include="blank.aspx" />
+    <Content Include="ComponentiTemplate\GeCard.ascx" />
+    <Content Include="ComponentiTemplate\GePercorsoDocumento.ascx" />
+    <Content Include="ComponentiTemplate\GeStorico.ascx" />
+    <Content Include="Funzioni\DefinizioneRicerca.aspx" />
+    <Content Include="Funzioni\GestioneFunzioni.aspx" />
+    <Content Include="Funzioni\GestionePassword.aspx" />
+    <Content Include="Funzioni\GestioneRuoliFunzioni.aspx" />
+    <Content Include="Funzioni\GestioneUtenti.aspx" />
+    <Content Include="Funzioni\SicurezzaDocumentiOrganizza.aspx" />
+    <Content Include="images\ajax-loader-sezione.gif" />
+    <Content Include="App_Themes\Images\Calendario\next.gif" />
+    <Content Include="App_Themes\Images\Calendario\prev.gif" />
+    <Content Include="App_Themes\Images\errore.png" />
+    <Content Include="App_Themes\Images\img\bg.gif" />
+    <Content Include="App_Themes\Images\img\left.gif" />
+    <Content Include="App_Themes\Images\img\right.gif" />
+    <Content Include="App_Themes\Images\list.png" />
+    <Content Include="App_Themes\LaserBlu\images\Tab\bg.gif" />
+    <Content Include="App_Themes\LaserBlu\images\Tab\left.gif" />
+    <Content Include="App_Themes\LaserBlu\images\Tab\right.gif" />
+    <Content Include="App_Themes\Lemon\images\Tab\bg.gif" />
+    <Content Include="App_Themes\Lemon\images\Tab\left.gif" />
+    <Content Include="App_Themes\Lemon\images\Tab\right.gif" />
+    <Content Include="App_Themes\Marine\images\Tab\bg.gif" />
+    <Content Include="App_Themes\Marine\images\Tab\left.gif" />
+    <Content Include="App_Themes\Marine\images\Tab\right.gif" />
+    <Content Include="App_Themes\Orange\images\Tab\bg.gif" />
+    <Content Include="App_Themes\Orange\images\Tab\left.gif" />
+    <Content Include="App_Themes\Orange\images\Tab\right.gif" />
+    <Content Include="App_Themes\Pagliaccio\images\Tab\bg.gif" />
+    <Content Include="App_Themes\Pagliaccio\images\Tab\left.gif" />
+    <Content Include="App_Themes\Pagliaccio\images\Tab\right.gif" />
+    <Content Include="App_Themes\Professionale\images\Tab\bg.gif" />
+    <Content Include="App_Themes\Professionale\images\Tab\left.gif" />
+    <Content Include="App_Themes\Professionale\images\Tab\right.gif" />
+    <Content Include="ComponentiTemplate\ComponentiDocumenti\GeEditorModello.ascx" />
+    <Content Include="ComponentiTemplate\GeRicercaPersone.ascx" />
+    <Content Include="FunzioneNonAutorizzata.html" />
+    <Content Include="images\ajax-loader4.gif" />
+    <Content Include="images\login\error.png" />
+    <Content Include="images\login\errore.png" />
+    <Content Include="images\login\LogoSA.png" />
+    <Content Include="images\master\AttivitaEseguiteGrande.png" />
+    <Content Include="images\master\AttivitaInCorsoGrande.png" />
+    <Content Include="images\master\AttivitaNuovaGrande.png" />
+    <Content Include="images\master\AttivitaRicercaGrande.png" />
+    <Content Include="images\master\bottoni\EliminaDoc.png" />
+    <Content Include="images\master\bottoni\Elimina.png" />
+    <Content Include="images\master\bottoni\InserisciDoc.png" />
+    <Content Include="images\master\bottoni\SalvaPiccolo.png" />
+    <Content Include="images\master\bottoni\Stampa.png" />
+    <Content Include="images\master\db.png" />
+    <Content Include="images\master\LoghinoSA.png" />
+    <Content Include="images\master\search.png" />
+    <Content Include="images\master\Stampa.png" />
+    <Content Include="images\Pick.png" />
+    <Content Include="images\Pick_bck.png" />
+    <Content Include="images\Protocollo\avanti.png" />
+    <Content Include="images\Protocollo\indietro.png" />
+    <Content Include="images\Protocollo\NoAntePrima.png" />
+    <Content Include="images\Protocollo\rotate_anticlockwise.png" />
+    <Content Include="images\Protocollo\rotate_clockwise.png" />
+    <Content Include="images\Protocollo\Zoom_In.png" />
+    <Content Include="images\Protocollo\Zoom_Out.png" />
+    <Content Include="images\simboli\add1_16x16.png" />
+    <Content Include="images\simboli\attenzione1_16x16.png" />
+    <Content Include="images\simboli\Attivita.png" />
+    <Content Include="images\simboli\Attivita16x16.png" />
+    <Content Include="images\simboli\bad.png" />
+    <Content Include="images\simboli\dialog-error.png" />
+    <Content Include="images\simboli\document-new.png" />
+    <Content Include="images\simboli\Alt.gif" />
+    <Content Include="images\simboli\errore.png" />
+    <Content Include="images\simboli\good.png" />
+    <Content Include="images\simboli\Infrastruttura.png" />
+    <Content Include="images\simboli\IterAttivi.png" />
+    <Content Include="images\simboli\kgpg_gen.png" />
+    <Content Include="images\simboli\Legale.png" />
+    <Content Include="images\simboli\lista.png" />
+    <Content Include="images\master\Monitor.png" />
+    <Content Include="images\simboli\mailPEC.png" />
+    <Content Include="images\simboli\mailPEC16x16.png" />
+    <Content Include="images\simboli\ok1_16x16.png" />
+    <Content Include="images\simboli\PEC.png" />
+    <Content Include="images\simboli\policeman_16x16.png" />
+    <Content Include="images\simboli\remove1_16x16.png" />
+    <Content Include="images\simboli\repeat.png" />
+    <Content Include="images\simboli\Rilevante.png" />
+    <Content Include="images\simboli\Standard.png" />
+    <Content Include="images\simboli\Scadenza.png" />
+    <Content Include="images\simboli\Scadenza16x16.png" />
+    <Content Include="images\simboli\StellaNo.png" />
+    <Content Include="images\simboli\StellaSi.png" />
+    <Content Include="images\Soft\Inf.png" />
+    <Content Include="images\Soft\Lock.png" />
+    <Content Include="images\Soft\Nor.png" />
+    <Content Include="images\Soft\Ril.png" />
+    <Content Include="images\Soft\Unlock.png" />
+    <Content Include="images\TipiFile\eml.png" />
+    <Content Include="images\trasparenza\auto.png" />
+    <Content Include="images\simboli\mappa.png" />
+    <Content Include="images\simboli\money.png" />
+    <Content Include="images\trasparenza\autocarro.png" />
+    <Content Include="images\trasparenza\autocarro_small.png" />
+    <Content Include="images\trasparenza\auto_small.png" />
+    <Content Include="images\trasparenza\moto.png" />
+    <Content Include="images\simboli\no-photo.png" />
+    <Content Include="images\simboli\note-add.png" />
+    <Content Include="images\simboli\page_find.png" />
+    <Content Include="images\simboli\page_white_link.png" />
+    <Content Include="images\Contatti\fax.png" />
+    <Content Include="images\simboli\gear.png" />
+    <Content Include="images\simboli\GridView\list.png" />
+    <Content Include="images\simboli\info.png" />
+    <Content Include="images\simboli\link.png" />
+    <Content Include="images\simboli\no.png" />
+    <Content Include="images\simboli\GridView\NoRecord.png" />
+    <Content Include="images\simboli\GridView\pagine.png" />
+    <Content Include="images\simboli\persona.png" />
+    <Content Include="images\simboli\PieChart.png" />
+    <Content Include="images\simboli\question.png" />
+    <Content Include="images\simboli\rifiuti.png" />
+    <Content Include="images\simboli\SessoF.png" />
+    <Content Include="images\simboli\SessoM.png" />
+    <Content Include="images\simboli\timer.png" />
+    <Content Include="images\simboli\utilities.png" />
+    <Content Include="images\simboli\vcard.png" />
+    <Content Include="images\simboli\wait.gif" />
+    <Content Include="images\Contatti\web.png" />
+    <Content Include="images\simboli\yes.png" />
+    <Content Include="images\TipiFile\gif.png" />
+    <Content Include="images\TipiFile\jpeg.png" />
+    <Content Include="images\TipiFile\jpg.png" />
+    <Content Include="images\TipiFile\tif.png" />
+    <Content Include="images\TipiFile\tiff.png" />
+    <Content Include="images\trasparenza\moto_small.png" />
+    <Content Include="images\zoom.png" />
+    <Content Include="js\GoogleMapAPIWrapper.js" />
+    <Content Include="js\GoogleMapScripts.js" />
+    <Content Include="js\jquery-1.7.1.js" />
+    <Content Include="js\slimbox2.js" />
+    <Content Include="Mappa.aspx" />
+    <Content Include="OggettiAnagrafica\Assicurazioni.aspx" />
+    <Content Include="OggettiAnagrafica\Dotazioni.aspx" />
+    <Content Include="OggettiAnagrafica\Fornitori.aspx" />
+    <Content Include="OggettiAnagrafica\Strade.aspx" />
+    <Content Include="OggettiAnagrafica\Tariffari.aspx" />
+    <Content Include="OggettiAnagrafica\TipiGenerici.aspx" />
+    <Content Include="OggettiAnagrafica\TipoRifiuto.aspx" />
+    <Content Include="OggettiAnagrafica\Utenti.aspx" />
+    <Content Include="Ricerche\CentraleOperativa.aspx" />
+    <Content Include="Ricerche\CentraleOperativa1.aspx" />
+    <Content Include="Ricerche\MancateConsegnePEC.aspx" />
+    <Content Include="Ricerche\PagamentiTrasparenza.aspx" />
+    <Content Include="Ricerche\RicercaConvenzioniInScadenza.aspx" />
+    <Content Include="Ricerche\RicercaPagamenti.aspx" />
+    <Content Include="Ricerche\RicercaPraticheEnteGestore.aspx" />
+    <Content Include="Ricerche\PagamentiFattureEnti.aspx" />
+    <Content Include="Ricerche\RapportiDiServizio.aspx" />
+    <Content Include="Ricerche\RicercaDocumenti.aspx" />
+    <Content Include="Ricerche\RicercaDocumentiTuring.ascx" />
+    <Content Include="Ricerche\RicercaSpedizioniPEC.aspx" />
+    <Content Include="Ricerche\RicercheAnia.aspx" />
+    <Content Include="Ricerche\RicercheProforme1.aspx" />
+    <Content Include="Ricerche\RicercheProforme2.aspx" />
+    <Content Include="Ricerche\RicercheProforme3.aspx" />
+    <Content Include="Servizi\AutoCompleter.asmx" />
+    <Content Include="default.aspx" />
+    <Content Include="ComponentiTemplate\Allegati.ascx" />
+    <Content Include="ComponentiTemplate\ComponentiStep\Alternativa.ascx" />
+    <Content Include="ComponentiTemplate\ComponentiStep\Azione_Conferma.ascx" />
+    <Content Include="ComponentiTemplate\ComponentiStep\SottoProcesso.ascx" />
+    <Content Include="ComponentiTemplate\BoxFunzioni.ascx" />
+    <Content Include="ComponentiTemplate\GeContatti.ascx" />
+    <Content Include="ComponentiTemplate\GeControlloPersona.ascx" />
+    <Content Include="ComponentiTemplate\GeIndirizzo.ascx" />
+    <Content Include="ComponentiTemplate\GePersona.ascx" />
+    <Content Include="ComponentiTemplate\GePopUp.ascx" />
+    <Content Include="ComponentiTemplate\GeRisorsaManager.ascx" />
+    <Content Include="ComponentiTemplate\IntestazioneDocumento.ascx" />
+    <Content Include="Documenti\Prove\CiccioMiccio.ascx" />
+    <Content Include="Handler\VisualizzaImmagineUtente.ashx" />
+    <Content Include="Handler\VisualizzaRisorsa.ashx" />
+    <Content Include="images\ajax-loader.gif" />
+    <Content Include="images\master\bottoni\Check.png" />
+    <Content Include="images\master\bottoni\SalvaDoc.png" />
+    <Content Include="images\master\User\Exit_17x18.png" />
+    <Content Include="images\master\User\Stock_person_16x16.png" />
+    <Content Include="images\simboli\add1_22x22.png" />
+    <Content Include="images\simboli\attachment.png" />
+    <Content Include="images\simboli\calendar16x16.png" />
+    <Content Include="images\simboli\close24.png" />
+    <Content Include="images\simboli\downarrow16x16.png" />
+    <Content Include="images\simboli\download.png" />
+    <Content Include="images\simboli\edit-16x16.png" />
+    <Content Include="images\simboli\eraser_16x16.png" />
+    <Content Include="images\simboli\excel.png" />
+    <Content Include="Handler\PreviewCartaIntestata.ashx" />
+    <Content Include="Handler\rss.ashx" />
+    <Content Include="Servizi\ServizioGoogleMap.svc" />
+    <Content Include="Servizi\ServiziWeb.asmx" />
+    <Content Include="SitoEsterno2\Dettaglio.aspx" />
+    <Content Include="SitoEsterno2\Ricerca.aspx" />
+    <Content Include="SitoEsterno2\Test.aspx" />
+    <Content Include="SitoEsterno\RicercaPagamentiSitoEsterno.aspx" />
+    <Content Include="SitoEsterno\Soft\Disclaimer.aspx" />
+    <Content Include="SitoEsterno\MascheraSinistroFAI.aspx" />
+    <Content Include="SitoEsterno\RicercaACI.aspx" />
+    <Content Include="SitoEsterno\RicercaEntiConvenzionati.aspx" />
+    <Content Include="SitoEsterno\FormularioAssicurazioni.aspx" />
+    <Content Include="SitoEsterno\MascheraSinistroEnte.aspx" />
+    <Content Include="SitoEsterno\RicercaFAI.aspx" />
+    <Content Include="SitoEsterno\RicercaFormulariAss.aspx" />
+    <Content Include="SitoEsterno\Soft\GestioneSoft.aspx" />
+    <Content Include="SitoEsterno\Soft\ListeProforme.aspx" />
+    <Content Include="WorkFlow\Organigramma.swf" />
+    <Content Include="WorkFlow\PercorsoWorkflow.swf" />
+    <Content Include="WorkFlow\VisualizzaWorkflow.swf" />
+    <Content Include="WorkFlow\Workflow.swf" />
+    <Content Include="Handler\EsportaExcel.ashx" />
+    <Content Include="Handler\ExportExcel.ashx" />
+    <Content Include="Handler\Handler.ashx" />
+    <None Include="My Project\Application.myapp">
+      <Generator>MyApplicationCodeGenerator</Generator>
+      <LastGenOutput>Application.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="My Project\PublishProfiles\Ciccio.pubxml" />
+    <None Include="My Project\PublishProfiles\MobMulti.pubxml" />
+    <None Include="My Project\PublishProfiles\Profilo %282%29.pubxml" />
+    <None Include="My Project\PublishProfiles\SaWebLocale.pubxml" />
+    <None Include="My Project\PublishProfiles\SaWebMulti.pubxml" />
+    <None Include="My Project\PublishProfiles\Temp.pubxml" />
+    <None Include="My Project\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <CustomToolNamespace>My</CustomToolNamespace>
+      <LastGenOutput>Settings.Designer.vb</LastGenOutput>
+    </None>
+    <Content Include="images\simboli\Clock.png" />
+    <Content Include="images\simboli\picker.png" />
+    <Content Include="images\simboli\Save16x16.png" />
+    <Content Include="images\simboli\Save20x20.png" />
+    <Content Include="images\simboli\search.png" />
+    <Content Include="images\simboli\trashxp_16x16.png" />
+    <Content Include="images\simboli\Undo_16x16.png" />
+    <Content Include="images\simboli\uparrow16x16.png" />
+    <Content Include="images\simboli\view_16x16.png" />
+    <Content Include="images\TipiFile\asc.png" />
+    <Content Include="images\TipiFile\asf.png" />
+    <Content Include="images\TipiFile\avi.png" />
+    <Content Include="images\TipiFile\bmp.png" />
+    <Content Include="images\TipiFile\csv.png" />
+    <Content Include="images\TipiFile\docx.png" />
+    <Content Include="images\TipiFile\dwg.png" />
+    <Content Include="images\TipiFile\else.png" />
+    <Content Include="images\TipiFile\exe.png" />
+    <Content Include="images\TipiFile\htm.png" />
+    <Content Include="images\TipiFile\html.png" />
+    <Content Include="images\TipiFile\mov.png" />
+    <Content Include="images\TipiFile\mp3.png" />
+    <Content Include="images\TipiFile\mpeg.png" />
+    <Content Include="images\TipiFile\mpg.png" />
+    <Content Include="images\TipiFile\msg.png" />
+    <Content Include="images\TipiFile\pdf.png" />
+    <Content Include="images\TipiFile\pptx.png" />
+    <Content Include="images\TipiFile\rar.png" />
+    <Content Include="images\TipiFile\real.png" />
+    <Content Include="images\TipiFile\rpt.png" />
+    <Content Include="images\TipiFile\rtf.png" />
+    <Content Include="images\TipiFile\txt.png" />
+    <Content Include="images\TipiFile\wav.png" />
+    <Content Include="images\TipiFile\xls.png" />
+    <Content Include="images\TipiFile\doc.png" />
+    <Content Include="images\TipiFile\ppt.png" />
+    <Content Include="images\TipiFile\xlsx.png" />
+    <Content Include="images\TipiFile\zip.png" />
+    <Content Include="ComponentiTemplate\Ricerca.ascx" />
+    <Content Include="images\Contatti\rubrica.png" />
+    <Content Include="images\simboli\Upload.png" />
+    <Content Include="Ricerche\ListeDinamiche.aspx" />
+    <Content Include="prove.aspx" />
+    <Content Include="Global.asax" />
+    <Content Include="App_Themes\Cateyes\images\back.png" />
+    <Content Include="App_Themes\Cateyes\images\BoxCentrale\Bottom.png" />
+    <Content Include="App_Themes\Cateyes\images\BoxCentrale\BottomLeft.png" />
+    <Content Include="App_Themes\Cateyes\images\BoxCentrale\BottomRight.png" />
+    <Content Include="App_Themes\Cateyes\images\BoxCentrale\Fondo.png" />
+    <Content Include="App_Themes\Cateyes\images\BoxCentrale\Left.png" />
+    <Content Include="App_Themes\Cateyes\images\BoxCentrale\Right.png" />
+    <Content Include="App_Themes\Cateyes\images\BoxCentrale\Top.png" />
+    <Content Include="App_Themes\Cateyes\images\BoxCentrale\TopLeft.png" />
+    <Content Include="App_Themes\Cateyes\images\BoxCentrale\TopRight.png" />
+    <Content Include="App_Themes\Cateyes\images\Box\Bottom.png" />
+    <Content Include="App_Themes\Cateyes\images\Box\BottomLeft.png" />
+    <Content Include="App_Themes\Cateyes\images\Box\BottomRight.png" />
+    <Content Include="App_Themes\Cateyes\images\Box\Fondo.png" />
+    <Content Include="App_Themes\Cateyes\images\Box\Left.png" />
+    <Content Include="App_Themes\Cateyes\images\Box\Right.png" />
+    <Content Include="App_Themes\Cateyes\images\Box\Top.png" />
+    <Content Include="App_Themes\Cateyes\images\Box\TopLeft.png" />
+    <Content Include="App_Themes\Cateyes\images\Box\TopRight.png" />
+    <Content Include="App_Themes\Cateyes\images\home.png" />
+    <Content Include="App_Themes\Cateyes\images\next.png" />
+    <Content Include="App_Themes\Desert\images\back.png" />
+    <Content Include="App_Themes\Desert\images\BoxCentrale\Bottom.png" />
+    <Content Include="App_Themes\Desert\images\BoxCentrale\BottomLeft.png" />
+    <Content Include="App_Themes\Desert\images\BoxCentrale\BottomRight.png" />
+    <Content Include="App_Themes\Desert\images\BoxCentrale\Fondo.png" />
+    <Content Include="App_Themes\Desert\images\BoxCentrale\Left.png" />
+    <Content Include="App_Themes\Desert\images\BoxCentrale\Right.png" />
+    <Content Include="App_Themes\Desert\images\BoxCentrale\Top.png" />
+    <Content Include="App_Themes\Desert\images\BoxCentrale\TopLeft.png" />
+    <Content Include="App_Themes\Desert\images\BoxCentrale\TopRight.png" />
+    <Content Include="App_Themes\Desert\images\Box\Bottom.png" />
+    <Content Include="App_Themes\Desert\images\Box\BottomLeft.png" />
+    <Content Include="App_Themes\Desert\images\Box\BottomRight.png" />
+    <Content Include="App_Themes\Desert\images\Box\Fondo.png" />
+    <Content Include="App_Themes\Desert\images\Box\Left.png" />
+    <Content Include="App_Themes\Desert\images\Box\Right.png" />
+    <Content Include="App_Themes\Desert\images\Box\Top.png" />
+    <Content Include="App_Themes\Desert\images\Box\TopLeft.png" />
+    <Content Include="App_Themes\Desert\images\Box\TopRight.png" />
+    <Content Include="App_Themes\Desert\images\Home.png" />
+    <Content Include="App_Themes\Desert\images\next.png" />
+    <Content Include="App_Themes\LaserBlu\images\back.png" />
+    <Content Include="App_Themes\LaserBlu\images\next.png" />
+    <Content Include="App_Themes\Lemon\images\back.png" />
+    <Content Include="App_Themes\Lemon\images\next.png" />
+    <Content Include="App_Themes\Marine\images\back.png" />
+    <Content Include="App_Themes\Marine\images\next.png" />
+    <Content Include="App_Themes\Orange\images\back.png" />
+    <Content Include="App_Themes\Orange\images\next.png" />
+    <Content Include="App_Themes\Pagliaccio\images\back.png" />
+    <Content Include="App_Themes\Pagliaccio\images\next.png" />
+    <Content Include="images\login\lucchetto.png" />
+    <Content Include="images\master\attivita.png" />
+    <Content Include="App_Themes\LaserBlu\images\BoxCentrale\Bottom.png" />
+    <Content Include="App_Themes\LaserBlu\images\BoxCentrale\BottomLeft.png" />
+    <Content Include="App_Themes\LaserBlu\images\BoxCentrale\BottomRight.png" />
+    <Content Include="App_Themes\LaserBlu\images\BoxCentrale\Fondo.png" />
+    <Content Include="App_Themes\LaserBlu\images\BoxCentrale\Left.png" />
+    <Content Include="App_Themes\LaserBlu\images\BoxCentrale\Right.png" />
+    <Content Include="App_Themes\LaserBlu\images\BoxCentrale\Top.png" />
+    <Content Include="App_Themes\LaserBlu\images\BoxCentrale\TopLeft.png" />
+    <Content Include="App_Themes\LaserBlu\images\BoxCentrale\TopRight.png" />
+    <Content Include="App_Themes\LaserBlu\images\Box\Bottom.png" />
+    <Content Include="App_Themes\LaserBlu\images\Box\BottomLeft.png" />
+    <Content Include="App_Themes\LaserBlu\images\Box\BottomRight.png" />
+    <Content Include="App_Themes\LaserBlu\images\Box\Fondo.png" />
+    <Content Include="App_Themes\LaserBlu\images\Box\Left.png" />
+    <Content Include="App_Themes\LaserBlu\images\Box\Right.png" />
+    <Content Include="App_Themes\LaserBlu\images\Box\Top.png" />
+    <Content Include="App_Themes\LaserBlu\images\Box\TopLeft.png" />
+    <Content Include="App_Themes\LaserBlu\images\Box\TopRight.png" />
+    <Content Include="App_Themes\LaserBlu\images\Home.png" />
+    <Content Include="App_Themes\LaserBlu\LaserBlu.css" />
+    <Content Include="App_Themes\Lemon\images\BoxCentrale\Bottom.png" />
+    <Content Include="App_Themes\Lemon\images\BoxCentrale\BottomLeft.png" />
+    <Content Include="App_Themes\Lemon\images\BoxCentrale\BottomRight.png" />
+    <Content Include="App_Themes\Lemon\images\BoxCentrale\Fondo.png" />
+    <Content Include="App_Themes\Lemon\images\BoxCentrale\Left.png" />
+    <Content Include="App_Themes\Lemon\images\BoxCentrale\Right.png" />
+    <Content Include="App_Themes\Lemon\images\BoxCentrale\Top.png" />
+    <Content Include="App_Themes\Lemon\images\BoxCentrale\TopLeft.png" />
+    <Content Include="App_Themes\Lemon\images\BoxCentrale\TopRight.png" />
+    <Content Include="App_Themes\Lemon\images\Box\Bottom.png" />
+    <Content Include="App_Themes\Lemon\images\Box\BottomLeft.png" />
+    <Content Include="App_Themes\Lemon\images\Box\BottomRight.png" />
+    <Content Include="App_Themes\Lemon\images\Box\Fondo.png" />
+    <Content Include="App_Themes\Lemon\images\Box\Left.png" />
+    <Content Include="App_Themes\Lemon\images\Box\Right.png" />
+    <Content Include="App_Themes\Lemon\images\Box\Top.png" />
+    <Content Include="App_Themes\Lemon\images\Box\TopLeft.png" />
+    <Content Include="App_Themes\Lemon\images\Box\TopRight.png" />
+    <Content Include="App_Themes\Lemon\images\Home.png" />
+    <Content Include="App_Themes\Lemon\Lemon.css" />
+    <Content Include="App_Themes\Marine\images\BoxCentrale\Bottom.png" />
+    <Content Include="App_Themes\Marine\images\BoxCentrale\BottomLeft.png" />
+    <Content Include="App_Themes\Marine\images\BoxCentrale\BottomRight.png" />
+    <Content Include="App_Themes\Marine\images\BoxCentrale\Fondo.png" />
+    <Content Include="App_Themes\Marine\images\BoxCentrale\Left.png" />
+    <Content Include="App_Themes\Marine\images\BoxCentrale\Right.png" />
+    <Content Include="App_Themes\Marine\images\BoxCentrale\Top.png" />
+    <Content Include="App_Themes\Marine\images\BoxCentrale\TopLeft.png" />
+    <Content Include="App_Themes\Marine\images\BoxCentrale\TopRight.png" />
+    <Content Include="App_Themes\Marine\images\Box\Bottom.png" />
+    <Content Include="App_Themes\Marine\images\Box\BottomLeft.png" />
+    <Content Include="App_Themes\Marine\images\Box\BottomRight.png" />
+    <Content Include="App_Themes\Marine\images\Box\Fondo.png" />
+    <Content Include="App_Themes\Marine\images\Box\Left.png" />
+    <Content Include="App_Themes\Marine\images\Box\Right.png" />
+    <Content Include="App_Themes\Marine\images\Box\Top.png" />
+    <Content Include="App_Themes\Marine\images\Box\TopLeft.png" />
+    <Content Include="App_Themes\Marine\images\Box\TopRight.png" />
+    <Content Include="App_Themes\Marine\images\Home.png" />
+    <Content Include="App_Themes\Marine\Marine.css" />
+    <Content Include="App_Themes\Orange\images\BoxCentrale\Bottom.png" />
+    <Content Include="App_Themes\Orange\images\BoxCentrale\BottomLeft.png" />
+    <Content Include="App_Themes\Orange\images\BoxCentrale\BottomRight.png" />
+    <Content Include="App_Themes\Orange\images\BoxCentrale\Fondo.png" />
+    <Content Include="App_Themes\Orange\images\BoxCentrale\Left.png" />
+    <Content Include="App_Themes\Orange\images\BoxCentrale\Right.png" />
+    <Content Include="App_Themes\Orange\images\BoxCentrale\Top.png" />
+    <Content Include="App_Themes\Orange\images\BoxCentrale\TopLeft.png" />
+    <Content Include="App_Themes\Orange\images\BoxCentrale\TopRight.png" />
+    <Content Include="App_Themes\Orange\images\Box\Bottom.png" />
+    <Content Include="App_Themes\Orange\images\Box\BottomLeft.png" />
+    <Content Include="App_Themes\Orange\images\Box\BottomRight.png" />
+    <Content Include="App_Themes\Orange\images\Box\Fondo.png" />
+    <Content Include="App_Themes\Orange\images\Box\Left.png" />
+    <Content Include="App_Themes\Orange\images\Box\Right.png" />
+    <Content Include="App_Themes\Orange\images\Box\Top.png" />
+    <Content Include="App_Themes\Orange\images\Box\TopLeft.png" />
+    <Content Include="App_Themes\Orange\images\Box\TopRight.png" />
+    <Content Include="App_Themes\Orange\images\home.png" />
+    <Content Include="App_Themes\Orange\Orange.css" />
+    <Content Include="App_Themes\Pagliaccio\images\BoxCentrale\Bottom.png" />
+    <Content Include="App_Themes\Pagliaccio\images\BoxCentrale\BottomLeft.png" />
+    <Content Include="App_Themes\Pagliaccio\images\BoxCentrale\BottomRight.png" />
+    <Content Include="App_Themes\Pagliaccio\images\BoxCentrale\Fondo.png" />
+    <Content Include="App_Themes\Pagliaccio\images\BoxCentrale\Left.png" />
+    <Content Include="App_Themes\Pagliaccio\images\BoxCentrale\Right.png" />
+    <Content Include="App_Themes\Pagliaccio\images\BoxCentrale\Top.png" />
+    <Content Include="App_Themes\Pagliaccio\images\BoxCentrale\TopLeft.png" />
+    <Content Include="App_Themes\Pagliaccio\images\BoxCentrale\TopRight.png" />
+    <Content Include="App_Themes\Pagliaccio\images\Box\Bottom.png" />
+    <Content Include="App_Themes\Pagliaccio\images\Box\BottomLeft.png" />
+    <Content Include="App_Themes\Pagliaccio\images\Box\BottomRight.png" />
+    <Content Include="App_Themes\Pagliaccio\images\Box\Fondo.png" />
+    <Content Include="App_Themes\Pagliaccio\images\Box\Left.png" />
+    <Content Include="App_Themes\Pagliaccio\images\Box\Right.png" />
+    <Content Include="App_Themes\Pagliaccio\images\Box\Top.png" />
+    <Content Include="App_Themes\Pagliaccio\images\Box\TopLeft.png" />
+    <Content Include="App_Themes\Pagliaccio\images\Box\TopRight.png" />
+    <Content Include="App_Themes\Pagliaccio\images\Home.png" />
+    <Content Include="App_Themes\Pagliaccio\Pagliaccio.css" />
+    <Content Include="App_Themes\Professionale\images\back.png" />
+    <Content Include="App_Themes\Professionale\images\BoxCentrale\Bottom.png" />
+    <Content Include="App_Themes\Professionale\images\BoxCentrale\BottomLeft.png" />
+    <Content Include="App_Themes\Professionale\images\BoxCentrale\BottomRight.png" />
+    <Content Include="App_Themes\Professionale\images\BoxCentrale\Fondo.png" />
+    <Content Include="App_Themes\Professionale\images\BoxCentrale\Left.png" />
+    <Content Include="App_Themes\Professionale\images\BoxCentrale\Right.png" />
+    <Content Include="App_Themes\Professionale\images\BoxCentrale\Top.png" />
+    <Content Include="App_Themes\Professionale\images\BoxCentrale\TopLeft.png" />
+    <Content Include="App_Themes\Professionale\images\BoxCentrale\TopRight.png" />
+    <Content Include="App_Themes\Professionale\images\Box\Bottom.png" />
+    <Content Include="App_Themes\Professionale\images\Box\BottomLeft.png" />
+    <Content Include="App_Themes\Professionale\images\Box\BottomRight.png" />
+    <Content Include="App_Themes\Professionale\images\Box\Fondo.png" />
+    <Content Include="App_Themes\Professionale\images\Box\Left.png" />
+    <Content Include="App_Themes\Professionale\images\Box\Right.png" />
+    <Content Include="App_Themes\Professionale\images\Box\Top.png" />
+    <Content Include="App_Themes\Professionale\images\Box\TopLeft.png" />
+    <Content Include="App_Themes\Professionale\images\Box\TopRight.png" />
+    <Content Include="App_Themes\Professionale\images\Home.png" />
+    <Content Include="App_Themes\Professionale\images\next.png" />
+    <Content Include="images\master\bottoni\Indietro.png" />
+    <Content Include="images\master\Validatori\css.png" />
+    <Content Include="images\master\email.png" />
+    <Content Include="images\master\Testata\help.png" />
+    <Content Include="images\master\Testata\Supporto.png" />
+    <Content Include="images\master\Testata\tema.png" />
+    <Content Include="App_Themes\Desert\Desert.css" />
+    <Content Include="App_Themes\Images\FrecciaGrigia.png" />
+    <Content Include="App_Themes\Professionale\Professionale.css" />
+    <Content Include="App_Themes\Globale.css" />
+    <Content Include="images\master\Browser\Chrome.png" />
+    <Content Include="images\master\Browser\Firefox.png" />
+    <Content Include="images\master\Browser\ie.png" />
+    <Content Include="images\master\Browser\Opera.png" />
+    <Content Include="images\master\Browser\Safari.png" />
+    <Content Include="images\master\Validatori\wcag-a.png" />
+    <Content Include="images\master\Validatori\xhtml.png" />
+    <Content Include="App_Themes\Images\menu\arrows.png" />
+    <Content Include="App_Themes\Images\menu\bgDIVIDER.gif" />
+    <Content Include="App_Themes\Images\menu\bgOFF.gif" />
+    <Content Include="App_Themes\Images\menu\bgON.gif" />
+    <Content Include="App_Themes\Images\menu\bullet.png" />
+    <Content Include="Login.aspx" />
+    <Content Include="MasterPage.Master" />
+    <Content Include="ProveInMaster.aspx" />
+    <Content Include="Funzioni\SicurezzaDocumenti.aspx" />
+    <Content Include="SitoEsterno\DocumentiAssicurazioni.aspx" />
+    <Content Include="SitoEsterno\ProformaAssicurazioni.aspx" />
+    <Content Include="SitoEsterno\RicercaAssicurazioni.aspx" />
+    <Content Include="SitoEsterno\RicercaCommerciali.aspx" />
+    <Content Include="SitoEsterno\RicercaCorpi.aspx" />
+    <Content Include="SitoEsterno\RicercaEntiGestori.aspx" />
+    <Content Include="Ricerche\RicercaFormulari.aspx" />
+    <Content Include="Web.config">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="welcome.aspx" />
+    <Content Include="WorkFlow\DefinizioneOrganigramma.aspx" />
+    <Content Include="WorkFlow\DefinizioneRuoloOrganizzativo.aspx" />
+    <Content Include="WorkFlow\DefinizioneStep.aspx" />
+    <Content Include="WorkFlow\GestioneWorkFlow.aspx" />
+    <Content Include="WorkFlow\RicercaDocumento.aspx" />
+    <Content Include="WorkFlow\Turing.aspx" />
+    <Content Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Handler\RiceviSMS.ashx" />
+    <Content Include="SitoEsterno\Agenzie\informativaPrivacy.pdf" />
+    <Content Include="SitoEsterno\Agenzie\CondizioniGenerali.pdf" />
+    <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{967B4E0D-AD0C-4609-AB67-0FA40C0206D8}" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="App_Themes\Images\slimbox2\" />
+    <Folder Include="Classi\Componenti\" />
+    <Folder Include="js\App_Themes\Images\slimbox2\" />
+    <Folder Include="obj\" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\SAApplication\SAApplication.vbproj">
+      <Project>{21957954-89F8-46FA-A3D7-3FD53B42225D}</Project>
+      <Name>SAApplication</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\SAControl\SAControl.vbproj">
+      <Project>{5A56073D-6499-494E-AF9B-5AFCF15C00D4}</Project>
+      <Name>SAControl</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Service References\" />
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.VisualBasic.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+  <!--<ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>50121</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>http://localhost/SaWeb2</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>-->
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <SaveServerSettingsInUserFile>True</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>Questo progetto fa riferimento a uno o più pacchetti NuGet che non sono presenti in questo computer. Usare lo strumento di ripristino dei pacchetti NuGet per scaricarli. Per altre informazioni, vedere http://go.microsoft.com/fwlink/?LinkID=322105. Il file mancante è {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\Microsoft.Net.Compilers.1.3.2\build\Microsoft.Net.Compilers.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.Net.Compilers.1.3.2\build\Microsoft.Net.Compilers.props'))" />
+    <Error Condition="!Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.8\build\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.8\build\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props'))" />
+  </Target>
+</Project>

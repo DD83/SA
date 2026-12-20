@@ -1,0 +1,40 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<xs:schema id="DsInfrazione"
+                  targetNamespace="http://tempuri.org/DsInfrazione.xsd"
+                  elementFormDefault="qualified"
+                  attributeFormDefault="qualified"
+                  xmlns="http://tempuri.org/DsInfrazione.xsd"
+                  xmlns:mstns="http://tempuri.org/DsInfrazione.xsd"
+                  xmlns:xs="http://www.w3.org/2001/XMLSchema"
+                  xmlns:msdata="urn:schemas-microsoft-com:xml-msdata"
+                  xmlns:msprop="urn:schemas-microsoft-com:xml-msprop">
+	<xs:element name="DsInfrazione" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:EnableTableAdapterManager="true">
+		<xs:complexType>
+			<xs:choice minOccurs="0" maxOccurs="unbounded">
+				<xs:element name="Infrazione">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="IDFornitore" type="xs:int" minOccurs="0" />
+                            <xs:element name="IDDatiDocInfrazione" type="xs:int" minOccurs="0" />
+                            <xs:element name="Numero" type="xs:string" minOccurs="0" />
+                            <xs:element name="Anno" type="xs:int" minOccurs="0" />
+                            <xs:element name="CLO" type="xs:string" minOccurs="0" />
+                            <xs:element name="Indirizzo" type="xs:string" minOccurs="0" />
+                            <xs:element name="CapComuneProvincia" type="xs:date" minOccurs="0" />
+							<xs:element name="Fax" type="xs:string" minOccurs="0" />
+                            <xs:element name="Tel" type="xs:string" minOccurs="0" />
+                            <xs:element name="Email" type="xs:string" minOccurs="0" />
+							<xs:element name="NumeroPratica" type="xs:string" minOccurs="0" />
+							<xs:element name="DataSinistro" type="xs:date" minOccurs="0" />
+							<xs:element name="IndirizzoIncidente" type="xs:string" minOccurs="0" />
+                            <xs:element name="TipoTariffario" type="xs:string" minOccurs="0" />
+                            <xs:element name="NotaRichiamo" type="xs:string" minOccurs="0" />
+                            <xs:element name="NumeroRichiamo" type="xs:int" minOccurs="0" />
+                            <xs:element name="ImportoSanzione" type="xs:decimal" minOccurs="0" />
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+			</xs:choice>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

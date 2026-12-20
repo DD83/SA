@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://tempuri.org/" elementFormDefault="qualified" targetNamespace="http://tempuri.org/" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="http://localhost/SAServices/Svc/Trasparenza.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/SAServices.ServiceEntity.Request.Documenti.Trasparenza" />
+  <xs:import schemaLocation="http://localhost/SAServices/Svc/Trasparenza.svc?xsd=xsd9" namespace="http://schemas.datacontract.org/2004/07/SAServices.ServiceEntity.Response.Documenti.Trasparenza" />
+  <xs:element name="TrasparenzaInsert">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q1="http://schemas.datacontract.org/2004/07/SAServices.ServiceEntity.Request.Documenti.Trasparenza" minOccurs="0" name="_praticaInsertRequest" nillable="true" type="q1:TrasparenzaInsertRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="TrasparenzaInsertResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q2="http://schemas.datacontract.org/2004/07/SAServices.ServiceEntity.Response.Documenti.Trasparenza" minOccurs="0" name="TrasparenzaInsertResult" nillable="true" type="q2:TrasparenzaInsertResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="TrasparenzaGet">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q3="http://schemas.datacontract.org/2004/07/SAServices.ServiceEntity.Request.Documenti.Trasparenza" minOccurs="0" name="_praticaGetRequets" nillable="true" type="q3:TrasparenzaGetRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="TrasparenzaGetResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q4="http://schemas.datacontract.org/2004/07/SAServices.ServiceEntity.Response.Documenti.Trasparenza" minOccurs="0" name="TrasparenzaGetResult" nillable="true" type="q4:TrasparenzaGetResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="TrasparenzaUpdate">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q5="http://schemas.datacontract.org/2004/07/SAServices.ServiceEntity.Request.Documenti.Trasparenza" minOccurs="0" name="_praticaUpdateRequets" nillable="true" type="q5:TrasparenzaUpdateRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="TrasparenzaUpdateResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q6="http://schemas.datacontract.org/2004/07/SAServices.ServiceEntity.Response.Documenti.Trasparenza" minOccurs="0" name="TrasparenzaUpdateResult" nillable="true" type="q6:TrasparenzaUpdateResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

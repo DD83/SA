@@ -1,0 +1,174 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="Proforme" targetNamespace="http://tempuri.org/Proforme.xsd" xmlns:mstns="http://tempuri.org/Proforme.xsd" xmlns="http://tempuri.org/Proforme.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections />
+        <Tables />
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="Proforme" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:Generator_UserDSName="Proforme" msprop:Generator_DataSetName="Proforme">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="Pratica" msprop:Generator_UserTableName="Pratica" msprop:Generator_RowDeletedName="PraticaRowDeleted" msprop:Generator_TableClassName="PraticaDataTable" msprop:Generator_RowChangedName="PraticaRowChanged" msprop:Generator_RowClassName="PraticaRow" msprop:Generator_RowChangingName="PraticaRowChanging" msprop:Generator_RowEvArgName="PraticaRowChangeEvent" msprop:Generator_RowEvHandlerName="PraticaRowChangeEventHandler" msprop:Generator_TablePropName="Pratica" msprop:Generator_TableVarName="tablePratica" msprop:Generator_RowDeletingName="PraticaRowDeleting">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="IDDatiDocumento" type="xs:int" minOccurs="0" />
+              <xs:element name="Numero" type="xs:string" minOccurs="0" />
+              <xs:element name="Anno" type="xs:int" minOccurs="0" />
+              <xs:element name="DataCreazione" type="xs:date" minOccurs="0" />
+              <xs:element name="Stato" type="xs:string" minOccurs="0" />
+              <xs:element name="TipoIncidente" type="xs:string" minOccurs="0" />
+              <xs:element name="Regione" type="xs:string" minOccurs="0" />
+              <xs:element name="Provincia" type="xs:string" minOccurs="0" />
+              <xs:element name="Comune" type="xs:string" minOccurs="0" />
+              <xs:element name="Strada" type="xs:string" minOccurs="0" />
+              <xs:element name="DirezioneTratta" type="xs:string" minOccurs="0" />
+              <xs:element name="DenominazioneTratta" type="xs:string" minOccurs="0" />
+              <xs:element name="IndirizzoIncidente" type="xs:string" minOccurs="0" />
+              <xs:element name="DescrizioneIncidente" type="xs:string" minOccurs="0" />
+              <xs:element name="ModuloFirmatoSulPosto" type="xs:boolean" minOccurs="0" />
+              <xs:element name="FaxRichiestaVerbaleInviato" type="xs:boolean" minOccurs="0" />
+              <xs:element name="DataRichiestaVerbale" type="xs:date" minOccurs="0" />
+              <xs:element name="DataAcquisizioneVerbale"  type="xs:date" minOccurs="0" />
+			  <xs:element name="Note" type="xs:string" minOccurs="0" />
+			  <xs:element name="Costo" type="xs:decimal" minOccurs="0" />
+              <xs:element name="CartaServiziCoinvolta" type="xs:boolean" minOccurs="0" />
+              <xs:element name="TipoCausaSversamento" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+		  <xs:element name="Fornitori">
+			  <xs:complexType>
+				  <xs:sequence>
+					  <xs:element name="TipoFornitore" type="xs:string" minOccurs="0" />
+					  <xs:element name="Nominativo" type="xs:string" minOccurs="0" />
+				  </xs:sequence>
+			  </xs:complexType>
+		  </xs:element>
+		  <xs:element name="FornitoriIntervenuti">
+			  <xs:complexType>
+				  <xs:sequence>
+					  <xs:element name="TipoIntervento" type="xs:string" minOccurs="0" />
+					  <xs:element name="TipoFornitore" type="xs:string" minOccurs="0" />
+					  <xs:element name="FornitoreIntervenuto" type="xs:string" minOccurs="0" />
+					  <xs:element name="Comune" type="xs:string" minOccurs="0" />
+					  <xs:element name="Telefono" type="xs:string" minOccurs="0" />
+					  <xs:element name="FornitoreIntervenutoConComune" type="xs:string" minOccurs="0" />
+				  </xs:sequence>
+			  </xs:complexType>
+		  </xs:element>
+		  <xs:element name="Veicoli">
+			  <xs:complexType>
+				  <xs:sequence>
+					  <xs:element name="Marca" type="xs:string" minOccurs="0" />
+					  <xs:element name="Modello" type="xs:string" minOccurs="0" />
+					  <xs:element name="Targa" type="xs:string" minOccurs="0" />
+					  <xs:element name="Telaio" type="xs:string" minOccurs="0" />
+					  <xs:element name="Assicurazione" type="xs:string" minOccurs="0" />
+					  <xs:element name="NumeroPolizza" type="xs:string" minOccurs="0" />
+					  <xs:element name="NumeroSinistro" type="xs:string" minOccurs="0" />
+					  <xs:element name="ResponsabileCivile" type="xs:string" minOccurs="0" />
+				  </xs:sequence>
+			  </xs:complexType>
+		  </xs:element>
+		  <xs:element name="Importi">
+			  <xs:complexType>
+				  <xs:sequence>
+					  <xs:element name="TipoTariffario" type="xs:string" minOccurs="0" />
+					  <xs:element name="ImportoProforma" type="xs:decimal" minOccurs="0" />
+				  </xs:sequence>
+			  </xs:complexType>
+		  </xs:element>
+		  <xs:element name="ImportiLiquidati">
+			  <xs:complexType>
+				  <xs:sequence>
+					  <xs:element name="Assicurazione" type="xs:string" minOccurs="0" />
+					  <xs:element name="ImportoLiquidato" type="xs:decimal" minOccurs="0" />
+					  <xs:element name="DataLiquidazione" type="xs:date" minOccurs="0" />
+					  <xs:element name="NumeroFattura" type="xs:string" minOccurs="0" />
+					  <xs:element name="Note" type="xs:string" minOccurs="0" />
+				  </xs:sequence>
+			  </xs:complexType>
+		  </xs:element>
+		  <xs:element name="Proforma">
+			  <xs:complexType>
+				  <xs:sequence>
+					  <xs:element name="DataProforma" type="xs:date" minOccurs="0" />
+					  <xs:element name="TipoPagamento" type="xs:string" minOccurs="0" />
+					  <xs:element name="IBAN" type="xs:string" minOccurs="0" />
+					  <xs:element name="Banca" type="xs:string" minOccurs="0" />
+					  <xs:element name="Numero" type="xs:string" minOccurs="0" />
+					  <xs:element name="Anno" type="xs:int" minOccurs="0" />
+					  <xs:element name="Infragruppo" type="xs:boolean" minOccurs="0" />
+				  </xs:sequence>
+			  </xs:complexType>
+		  </xs:element>
+		  <xs:element name="Assicurazioni">
+			  <xs:complexType>
+				  <xs:sequence>
+					  <xs:element name="Assicurazione" type="xs:string" minOccurs="0" />
+					  <xs:element name="Indirizzo" type="xs:string" minOccurs="0" />
+					  <xs:element name="Cap" type="xs:string" minOccurs="0" />
+					  <xs:element name="Comune" type="xs:string" minOccurs="0" />
+					  <xs:element name="Provincia" type="xs:string" minOccurs="0" />
+                      <xs:element name="TestoCONSAP" type="xs:string" minOccurs="0" />
+				  </xs:sequence>
+			  </xs:complexType>
+		  </xs:element>
+		  <xs:element name="DistanziatoreFatturaProforma">
+			  <xs:complexType>
+				  <xs:sequence>
+					  <xs:element name="Distanziatore" type="xs:string" minOccurs="0" />
+				  </xs:sequence>
+			  </xs:complexType>
+		  </xs:element>
+		  <xs:element name="DettaglioRipristinoStradale">
+			  <xs:complexType>
+				  <xs:sequence>
+					  <xs:element name="Descrizione" type="xs:string" minOccurs="0" />
+				  </xs:sequence>
+			  </xs:complexType>
+		  </xs:element>
+		  <xs:element name="Tariffario">
+			  <xs:complexType>
+				  <xs:sequence>
+					  <xs:element name="Descrizione" type="xs:string" minOccurs="0" />
+					  <xs:element name="CostoMq" type="xs:decimal" minOccurs="0" />
+					  <xs:element name="MqTrattati" type="xs:decimal" minOccurs="0" />
+					  <xs:element name="ImportoMaturato" type="xs:decimal" minOccurs="0" />
+				  </xs:sequence>
+			  </xs:complexType>
+		  </xs:element>
+          <xs:element name="Fattura">
+              <xs:complexType>
+                  <xs:sequence>
+                      <xs:element name="Nominativo" type="xs:string" minOccurs="0" />
+                      <xs:element name="Indirizzo" type="xs:string" minOccurs="0" />
+                      <xs:element name="Cap" type="xs:string" minOccurs="0" />
+                      <xs:element name="Comune" type="xs:string" minOccurs="0" />
+                      <xs:element name="SiglaProvincia" type="xs:string" minOccurs="0" />
+                      <xs:element name="PartitaIva" type="xs:string" minOccurs="0" />
+                      <xs:element name="CodiceFiscale" type="xs:string" minOccurs="0" />
+                      <xs:element name="DataFattura" type="xs:date" minOccurs="0" />
+                      <xs:element name="NumeroFattura" type="xs:string" minOccurs="0" />
+                      <xs:element name="NumeroProforma" type="xs:string" minOccurs="0" />
+                      <xs:element name="DataProforma" type="xs:date" minOccurs="0" />
+                      <xs:element name="Imponibile" type="xs:decimal" minOccurs="0" />
+                      <xs:element name="Iva" type="xs:decimal" minOccurs="0" />
+                      <xs:element name="Totale" type="xs:decimal" minOccurs="0" />
+                      <xs:element name="Banca" type="xs:string" minOccurs="0" />
+                      <xs:element name="TipoPagamento" type="xs:string" minOccurs="0" />
+                      <xs:element name="RiferimentoPagamento" type="xs:string" minOccurs="0" />
+                      <xs:element name="Aliquota" type="xs:string" minOccurs="0" />
+                      <xs:element name="Assicurazione" type="xs:string" minOccurs="0" />
+                      <xs:element name="CIG" type="xs:string" minOccurs="0" />
+                  </xs:sequence>
+              </xs:complexType>
+          </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

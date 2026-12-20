@@ -1,0 +1,124 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="DsStampaCAI" targetNamespace="http://tempuri.org/DsStampaTrasparenza.xsd" xmlns:mstns="http://tempuri.org/DsStampaTrasparenza.xsd" xmlns="http://tempuri.org/DsStampaCAI.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:element name="DsStampaCAI" msdata:IsDataSet="true" 
+              msdata:UseCurrentLocale="true" msprop:EnableTableAdapterManager="true" >
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="ModelloCAI">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="p1" type="xs:date" minOccurs="0" />
+              <xs:element name="p2" type="xs:string" minOccurs="0" />
+              <xs:element name="p3_si" type="xs:string" minOccurs="0" />
+              <xs:element name="p3_no" type="xs:string" minOccurs="0" />
+              <xs:element name="p4_1_si" type="xs:string" minOccurs="0" />
+              <xs:element name="p4_1_no" type="xs:string" minOccurs="0" />
+              <xs:element name="p4_2_si" type="xs:string" minOccurs="0" />
+              <xs:element name="p4_2_no" type="xs:string" minOccurs="0" />
+              <xs:element name="p13" type="xs:base64Binary" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="VeicoliCAI">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="p5" type="xs:string" minOccurs="0" />
+              <xs:element name="a_idVeicolo" type="xs:int" />
+              <xs:element name="a_p6_1" type="xs:string" />
+              <xs:element name="a_p6_2" type="xs:string" />
+              <xs:element name="a_p6_3" type="xs:string" />
+              <xs:element name="a_p6_4" type="xs:string" />
+              <xs:element name="a_p6_5" type="xs:string" />
+              <xs:element name="a_p6_6" type="xs:string" />
+              <xs:element name="a_p6_7" type="xs:string" />
+              <xs:element name="a_p7_1" type="xs:string" />
+              <xs:element name="a_p7_2" type="xs:string" />
+              <xs:element name="a_p7_3" type="xs:string" />
+              <xs:element name="a_p7_4" type="xs:string" />
+              <xs:element name="a_p7_5" type="xs:string" />
+              <xs:element name="a_p8_1" type="xs:string" />
+              <xs:element name="a_p8_2" type="xs:string" />
+              <xs:element name="a_p8_3" type="xs:string" />
+              <xs:element name="a_p8_4_1" type="xs:string" />
+              <xs:element name="a_p8_4_2" type="xs:string" />
+              <xs:element name="a_p8_5" type="xs:string" />
+              <xs:element name="a_p8_6" type="xs:string" />
+              <xs:element name="a_p8_7" type="xs:string" />
+              <xs:element name="a_p8_8" type="xs:string" />
+              <xs:element name="a_p8_9" type="xs:string" />
+              <xs:element name="a_p8_10_si" type="xs:string" />
+              <xs:element name="a_p8_10_no" type="xs:string" />
+              <xs:element name="a_p9_1" type="xs:string" />
+              <xs:element name="a_p9_2" type="xs:string" />
+              <xs:element name="a_p9_3" type="xs:date" />
+              <xs:element name="a_p9_4" type="xs:string" />
+              <xs:element name="a_p9_5" type="xs:string" />
+              <xs:element name="a_p9_6" type="xs:string" />
+              <xs:element name="a_p9_7" type="xs:string" />
+              <xs:element name="a_p9_8" type="xs:string" />
+              <xs:element name="a_p9_10" type="xs:string" />
+              <xs:element name="a_p9_11" type="xs:date" />
+              <xs:element name="a_p10" type="xs:base64Binary" />
+              <xs:element name="a_p11" type="xs:string" />
+              <xs:element name="a_p12" type="xs:int" />
+              <xs:element name="a_p14" type="xs:string" />
+              <xs:element name="a_p15" type="xs:base64Binary" />
+
+
+              <xs:element name="b_idVeicolo" type="xs:int" />
+              <xs:element name="b_p6_1" type="xs:string" />
+              <xs:element name="b_p6_2" type="xs:string" />
+              <xs:element name="b_p6_3" type="xs:string" />
+              <xs:element name="b_p6_4" type="xs:string" />
+              <xs:element name="b_p6_5" type="xs:string" />
+              <xs:element name="b_p6_6" type="xs:string" />
+              <xs:element name="b_p6_7" type="xs:string" />
+              <xs:element name="b_p7_1" type="xs:string" />
+              <xs:element name="b_p7_2" type="xs:string" />
+              <xs:element name="b_p7_3" type="xs:string" />
+              <xs:element name="b_p7_4" type="xs:string" />
+              <xs:element name="b_p7_5" type="xs:string" />
+              <xs:element name="b_p8_1" type="xs:string" />
+              <xs:element name="b_p8_2" type="xs:string" />
+              <xs:element name="b_p8_3" type="xs:string" />
+              <xs:element name="b_p8_4_1" type="xs:string" />
+              <xs:element name="b_p8_4_2" type="xs:string" />
+              <xs:element name="b_p8_5" type="xs:string" />
+              <xs:element name="b_p8_6" type="xs:string" />
+              <xs:element name="b_p8_7" type="xs:string" />
+              <xs:element name="b_p8_8" type="xs:string" />
+              <xs:element name="b_p8_9" type="xs:string" />
+              <xs:element name="b_p8_10_si" type="xs:string" />
+              <xs:element name="b_p8_10_no" type="xs:string" />
+              <xs:element name="b_p9_1" type="xs:string" />
+              <xs:element name="b_p9_2" type="xs:string" />
+              <xs:element name="b_p9_3" type="xs:date" />
+              <xs:element name="b_p9_4" type="xs:string" />
+              <xs:element name="b_p9_5" type="xs:string" />
+              <xs:element name="b_p9_6" type="xs:string" />
+              <xs:element name="b_p9_7" type="xs:string" />
+              <xs:element name="b_p9_8" type="xs:string" />
+              <xs:element name="b_p9_10" type="xs:string" />
+              <xs:element name="b_p9_11" type="xs:date" />
+              <xs:element name="b_p10" type="xs:base64Binary" />
+              <xs:element name="b_p11" type="xs:string" />
+              <xs:element name="b_p12" type="xs:int" />
+              <xs:element name="b_p14" type="xs:string" />
+              <xs:element name="b_p15" type="xs:base64Binary" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+
+        <xs:element name="FotoCAI">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="NomeFile" type="xs:string" minOccurs="0" />
+              <xs:element name="ByteData" type="xs:base64Binary" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

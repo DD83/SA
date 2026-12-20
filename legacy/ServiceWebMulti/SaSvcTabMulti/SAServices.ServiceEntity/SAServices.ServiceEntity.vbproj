@@ -1,0 +1,179 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>
+    </SchemaVersion>
+    <ProjectGuid>{E70F5F8E-56E5-44C2-B035-DC04CEB1B2AA}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <RootNamespace>SAServices.ServiceEntity</RootNamespace>
+    <AssemblyName>SAServices.ServiceEntity</AssemblyName>
+    <FileAlignment>512</FileAlignment>
+    <MyType>Windows</MyType>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <DefineDebug>true</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DocumentationFile>
+    </DocumentationFile>
+    <NoWarn>42016,41999,42017,42018,42019,42032,42036,42020,42021,42022</NoWarn>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <DefineDebug>false</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DocumentationFile>
+    </DocumentationFile>
+    <NoWarn>42016,41999,42017,42018,42019,42032,42036,42020,42021,42022</NoWarn>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OptionExplicit>On</OptionExplicit>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OptionCompare>Binary</OptionCompare>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OptionStrict>Off</OptionStrict>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OptionInfer>On</OptionInfer>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="SAApplication">
+      <HintPath>..\..\..\SAwebMulti\SAApplication\bin\Debug\SAApplication.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.ServiceModel.Channels" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+  </ItemGroup>
+  <ItemGroup>
+    <Import Include="Microsoft.VisualBasic" />
+    <Import Include="System" />
+    <Import Include="System.Collections" />
+    <Import Include="System.Collections.Generic" />
+    <Import Include="System.Data" />
+    <Import Include="System.Diagnostics" />
+    <Import Include="System.Linq" />
+    <Import Include="System.Xml.Linq" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Base\RequestBase.vb" />
+    <Compile Include="Base\ResponseBase.vb" />
+    <Compile Include="My Project\AssemblyInfo.vb" />
+    <Compile Include="My Project\Application.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Application.myapp</DependentUpon>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="My Project\Resources.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="My Project\Settings.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <Compile Include="Request\Anagrafica\GetAllAnagraficaRequest.vb" />
+    <Compile Include="Request\Authorization\AuthorizationRequest.vb" />
+    <Compile Include="Request\Documenti\ModuloSettaArrivoRequest.vb" />
+    <Compile Include="Request\Documenti\Trasparenza\SendFileRequestMessage.vb" />
+    <Compile Include="Request\Documenti\Trasparenza\TrasparenzaTrasferimentoAllegatiRequest.vb" />
+    <Compile Include="Request\Documenti\Trasparenza\ServiceTrasparenzaGetRequest.vb" />
+    <Compile Include="Request\Documenti\Trasparenza\ServiceTrasparenzaUpdateRequest.vb" />
+    <Compile Include="Request\Documenti\Trasparenza\TrasparenzaGetAssicurazioneRequest.vb" />
+    <Compile Include="Request\Documenti\Trasparenza\TrasparenzaGetRequest.vb" />
+    <Compile Include="Request\Documenti\Trasparenza\ServiceTrasparenzaTrasferimentoAllegatiRequest.vb" />
+    <Compile Include="Request\Documenti\Trasparenza\TrasparenzaUpdateRequest.vb" />
+    <Compile Include="Request\Documenti\Trasparenza\TrasparenzaInsertRequest.vb" />
+    <Compile Include="Request\Documenti\Pratica\PraticaUpdateRequest.vb" />
+    <Compile Include="Request\Documenti\Pratica\PraticaGetRequest.vb" />
+    <Compile Include="Request\Documenti\Pratica\PraticaInsertRequest.vb" />
+    <Compile Include="Request\Notifica\NotificaAnnullaPresaInCaricoRequest.vb" />
+    <Compile Include="Request\Notifica\NotificaGetNumberRequest.vb" />
+    <Compile Include="Request\Notifica\NotificaPresaInCaricoRequest.vb" />
+    <Compile Include="Request\Notifica\NotificaGetAllRequest.vb" />
+    <Compile Include="Request\Utente\UtenteLoginRequest.vb" />
+    <Compile Include="Response\Anagrafica\GetAllAnagraficaResponse.vb" />
+    <Compile Include="Response\Authorization\AuthenticationResponse.vb" />
+    <Compile Include="Response\Authorization\AuthorizationResponse.vb" />
+    <Compile Include="Response\Documenti\Pratica\PraticaUpdateResponse.vb" />
+    <Compile Include="Response\Documenti\Pratica\PraticaGetResponse.vb" />
+    <Compile Include="Response\Documenti\Pratica\PraticaInsertResponse.vb" />
+    <Compile Include="Response\Documenti\ModuloSettaArrivoResponse.vb" />
+    <Compile Include="Response\Documenti\Trasparenza\SendFileResponse.vb" />
+    <Compile Include="Response\Documenti\Trasparenza\TrasparenzaGetAllegatiResponse.vb" />
+    <Compile Include="Response\Documenti\Trasparenza\TrasparenzaTrasferimentoAllegatiResponse.vb" />
+    <Compile Include="Response\Documenti\Trasparenza\ServiceTrasparenzaUpdateResponse.vb" />
+    <Compile Include="Response\Documenti\Trasparenza\ServiceTrasparenzaGetResponse.vb" />
+    <Compile Include="Response\Documenti\Trasparenza\TrasparenzaGetAssicurazioneResponse.vb" />
+    <Compile Include="Response\Documenti\Trasparenza\ServiceTrasparenzaTrasferimentoAllegatiResponse.vb" />
+    <Compile Include="Response\Documenti\Trasparenza\TrasparenzaGetResponse.vb" />
+    <Compile Include="Response\Documenti\Trasparenza\TrasparenzaUpdateResponse.vb" />
+    <Compile Include="Response\Documenti\Trasparenza\TrasparenzaInsertResponse.vb" />
+    <Compile Include="Response\Error.vb" />
+    <Compile Include="Response\FormError.vb" />
+    <Compile Include="Response\Notifica\NotificaPresaInCaricoSvResponse.vb" />
+    <Compile Include="Response\Notifica\NotificaAnnullaPresaInCaricoResponse.vb" />
+    <Compile Include="Response\Notifica\NotificaGetNumberResponse.vb" />
+    <Compile Include="Response\Notifica\NotificaPresaInCaricoResponse.vb" />
+    <Compile Include="Response\Notifica\NotificaGetAllResponse.vb" />
+    <Compile Include="Response\Utente\UtenteLoginResponse.vb" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="My Project\Resources.resx">
+      <Generator>VbMyResourcesResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.vb</LastGenOutput>
+      <CustomToolNamespace>My.Resources</CustomToolNamespace>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="My Project\Application.myapp">
+      <Generator>MyApplicationCodeGenerator</Generator>
+      <LastGenOutput>Application.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="My Project\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <CustomToolNamespace>My</CustomToolNamespace>
+      <LastGenOutput>Settings.Designer.vb</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\SAServices.Entity\SAServices.Entity.vbproj">
+      <Project>{F28F5775-C6A1-4679-827B-4E6C3BD199FB}</Project>
+      <Name>SAServices.Entity</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.VisualBasic.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

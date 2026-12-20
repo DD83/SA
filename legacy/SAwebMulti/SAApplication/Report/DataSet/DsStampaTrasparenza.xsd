@@ -1,0 +1,59 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="DsStampaTrasparenza" targetNamespace="http://tempuri.org/DsStampaTrasparenza.xsd" xmlns:mstns="http://tempuri.org/DsStampaTrasparenza.xsd" xmlns="http://tempuri.org/DsStampaTrasparenza.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:element name="DsStampaTrasparenza" msdata:IsDataSet="true" 
+              msdata:UseCurrentLocale="true" msprop:EnableTableAdapterManager="true" >
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="ModelloTrasparenza">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="Numero" type="xs:string" minOccurs="0" />
+              <xs:element name="TipoChiamante" type="xs:string" minOccurs="0" />
+              <xs:element name="Chiamante" type="xs:string" minOccurs="0" />
+              <xs:element name="IndirizzoChiamante" type="xs:string" minOccurs="0" />
+              <xs:element name="IDDatiDocumento" type="xs:int" minOccurs="0" />
+              <xs:element name="DataSinistro" type="xs:date" minOccurs="0" />
+              <xs:element name="IndirizzoIncidente" type="xs:string" minOccurs="0" />
+              <xs:element name="ComuneIncidente" type="xs:string" minOccurs="0" />
+              <xs:element name="ProvinciaIncidente"  type="xs:string" minOccurs="0" />
+              <xs:element name="PertDanneggiate"  type="xs:boolean" minOccurs="0" />
+              <xs:element name="PresenzaPedoni" type="xs:boolean" minOccurs="0" />
+              <xs:element name="NumeroPedoni" type="xs:int" minOccurs="0" />
+              <xs:element name="Morti" type="xs:boolean" minOccurs="0" />
+              <xs:element name="NumeroMorti" type="xs:int" minOccurs="0" />
+              <xs:element name="PresenzaTestimoni" type="xs:boolean" minOccurs="0" />
+              <xs:element name="NumeroTestimoni" type="xs:int" minOccurs="0" />
+              <xs:element name="PresenzaFeriti" type="xs:boolean" minOccurs="0" />
+              <xs:element name="NumeroFeriti" type="xs:int" minOccurs="0" />
+              <xs:element name="CAI" type="xs:boolean" minOccurs="0" />
+              <xs:element name="FondoStradale" type="xs:string" minOccurs="0" />
+              <xs:element name="Meteo" type="xs:string" minOccurs="0" />
+              <xs:element name="GradoDanno" type="xs:string" minOccurs="0" />
+              <xs:element name="Note" type="xs:string" minOccurs="0" />
+              <xs:element name="NoteGestore" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="VeicoliTrasparenza">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="IDDatiDocTrasparenza" type="xs:int" />
+              <xs:element name="IDVeicoloTrasparenza" type="xs:int" />
+              <xs:element name="Targa" type="xs:string"/>
+              <xs:element name="TipoVeicolo" type="xs:string" />
+              <xs:element name="Marca" type="xs:string" />
+              <xs:element name="Modello" type="xs:string"  />
+              <xs:element name="Assicurazione" type="xs:string" />
+                <xs:element name="VeicoloInSosta" type="xs:boolean" />
+                <xs:element name="TrasportoCarroAttrezzi" type="xs:boolean" />
+                <xs:element name="AirBagEsplosi" type="xs:boolean" />
+                <xs:element name="NumeroOccupanti" type="xs:int" />
+                <xs:element name="CodiceElemento" type="xs:string" />
+              <xs:element name="GradoDanno" type="xs:string" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

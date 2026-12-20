@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="f1af2927-41f2-4ed4-94f2-a034fda96305" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings>
+      <CollectionMapping TypeName="System.Collections.Generic.List`1" Category="List" />
+    </CollectionMappings>
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://localhost/SAServices/Svc/ServiceAuthorization.svc" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="ServiceAuthorization.disco" MetadataType="Disco" ID="c5dd9a08-0151-4bd0-ab15-c78a90eee29b" SourceId="1" SourceUrl="http://localhost/SAServices/Svc/ServiceAuthorization.svc?disco" />
+    <MetadataFile FileName="ServiceAuthorization.xsd" MetadataType="Schema" ID="5ad0d5a6-953b-43ae-91f1-edde88c55d77" SourceId="1" SourceUrl="http://localhost/SAServices/Svc/ServiceAuthorization.svc?xsd=xsd1" />
+    <MetadataFile FileName="ServiceAuthorization1.xsd" MetadataType="Schema" ID="2992a411-6516-4f07-89f1-72199d0a06c6" SourceId="1" SourceUrl="http://localhost/SAServices/Svc/ServiceAuthorization.svc?xsd=xsd2" />
+    <MetadataFile FileName="ServiceAuthorization2.xsd" MetadataType="Schema" ID="e71a92ce-b4c0-4058-aa67-6276e1704e86" SourceId="1" SourceUrl="http://localhost/SAServices/Svc/ServiceAuthorization.svc?xsd=xsd3" />
+    <MetadataFile FileName="ServiceAuthorization3.xsd" MetadataType="Schema" ID="c20926c5-3db3-4a2a-b450-871bc16f01df" SourceId="1" SourceUrl="http://localhost/SAServices/Svc/ServiceAuthorization.svc?xsd=xsd0" />
+    <MetadataFile FileName="ServiceAuthorization4.xsd" MetadataType="Schema" ID="49fe30c2-a9b4-439b-9615-433f845fc479" SourceId="1" SourceUrl="http://localhost/SAServices/Svc/ServiceAuthorization.svc?xsd=xsd7" />
+    <MetadataFile FileName="ServiceAuthorization5.xsd" MetadataType="Schema" ID="244f5e46-8de2-4419-b37d-f80ef5e5bad3" SourceId="1" SourceUrl="http://localhost/SAServices/Svc/ServiceAuthorization.svc?xsd=xsd6" />
+    <MetadataFile FileName="ServiceAuthorization.wsdl" MetadataType="Wsdl" ID="e37aae65-bafb-4697-8ab2-d65fb4145075" SourceId="1" SourceUrl="http://localhost/SAServices/Svc/ServiceAuthorization.svc?wsdl" />
+    <MetadataFile FileName="ServiceAuthorization6.xsd" MetadataType="Schema" ID="5bbeaf49-e009-4160-8080-67e724589adb" SourceId="1" SourceUrl="http://localhost/SAServices/Svc/ServiceAuthorization.svc?xsd=xsd4" />
+    <MetadataFile FileName="ServiceAuthorization7.xsd" MetadataType="Schema" ID="b920e519-1942-4ed7-ae50-ce6e0850a5d5" SourceId="1" SourceUrl="http://localhost/SAServices/Svc/ServiceAuthorization.svc?xsd=xsd5" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

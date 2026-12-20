@@ -1,0 +1,84 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="Pratiche"
+                  targetNamespace="http://tempuri.org/Pratiche.xsd"
+                  elementFormDefault="qualified"
+                  attributeFormDefault="qualified"
+                  xmlns="http://tempuri.org/Pratiche.xsd"
+                  xmlns:mstns="http://tempuri.org/Pratiche.xsd"
+                  xmlns:xs="http://www.w3.org/2001/XMLSchema"
+                  xmlns:msdata="urn:schemas-microsoft-com:xml-msdata"
+                  xmlns:msprop="urn:schemas-microsoft-com:xml-msprop">
+    <xs:element name="Pratiche" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:EnableTableAdapterManager="true">
+        <xs:complexType>
+			<xs:choice minOccurs="0" maxOccurs="unbounded">
+				<xs:element name="Pratica">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="IDDatiDocumento" type="xs:int" minOccurs="0" />
+							<xs:element name="Numero" type="xs:string" minOccurs="0" />
+							<xs:element name="Anno" type="xs:int" minOccurs="0" />
+							<xs:element name="DataCreazione" type="xs:date" minOccurs="0" />
+							<xs:element name="Stato" type="xs:string" minOccurs="0" />
+							<xs:element name="TipoIncidente" type="xs:string" minOccurs="0" />
+							<xs:element name="Regione" type="xs:string" minOccurs="0" />
+							<xs:element name="Provincia" type="xs:string" minOccurs="0" />
+							<xs:element name="Comune" type="xs:string" minOccurs="0" />
+							<xs:element name="Strada" type="xs:string" minOccurs="0" />
+							<xs:element name="DirezioneTratta" type="xs:string" minOccurs="0" />
+							<xs:element name="DenominazioneTratta" type="xs:string" minOccurs="0" />
+							<xs:element name="IndirizzoIncidente" type="xs:string" minOccurs="0" />
+							<xs:element name="DescrizioneIncidente" type="xs:string" minOccurs="0" />
+							<xs:element name="ModuloFirmatoSulPosto" type="xs:boolean" minOccurs="0" />
+							<xs:element name="FaxRichiestaVerbaleInviato" type="xs:boolean" minOccurs="0" />
+							<xs:element name="DataRichiestaVerbale" type="xs:date" minOccurs="0" />
+							<xs:element name="DataAcquisizioneVerbale" type="xs:date" minOccurs="0" />
+							<xs:element name="Note" type="xs:string" minOccurs="0" />
+              <xs:element name="NoteGestore" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="Fornitori">
+          <xs:complexType>
+            <xs:sequence>
+            <xs:element name="TipoFornitore" type="xs:string" minOccurs="0" />
+            <xs:element name="Nominativo" type="xs:string" minOccurs="0" />
+            <xs:element name="DataChiamata" type="xs:date" minOccurs="0" />
+            <xs:element name="DataArrivo" type="xs:date" minOccurs="0" />
+            <xs:element name="DataTermineLavori" type="xs:date" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+                <xs:element name="FornitoriIntervenuti" >
+                 <xs:complexType>
+            <xs:sequence>
+            <xs:element name="TipoIntervento" type="xs:string" minOccurs="0" />
+            <xs:element name="TipoFornitore" type="xs:string" minOccurs="0" />
+            <xs:element name="FornitoreIntervenuto" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="Veicoli">
+          <xs:complexType>
+            <xs:sequence>
+            <xs:element name="Marca" type="xs:string" minOccurs="0" />
+             <xs:element name="Modello" type="xs:string" minOccurs="0" />
+              <xs:element name="Targa" type="xs:string" minOccurs="0" />
+               <xs:element name="Telaio" type="xs:string" minOccurs="0" />
+                <xs:element name="Assicurazione" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="Verbalizzante">
+          <xs:complexType>
+            <xs:sequence>
+                        <xs:element name="Verbalizzante" type="xs:string" minOccurs="0" />
+            <xs:element name="Indirizzo" type="xs:string" minOccurs="0" />
+            <xs:element name="Referente" type="xs:string" minOccurs="0" />
+            <xs:element name="Fax" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

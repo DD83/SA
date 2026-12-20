@@ -1,0 +1,192 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>9.0.21022</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{5A56073D-6499-494E-AF9B-5AFCF15C00D4}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <RootNamespace>SAControl</RootNamespace>
+    <AssemblyName>SAControl</AssemblyName>
+    <FileAlignment>512</FileAlignment>
+    <MyType>Windows</MyType>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <OptionExplicit>On</OptionExplicit>
+    <OptionCompare>Binary</OptionCompare>
+    <OptionStrict>Off</OptionStrict>
+    <OptionInfer>On</OptionInfer>
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+    <FileUpgradeFlags>
+    </FileUpgradeFlags>
+    <UpgradeBackupLocation>
+    </UpgradeBackupLocation>
+    <OldToolsVersion>3.5</OldToolsVersion>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <DefineDebug>true</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DocumentationFile>SAControl.xml</DocumentationFile>
+    <NoWarn>41999,42016,42353,42354,42355</NoWarn>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <DefineDebug>false</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DocumentationFile>SAControl.xml</DocumentationFile>
+    <NoWarn>41999,42016,42353,42354,42355</NoWarn>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="AjaxControlToolkit">
+      <HintPath>..\Componenti\AjaxControlToolkit.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Core">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.DynamicData">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Web.Extensions">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Xml.Linq">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Import Include="Microsoft.VisualBasic" />
+    <Import Include="System" />
+    <Import Include="System.Collections" />
+    <Import Include="System.Collections.Generic" />
+    <Import Include="System.Configuration" />
+    <Import Include="System.Data" />
+    <Import Include="System.Diagnostics" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Common.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Common.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Common.pt-PT.designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Common.pt-PT.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Componenti\DynamicItemTemplate.vb" />
+    <Compile Include="Componenti\GePanel.vb" />
+    <Compile Include="Componenti\GridView\GridViewHelper.vb" />
+    <Compile Include="Componenti\GridView\GridViewGroupList.vb" />
+    <Compile Include="Componenti\GridView\GridViewSummary.vb" />
+    <Compile Include="Componenti\GridView\GridViewGroup.vb" />
+    <Compile Include="Componenti\GridView\GridViewSummaryList.vb" />
+    <Compile Include="Componenti\querystring.vb" />
+    <Compile Include="Componenti\UrlBuilder.vb" />
+    <Compile Include="Controlli\GeSiNoForse.vb" />
+    <Compile Include="Controlli\FileSystemDataSource.vb" />
+    <Compile Include="Controlli\GeDateBetween.vb" />
+    <Compile Include="Controlli\GeDatePicker.vb" />
+    <Compile Include="Controlli\GeFormView.vb" />
+    <Compile Include="Controlli\GeGridViewTemplate.vb" />
+    <Compile Include="Controlli\GeHidden.vb" />
+    <Compile Include="Controlli\GeHyperLink.vb" />
+    <Compile Include="Controlli\GeGridView.vb" />
+    <Compile Include="Componenti\GeMenu.vb" />
+    <Compile Include="Componenti\GeThemeSwitcher.vb" />
+    <Compile Include="Controlli\GeCheckBox.vb" />
+    <Compile Include="Controlli\GeCheckBoxList.vb" />
+    <Compile Include="Controlli\GeDropDownList.vb" />
+    <Compile Include="Controlli\GeLabel.vb" />
+    <Compile Include="Controlli\GeLinkButton.vb" />
+    <Compile Include="Controlli\GeListBox.vb" />
+    <Compile Include="Controlli\GeLiteral.vb" />
+    <Compile Include="Componenti\GePannello.vb" />
+    <Compile Include="Componenti\GeSezione.vb" />
+    <Compile Include="Controlli\GeRadioButtonList.vb">
+    </Compile>
+    <Compile Include="Controlli\GeTextBox.vb" />
+    <Compile Include="Controlli\GeHtmlEditor.vb" />
+    <Compile Include="DynamicData\AdvancedFieldTemplateFactory.vb" />
+    <Compile Include="DynamicData\AdvancedFilterRepeater.vb" />
+    <Compile Include="DynamicData\DelegatingFilter.vb">
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="DynamicData\FilterAttribute.vb" />
+    <Compile Include="GeEnumeratori.vb" />
+    <Compile Include="GeFormattazioni.vb" />
+    <Compile Include="IGeControllo.vb" />
+    <Compile Include="IGeText.vb" />
+    <Compile Include="My Project\AssemblyInfo.vb" />
+    <Compile Include="My Project\Application.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Application.myapp</DependentUpon>
+    </Compile>
+    <Compile Include="My Project\Resources.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="My Project\Settings.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <Compile Include="Utility.vb" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Common.pt-PT.resx">
+      <Generator>GlobalResourceProxyGenerator</Generator>
+      <LastGenOutput>Common.pt-PT.designer.vb</LastGenOutput>
+    </Content>
+    <Content Include="Common.resx">
+      <Generator>GlobalResourceProxyGenerator</Generator>
+      <LastGenOutput>Common.Designer.vb</LastGenOutput>
+    </Content>
+    <EmbeddedResource Include="My Project\Resources.resx">
+      <Generator>VbMyResourcesResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.vb</LastGenOutput>
+      <CustomToolNamespace>My.Resources</CustomToolNamespace>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="My Project\Application.myapp">
+      <Generator>MyApplicationCodeGenerator</Generator>
+      <LastGenOutput>Application.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="My Project\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <CustomToolNamespace>My</CustomToolNamespace>
+      <LastGenOutput>Settings.Designer.vb</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="JavaScript\JScriptTextBox.js" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Resources\" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.VisualBasic.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

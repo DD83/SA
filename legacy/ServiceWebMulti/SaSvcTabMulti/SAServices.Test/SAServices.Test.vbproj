@@ -1,0 +1,392 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>
+    </SchemaVersion>
+    <ProjectGuid>{0868070B-9045-4412-9676-2EF6F51442D8}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <RootNamespace>SAServices.Test</RootNamespace>
+    <AssemblyName>SAServices.Test</AssemblyName>
+    <FileAlignment>512</FileAlignment>
+    <MyType>Windows</MyType>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+    <ProjectTypeGuids>{3AC096D0-A1C2-E12C-1390-A8335801FDAB};{F184B08F-C81C-45F6-A57F-5ABD9991F28F}</ProjectTypeGuids>
+    <ReferencePath>$(DevEnvDir)PublicAssemblies\</ReferencePath>
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <DefineDebug>true</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DocumentationFile>
+    </DocumentationFile>
+    <NoWarn>42016,41999,42017,42018,42019,42032,42036,42020,42021,42022</NoWarn>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <DefineDebug>false</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DocumentationFile>
+    </DocumentationFile>
+    <NoWarn>42016,41999,42017,42018,42019,42032,42036,42020,42021,42022</NoWarn>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OptionExplicit>On</OptionExplicit>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OptionCompare>Binary</OptionCompare>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OptionStrict>Off</OptionStrict>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OptionInfer>On</OptionInfer>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.VisualStudio.QualityTools.UnitTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL" />
+    <Reference Include="System" />
+    <Reference Include="System.Core">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Data" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Xml.Linq" />
+  </ItemGroup>
+  <ItemGroup>
+    <Import Include="System" />
+    <Import Include="System.Collections" />
+    <Import Include="System.Collections.Generic" />
+    <Import Include="System.Data" />
+    <Import Include="System.Diagnostics" />
+    <Import Include="System.Linq" />
+    <Import Include="System.Xml.Linq" />
+    <Import Include="Microsoft.VisualBasic" />
+    <Import Include="Microsoft.VisualStudio.TestTools.UnitTesting" />
+  </ItemGroup>
+  <ItemGroup>
+    <CodeAnalysisDependentAssemblyPaths Condition=" '$(VS100COMNTOOLS)' != '' " Include="$(VS100COMNTOOLS)..\IDE\PrivateAssemblies">
+      <Visible>False</Visible>
+    </CodeAnalysisDependentAssemblyPaths>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="My Project\AssemblyInfo.vb" />
+    <Compile Include="Service References\ServiceAuthorization\Reference.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Service References\ServiceDocumentoTrasparenza\Reference.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Service References\ServicePraticaRemota\Reference.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Service References\ServicePratica\Reference.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Service References\ServiceUtente\Reference.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Soap.vb" />
+    <Compile Include="UnitTest1.vb" />
+    <Compile Include="UnitTest2.vb" />
+    <Compile Include="UnitTest3.vb" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Service References\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="app.config" />
+    <None Include="Service References\ServiceAuthorization\SAServices.Test.ServiceAuthorization.AuthorizationResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ServiceAuthorization\ServiceAuthorization.wsdl" />
+    <None Include="Service References\ServiceAuthorization\ServiceAuthorization.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ServiceAuthorization\ServiceAuthorization1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ServiceAuthorization\ServiceAuthorization2.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ServiceAuthorization\ServiceAuthorization3.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ServiceAuthorization\ServiceAuthorization4.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ServiceAuthorization\ServiceAuthorization5.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ServiceAuthorization\ServiceAuthorization6.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ServiceAuthorization\ServiceAuthorization7.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ServiceDocumentoTrasparenza\SAServices.Test.ServiceDocumentoTrasparenza.TrasparenzaGetResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ServiceDocumentoTrasparenza\SAServices.Test.ServiceDocumentoTrasparenza.TrasparenzaInsertResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ServiceDocumentoTrasparenza\SAServices.Test.ServiceDocumentoTrasparenza.TrasparenzaUpdateResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ServiceDocumentoTrasparenza\ServiceTrasparenza.wsdl" />
+    <None Include="Service References\ServiceDocumentoTrasparenza\Trasparenza.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ServiceDocumentoTrasparenza\Trasparenza1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ServiceDocumentoTrasparenza\Trasparenza10.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ServiceDocumentoTrasparenza\Trasparenza2.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ServiceDocumentoTrasparenza\Trasparenza3.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ServiceDocumentoTrasparenza\Trasparenza4.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ServiceDocumentoTrasparenza\Trasparenza5.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ServiceDocumentoTrasparenza\Trasparenza6.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ServiceDocumentoTrasparenza\Trasparenza7.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ServiceDocumentoTrasparenza\Trasparenza8.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ServiceDocumentoTrasparenza\Trasparenza9.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ServicePraticaRemota\Pratica.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ServicePraticaRemota\Pratica1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ServicePraticaRemota\Pratica2.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ServicePraticaRemota\Pratica3.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ServicePraticaRemota\Pratica4.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ServicePraticaRemota\Pratica5.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ServicePraticaRemota\Pratica6.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ServicePraticaRemota\Pratica7.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ServicePraticaRemota\Pratica8.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ServicePraticaRemota\Pratica9.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ServicePraticaRemota\SAServices.Test.ServicePraticaRemota.PraticaInsertResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ServicePraticaRemota\ServicePratica.wsdl" />
+    <None Include="Service References\ServicePratica\Pratica10.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ServicePratica\Pratica101.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ServicePratica\Pratica102.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ServicePratica\Pratica103.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ServicePratica\Pratica104.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ServicePratica\Pratica105.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ServicePratica\Pratica106.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ServicePratica\Pratica107.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ServicePratica\Pratica108.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ServicePratica\Pratica109.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ServicePratica\SAServices.Test.ServicePratica.PraticaGetResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ServicePratica\SAServices.Test.ServicePratica.PraticaInsertResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ServicePratica\SAServices.Test.ServicePratica.PraticaUpdateResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ServicePratica\ServicePratica1.wsdl" />
+    <None Include="Service References\ServiceUtente\SAServices.Test.ServiceUtente.UtenteLoginResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ServiceUtente\ServiceUtente.wsdl" />
+    <None Include="Service References\ServiceUtente\Utente.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ServiceUtente\Utente1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ServiceUtente\Utente2.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ServiceUtente\Utente3.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ServiceUtente\Utente4.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ServiceUtente\Utente5.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ServiceUtente\Utente6.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ServiceUtente\Utente7.xsd">
+      <SubType>Designer</SubType>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadataStorage Include="Service References\ServiceAuthorization\" />
+    <WCFMetadataStorage Include="Service References\ServiceDocumentoTrasparenza\" />
+    <WCFMetadataStorage Include="Service References\ServicePraticaRemota\" />
+    <WCFMetadataStorage Include="Service References\ServicePratica\" />
+    <WCFMetadataStorage Include="Service References\ServiceUtente\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\ServicePratica\configuration91.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\ServicePratica\configuration.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\ServicePratica\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.vb</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\ServicePratica\Pratica1.disco" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\ServicePraticaRemota\Pratica.disco" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\ServicePraticaRemota\configuration91.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\ServicePraticaRemota\configuration.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\ServicePraticaRemota\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.vb</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\ServiceDocumentoTrasparenza\Trasparenza.disco" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\ServiceDocumentoTrasparenza\configuration91.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\ServiceDocumentoTrasparenza\configuration.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\ServiceDocumentoTrasparenza\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.vb</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\ServiceAuthorization\ServiceAuthorization.disco" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\ServiceAuthorization\configuration91.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\ServiceAuthorization\configuration.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\ServiceAuthorization\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.vb</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\ServiceUtente\Utente.disco" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\ServiceUtente\configuration91.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\ServiceUtente\configuration.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\ServiceUtente\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.vb</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\SAServices.Entity\SAServices.Entity.vbproj">
+      <Project>{F28F5775-C6A1-4679-827B-4E6C3BD199FB}</Project>
+      <Name>SAServices.Entity</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.VisualBasic.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

@@ -1,0 +1,64 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="LetteraMessaInMoraCONSAP" targetNamespace="http://tempuri.org/LetteraMessaInMoraCONSAP.xsd" xmlns:mstns="http://tempuri.org/LetteraMessaInMoraCONSAP.xsd" xmlns="http://tempuri.org/LetteraMessaInMoraCONSAP.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections />
+        <Tables />
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="LetteraMessaInMoraCONSAP" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:Generator_UserDSName="LetteraMessaInMoraCONSAP" msprop:Generator_DataSetName="LetteraMessaInMoraCONSAP">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+		  <xs:element name="LetteraMessaInMoraCONSAP">
+			  <xs:complexType>
+				  <xs:sequence>
+                      <xs:element name="IntestazioneConsap" type="xs:string" minOccurs="0" />
+                      <xs:element name="IndirizzoCONSAP" type="xs:string" minOccurs="0" />
+                      <xs:element name="CapCONSAP" type="xs:string" minOccurs="0" />
+                      <xs:element name="ComuneCONSAP" type="xs:string" minOccurs="0" />
+                      <xs:element name="ProvinciaCONSAP" type="xs:string" minOccurs="0" />
+                      <xs:element name="IndirizzoPecCONSAP" type="xs:string" minOccurs="0" />
+                      <xs:element name="TestoCONSAP" type="xs:string" minOccurs="0" />
+                      
+                      <xs:element name="Assicurazione" type="xs:string" minOccurs="0" />
+					  <xs:element name="IndirizzoAssicurazione" type="xs:string" minOccurs="0" />
+					  <xs:element name="CapAssicurazione" type="xs:string" minOccurs="0" />
+					  <xs:element name="ComuneAssicurazione" type="xs:string" minOccurs="0" />
+					  <xs:element name="ProvinciaAssicurazione" type="xs:string" minOccurs="0" />
+                      <xs:element name="IndirizzoPecAssicurazione" type="xs:string" minOccurs="0" />
+                      <xs:element name="TestoAssicurazione" type="xs:string" minOccurs="0" />
+                      
+                      <xs:element name="CodiceIpotesi" type="xs:string" minOccurs="0" />
+                      <xs:element name="Ipotesi" type="xs:string" minOccurs="0" />
+
+                      <xs:element name="Marca" type="xs:string" minOccurs="0" />
+                      <xs:element name="Modello" type="xs:string" minOccurs="0" />
+                      <xs:element name="Targa" type="xs:string" minOccurs="0" />
+                      <xs:element name="NumeroPolizza" type="xs:string" minOccurs="0" />
+                      
+                      <xs:element name="EnteGestore" type="xs:string" minOccurs="0" />
+                      <xs:element name="NumeroPratica" type="xs:string" minOccurs="0" />
+                      <xs:element name="DataSinistro" type="xs:dateTime" minOccurs="0" />
+                      <xs:element name="ComuneIncidente" type="xs:string" minOccurs="0" />
+                      <xs:element name="IndirizzoIncidente" type="xs:string" minOccurs="0" />
+                      <xs:element name="OggettoLettera" type="xs:string" minOccurs="0" />
+                      <xs:element name="TestoLettera" type="xs:string" minOccurs="0" />
+                      <xs:element name="RicevutaISVAP" type="xs:boolean" minOccurs="0" />
+                      
+                  </xs:sequence>
+			  </xs:complexType>
+		  </xs:element>
+          <xs:element name="Allegati">
+              <xs:complexType>
+                  <xs:sequence>
+                      <xs:element name="Allegato" type="xs:base64Binary" minOccurs="0" />
+                  </xs:sequence>
+              </xs:complexType>
+          </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

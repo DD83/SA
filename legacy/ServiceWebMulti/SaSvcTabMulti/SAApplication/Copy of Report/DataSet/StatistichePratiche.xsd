@@ -1,0 +1,73 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<xs:schema id="StatistichePratiche"
+                  targetNamespace="http://tempuri.org/StatistichePratiche.xsd"
+                  elementFormDefault="qualified"
+                  attributeFormDefault="qualified"
+                  xmlns="http://tempuri.org/StatistichePratiche.xsd"
+                  xmlns:mstns="http://tempuri.org/StatistichePratiche.xsd"
+                  xmlns:xs="http://www.w3.org/2001/XMLSchema"
+                  xmlns:msdata="urn:schemas-microsoft-com:xml-msdata"
+                  xmlns:msprop="urn:schemas-microsoft-com:xml-msprop">
+	<xs:element name="StatistichePratiche" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:EnableTableAdapterManager="true">
+		<xs:complexType>
+			<xs:choice minOccurs="0" maxOccurs="unbounded">
+				<xs:element name="Pratiche">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="IDDatiDocumento" type="xs:int" minOccurs="0" />
+							<xs:element name="Numero" type="xs:string" minOccurs="0" />
+							<xs:element name="DataSinistro" type="xs:date" minOccurs="0" />
+							<xs:element name="DataChiusuraSinistro" type="xs:date" minOccurs="0" />
+							<xs:element name="Gestore" type="xs:string" minOccurs="0" />
+							<xs:element name="Comune" type="xs:string" minOccurs="0" />
+							<xs:element name="StatoPratica" type="xs:string" minOccurs="0" />
+							<xs:element name="Veicoli" type="xs:string" minOccurs="0" />
+							<xs:element name="ModuloSA" type="xs:string" minOccurs="0" />
+							<xs:element name="Verbalizzante" type="xs:string" minOccurs="0" />
+							<xs:element name="Strada" type="xs:string" minOccurs="0" />
+							<xs:element name="DirezioneTratta" type="xs:string" minOccurs="0" />
+							<xs:element name="DenominazioneTratta" type="xs:string" minOccurs="0" />
+							<xs:element name="IndirizzoIncidente" type="xs:string" minOccurs="0" />
+                            <xs:element name="CodiceTipoFornitore" type="xs:string" minOccurs="0" />
+                            <xs:element name="TipoFornitore" type="xs:string" minOccurs="0" />
+                            <xs:element name="Fornitore" type="xs:string" minOccurs="0" />
+                            <xs:element name="DataChiamata" type="xs:date" minOccurs="0" />
+                            <xs:element name="DataArrivo" type="xs:date" minOccurs="0" />
+                            <xs:element name="TipoIntervento" type="xs:string" minOccurs="0" />
+                            <xs:element name="ComuneFornitore" type="xs:string" minOccurs="0" />
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+				<!--<xs:element name="Fornitori">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="IdDatiDocPratica" type="xs:int" minOccurs="0" />
+							<xs:element name="CodiceTipoFornitore" type="xs:string" minOccurs="0" />
+							<xs:element name="TipoFornitore" type="xs:string" minOccurs="0" />
+							<xs:element name="Fornitore" type="xs:string" minOccurs="0" />
+							<xs:element name="DataChiamata" type="xs:date" minOccurs="0" />
+							<xs:element name="DataArrivo" type="xs:date" minOccurs="0" />
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+				<xs:element name="FornitoriIntervenuti">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="IdDatiDocPratica" type="xs:int" minOccurs="0" />
+							<xs:element name="TipoIntervento" type="xs:string" minOccurs="0" />
+							<xs:element name="FornitoreIntervenuto" type="xs:string" minOccurs="0" />
+							<xs:element name="Comune" type="xs:string" minOccurs="0" />
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>-->				
+				<xs:element name="Totali">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="NumeroPratiche" type="xs:int" minOccurs="0" />
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+			</xs:choice>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

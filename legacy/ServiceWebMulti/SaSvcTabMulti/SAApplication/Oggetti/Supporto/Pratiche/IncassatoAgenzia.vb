@@ -1,0 +1,78 @@
+﻿Imports SAApplication.Oggetti.Supporto.Anagrafica
+Namespace Oggetti.Supporto.Pratiche
+    <Serializable()> _
+    Public Class IncassatoAgenzia
+        Implements IOggetto, IDinamica
+
+#Region "Proprtietà"
+        Public Property DataOperazione() As Date?
+        Public Property IdDatiDocPagamento() As Integer?
+        Public Property IDAgenzia() As Integer?
+
+        Public Property ImportoIncassato() As Decimal?
+        Public Property DataIncasso() As Date?
+
+#End Region
+
+#Region "Proprietà Ereditate"
+
+        Public ReadOnly Property Cancellato() As Boolean? Implements IOggetto.Cancellato
+            Get
+                Return IsDate(Me._DataCancellazione) AndAlso Me._DataCancellazione.HasValue AndAlso Me._DataCancellazione <> Date.MinValue
+            End Get
+        End Property
+        Public Property DataCancellazione() As Date? Implements IOggetto.DataCancellazione
+        Public Property DataCreazione() As Date? Implements IOggetto.DataCreazione
+        Public Property Descrizione() As String Implements IOggetto.Descrizione
+        Public Property ID() As Integer? Implements IOggetto.ID
+        Public Property IdStato() As Integer? Implements IOggetto.IdStato
+        Public Property IdUtente() As Integer? Implements IOggetto.IdUtente
+        Public Property IdUtenteCancellazione() As Integer? Implements IOggetto.IdUtenteCancellazione
+        Public Property IdUtenteCreazione() As Integer? Implements IOggetto.IdUtenteCreazione
+        Public Property Sicurezza() As Supporto.Sicurezza Implements IOggetto.Sicurezza
+        Public Property Stato() As String Implements IOggetto.Stato
+
+#End Region
+
+#Region "Ereditati"
+
+        Public ReadOnly Property ListaTipologiaCampi() As System.Collections.Generic.List(Of Supporto.Campo) Implements IDinamica.ListaTipologiaCampi
+            Get
+                Return Nothing
+            End Get
+        End Property
+
+        Public Sub GetOggetto(ByVal _dr As System.Data.DataRow) Implements IOggetto.GetOggetto
+            DataUtility.PutCampoDBInProprieta(Me, _dr, "IDIncassoCartaServizi", "ID")
+            DataUtility.PutCampoDBInProprieta(Me, _dr, "IDDatiDocPagamento", "IDDatiDocPagamento")
+            DataUtility.PutCampoDBInProprieta(Me, _dr, "IDAgenzia", "IDAgenzia")
+            DataUtility.PutCampoDBInProprieta(Me, _dr, "ImportoIncassato", "ImportoIncassato")
+            DataUtility.PutCampoDBInProprieta(Me, _dr, "DataIncasso", "DataIncasso")
+            DataUtility.PutCampoDBInProprieta(Me, _dr, "IDUtenteOperatore", "IDUtente")
+            DataUtility.PutCampoDBInProprieta(Me, _dr, "IDUtenteInserimento", "IdUtenteCreazione")
+            DataUtility.PutCampoDBInProprieta(Me, _dr, "DataInserimento", "DataCreazione")
+            DataUtility.PutCampoDBInProprieta(Me, _dr, "DataOperazione", "DataOperazione")
+            DataUtility.PutCampoDBInProprieta(Me, _dr, "DataCancellazione", "DataCancellazione")
+            DataUtility.PutCampoDBInProprieta(Me, _dr, "IdUtenteCancellazione", "IdUtenteCancellazione")
+
+        End Sub
+
+        Public Function PutOggetto(ByVal _dr As System.Data.DataRow) As System.Data.DataRow Implements IOggetto.PutOggetto
+            _dr = DataUtility.PutProprietaInCampoDB(Me, _dr, "IDDatiDocPagamento", "IDDatiDocPagamento")
+            _dr = DataUtility.PutProprietaInCampoDB(Me, _dr, "IDAgenzia", "IDAgenzia")
+            _dr = DataUtility.PutProprietaInCampoDB(Me, _dr, "ImportoIncassato", "ImportoIncassato")
+            _dr = DataUtility.PutProprietaInCampoDB(Me, _dr, "DataIncasso", "DataIncasso")
+            _dr = DataUtility.PutProprietaInCampoDB(Me, _dr, "IDUtenteOperatore", "IDUtente")
+            _dr = DataUtility.PutProprietaInCampoDB(Me, _dr, "IDUtenteInserimento", "IdUtenteCreazione")
+            _dr = DataUtility.PutProprietaInCampoDB(Me, _dr, "DataInserimento", "DataCreazione")
+            _dr = DataUtility.PutProprietaInCampoDB(Me, _dr, "DataOperazione", "DataOperazione")
+            _dr = DataUtility.PutProprietaInCampoDB(Me, _dr, "DataCancellazione", "DataCancellazione")
+            _dr = DataUtility.PutProprietaInCampoDB(Me, _dr, "Cancellato", "Cancellato")
+            _dr = DataUtility.PutProprietaInCampoDB(Me, _dr, "IDUtenteCancellazione", "IDUtenteCancellazione")
+            Return _dr
+        End Function
+
+#End Region
+
+    End Class
+End Namespace

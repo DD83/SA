@@ -1,0 +1,58 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="DsStampaSversamento" targetNamespace="http://tempuri.org/DsStampaSversamento.xsd" xmlns:mstns="http://tempuri.org/DsStampaSversamento.xsd" xmlns="http://tempuri.org/DsStampaSversamento.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:element name="DsStampaSversamento" msdata:IsDataSet="true" 
+              msdata:UseCurrentLocale="true" msprop:EnableTableAdapterManager="true" >
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="ModelloSversamento">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="Numero" type="xs:string" minOccurs="0" />
+              <xs:element name="CorpoPresente" type="xs:string" minOccurs="0" />
+              <xs:element name="IndirizzoCorpoPresente" type="xs:string" minOccurs="0" />
+              <xs:element name="IDDatiDocumento" type="xs:int" minOccurs="0" />
+              <xs:element name="DataSinistro" type="xs:date" minOccurs="0" />
+              <xs:element name="IndirizzoIncidente" type="xs:string" minOccurs="0" />
+              <xs:element name="ComuneIncidente" type="xs:string" minOccurs="0" />
+              <xs:element name="ProvinciaIncidente"  type="xs:string" minOccurs="0" />
+              <xs:element name="Chiazza"  type="xs:decimal" minOccurs="0" />
+              <xs:element name="Detriti" type="xs:decimal" minOccurs="0" />
+              <xs:element name="Striscia" type="xs:decimal" minOccurs="0" />
+              <xs:element name="Liquidi" type="xs:decimal" minOccurs="0" />
+              <xs:element name="FondoStradale" type="xs:string" minOccurs="0" />
+              <xs:element name="Meteo" type="xs:string" minOccurs="0" />
+              <xs:element name="Note" type="xs:string" minOccurs="0" />
+              <xs:element name="CasualitaIncidente" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="VeicoliSversamento">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="IDDatiDocPratica" type="xs:int" />
+              <xs:element name="Targa" type="xs:string"/>
+              <xs:element name="TipoVeicolo" type="xs:string" />
+              <xs:element name="Marca" type="xs:string" />
+              <xs:element name="Modello" type="xs:string"  />
+              <xs:element name="Assicurazione" type="xs:string" />
+                <xs:element name="NumeroPolizza" type="xs:string" />                
+              <xs:element name="VeicoloInSosta" type="xs:boolean" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+
+        <xs:element name="RifiutiSversamento">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="IDDatiDocPratica" type="xs:int" />
+              <xs:element name="TipoRifiuto" type="xs:string"/>
+              <xs:element name="CodiceRifiuto" type="xs:string" />
+              <xs:element name="Quantita" type="xs:decimal" />
+              <xs:element name="Pericoloso" type="xs:string" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

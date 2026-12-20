@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/SAServices.Entity.Model.Documenti" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/SAServices.Entity.Model.Documenti" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="http://localhost/SAServices/Svc/Trasparenza.svc?xsd=xsd7" namespace="http://schemas.datacontract.org/2004/07/SAServices.Entity.Model.ComponentiDocumenti" />
+  <xs:import schemaLocation="http://localhost/SAServices/Svc/Trasparenza.svc?xsd=xsd5" namespace="http://schemas.datacontract.org/2004/07/SAServices.Entity.Base" />
+  <xs:complexType name="Trasparenza">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q1="http://schemas.datacontract.org/2004/07/SAServices.Entity.Base" base="q1:EntityBase">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="AccelerazioneMassima" nillable="true" type="xs:decimal" />
+          <xs:element minOccurs="0" name="CodicePostale" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="Comune" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="DataIncidente" nillable="true" type="xs:dateTime" />
+          <xs:element minOccurs="0" name="DenominazioneChiamante" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="IDUtenteChiamante" nillable="true" type="xs:int" />
+          <xs:element minOccurs="0" name="Indirizzo" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="Latitudine" nillable="true" type="xs:decimal" />
+          <xs:element xmlns:q2="http://schemas.datacontract.org/2004/07/SAServices.Entity.Model.ComponentiDocumenti" minOccurs="0" name="ListaVeicoliTrasparenza" nillable="true" type="q2:ArrayOfVeicoloTrasparenza" />
+          <xs:element minOccurs="0" name="Longitudine" nillable="true" type="xs:decimal" />
+          <xs:element minOccurs="0" name="Note" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="PertinenzeDanneggiate" nillable="true" type="xs:boolean" />
+          <xs:element minOccurs="0" name="PertinenzeDanneggiateNote" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="Protocollo" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="Provincia" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="TipoChiamante" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="TipoStrada" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="Trasparenza" nillable="true" type="tns:Trasparenza" />
+</xs:schema>

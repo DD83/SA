@@ -1,0 +1,40 @@
+﻿<?xml version="1.0" encoding="utf-8" ?> 
+<xs:schema id="DsResocontoReferenti" 
+                  targetNamespace="http://tempuri.org/DsResocontoReferenti.xsd"
+                  elementFormDefault="qualified"
+                  attributeFormDefault="qualified"
+                  xmlns="http://tempuri.org/DsResocontoReferenti.xsd"
+                  xmlns:mstns="http://tempuri.org/DsResocontoReferenti.xsd"
+                  xmlns:xs="http://www.w3.org/2001/XMLSchema"
+                  xmlns:msdata="urn:schemas-microsoft-com:xml-msdata"
+                  xmlns:msprop="urn:schemas-microsoft-com:xml-msprop">
+    <xs:element name="DsResocontoReferenti" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:EnableTableAdapterManager="true">
+      <xs:complexType>
+        <xs:choice minOccurs="0" maxOccurs="unbounded">
+          <xs:element name="Riepilogo">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="Titolo" type="xs:string" minOccurs="0" />
+              </xs:sequence>
+            </xs:complexType>
+          </xs:element>
+          <xs:element name="resocontoreferenti">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="Nominativo" type="xs:string" minOccurs="0" />
+                <xs:element name="AppuntamentiSettimanaPassata" type="xs:string" minOccurs="0" />
+                <xs:element name="GiorniAssenzaSettimanaPassata" type="xs:string" minOccurs="0" />
+                <xs:element name="ChiamateConVeic" type="xs:string" minOccurs="0" />
+                <xs:element name="ChiamateConVeicAnnoPrec" type="xs:string" minOccurs="0" />
+                <xs:element name="ChiamateConVeicMigliorAnno" type="xs:string" minOccurs="0" />
+                <xs:element name="ComuniConvenzionati" type="xs:string" minOccurs="0" />
+                <xs:element name="ComuniScaduti" type="xs:string" minOccurs="0" />
+                <xs:element name="ComuniInScadenza" type="xs:string" minOccurs="0" />
+                <xs:element name="PercentualePopolazioneConvenzionata" type="xs:string" minOccurs="0" />
+              </xs:sequence>
+            </xs:complexType>
+          </xs:element>
+        </xs:choice>
+      </xs:complexType>
+    </xs:element>
+</xs:schema>

@@ -1,0 +1,32 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<xs:schema id="StatisticheConsultazioni"
+                  targetNamespace="http://tempuri.org/StatisticheConsultazioni.xsd"
+                  elementFormDefault="qualified"
+                  attributeFormDefault="qualified"
+                  xmlns="http://tempuri.org/StatisticheConsultazioni.xsd"
+                  xmlns:mstns="http://tempuri.org/StatisticheConsultazioni.xsd"
+                  xmlns:xs="http://www.w3.org/2001/XMLSchema"
+                  xmlns:msdata="urn:schemas-microsoft-com:xml-msdata"
+                  xmlns:msprop="urn:schemas-microsoft-com:xml-msprop">
+	<xs:element name="StatisticheConsultazioni" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:EnableTableAdapterManager="true">
+		<xs:complexType>
+			<xs:choice minOccurs="0" maxOccurs="unbounded">
+				<xs:element name="Dettaglio">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="ID" type="xs:int" minOccurs="0" />
+							<xs:element name="Numero" type="xs:string" minOccurs="0" />
+                            <xs:element name="Anno" type="xs:int" minOccurs="0" />
+							<xs:element name="DataDocumento" type="xs:date" minOccurs="0" />
+							<xs:element name="Data" type="xs:date" minOccurs="0" />
+							<xs:element name="IDUtente" type="xs:int" minOccurs="0" />
+							<xs:element name="IndirizzoIP" type="xs:string" minOccurs="0" />
+							<xs:element name="Oggetto" type="xs:string" minOccurs="0" />
+							<xs:element name="Nominativo" type="xs:string" minOccurs="0" />
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+			</xs:choice>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

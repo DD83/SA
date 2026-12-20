@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/SAServices.Entity.Model.Security" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/SAServices.Entity.Model.Security" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="http://2.228.12.74:82/svc/Pratica.svc?xsd=xsd5" namespace="http://schemas.datacontract.org/2004/07/SAServices.Entity.Base" />
+  <xs:complexType name="AuthorizationToken">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q1="http://schemas.datacontract.org/2004/07/SAServices.Entity.Base" base="q1:EntityBase">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="IDUtente" nillable="true" type="xs:int" />
+          <xs:element minOccurs="0" name="SecurityToken" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="AuthorizationToken" nillable="true" type="tns:AuthorizationToken" />
+</xs:schema>

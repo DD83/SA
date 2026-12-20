@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/SAServices.ServiceEntity.Request.Documenti.Trasparenza" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/SAServices.ServiceEntity.Request.Documenti.Trasparenza" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="http://localhost/SAServices/Svc/Trasparenza.svc?xsd=xsd6" namespace="http://schemas.datacontract.org/2004/07/SAServices.Entity.Model.Documenti" />
+  <xs:import schemaLocation="http://localhost/SAServices/Svc/Trasparenza.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/SAServices.ServiceEntity.Base" />
+  <xs:complexType name="TrasparenzaInsertRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q1="http://schemas.datacontract.org/2004/07/SAServices.ServiceEntity.Base" base="q1:RequestBase">
+        <xs:sequence>
+          <xs:element xmlns:q2="http://schemas.datacontract.org/2004/07/SAServices.Entity.Model.Documenti" minOccurs="0" name="Trasparenza" nillable="true" type="q2:Trasparenza" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="TrasparenzaInsertRequest" nillable="true" type="tns:TrasparenzaInsertRequest" />
+  <xs:complexType name="TrasparenzaGetRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q3="http://schemas.datacontract.org/2004/07/SAServices.ServiceEntity.Base" base="q3:RequestBase">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="IDTrasparenza" nillable="true" type="xs:int" />
+          <xs:element minOccurs="0" name="Protocollo" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="TrasparenzaGetRequest" nillable="true" type="tns:TrasparenzaGetRequest" />
+  <xs:complexType name="TrasparenzaUpdateRequest">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q4="http://schemas.datacontract.org/2004/07/SAServices.ServiceEntity.Base" base="q4:RequestBase">
+        <xs:sequence>
+          <xs:element xmlns:q5="http://schemas.datacontract.org/2004/07/SAServices.Entity.Model.Documenti" minOccurs="0" name="Trasparenza" nillable="true" type="q5:Trasparenza" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="TrasparenzaUpdateRequest" nillable="true" type="tns:TrasparenzaUpdateRequest" />
+</xs:schema>

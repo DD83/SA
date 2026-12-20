@@ -1,0 +1,47 @@
+﻿<?xml version="1.0" encoding="utf-8" ?> 
+<xs:schema id="ResocontoLiquidato" 
+                  targetNamespace="http://tempuri.org/ResocontoLiquidato.xsd"
+                  elementFormDefault="qualified"
+                  attributeFormDefault="qualified"
+                  xmlns="http://tempuri.org/ResocontoLiquidato.xsd"
+                  xmlns:mstns="http://tempuri.org/ResocontoLiquidato.xsd"
+                  xmlns:xs="http://www.w3.org/2001/XMLSchema"
+                  xmlns:msdata="urn:schemas-microsoft-com:xml-msdata"
+                  xmlns:msprop="urn:schemas-microsoft-com:xml-msprop">
+    <xs:element name="ResocontoLiquidato" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:EnableTableAdapterManager="true">
+        <xs:complexType>
+            <xs:choice minOccurs="0" maxOccurs="unbounded">
+              <xs:element name="Riepilogo">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="Nominativo" type="xs:string" minOccurs="0"/>
+                    <xs:element name="ImportoSettPrecedente" type="xs:float" minOccurs="0"/>
+                    <xs:element name="pezziSettPrecedente" type="xs:integer" minOccurs="0"/>
+                    <xs:element name="ImportoSettPrecedenteAnnoPrec" type="xs:float" minOccurs="0"/>
+                    <xs:element name="pezziSettPrecedenteAnnoPrec" type="xs:integer" minOccurs="0"/>
+                    <xs:element name="PezziMediAnnoPrec" type="xs:integer" minOccurs="0"/>
+                    <xs:element name="ImportoMedioAnnoPrec" type="xs:float" minOccurs="0"/>
+                    <xs:element name="ImportoAnnoCorrente" type="xs:float" minOccurs="0"/>
+                    <xs:element name="ImportoAnnoPrec" type="xs:float" minOccurs="0"/>
+                    <xs:element name="percentualeimporto" type="xs:float" />
+                    <xs:element name="ProformeAnnoCorrente" type="xs:integer" minOccurs="0"/>
+                    <xs:element name="ProformeAnnoPrec" type="xs:integer" minOccurs="0"/>
+                    <xs:element name="percentualeproforme" type="xs:float"/>
+                    <xs:element name="AndamentoImporto" type="xs:integer" minOccurs="0"/>
+                    <xs:element name="AndamentoProforme" type="xs:integer" minOccurs="0"/>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+              <xs:element name="Periodo">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="Settimanadellanno" type="xs:string" minOccurs="0"/>
+                    <xs:element name="dalladata" type="xs:string" minOccurs="0"/>
+                    <xs:element name="alladata" type="xs:string" minOccurs="0"/>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+            </xs:choice>
+        </xs:complexType>
+    </xs:element>
+</xs:schema>

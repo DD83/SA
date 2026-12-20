@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:wsap="http://schemas.xmlsoap.org/ws/2004/08/addressing/policy" xmlns:wsa10="http://www.w3.org/2005/08/addressing" xmlns:tns="http://tempuri.org/" xmlns:msc="http://schemas.microsoft.com/ws/2005/12/wsdl/contract" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsx="http://schemas.xmlsoap.org/ws/2004/09/mex" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsam="http://www.w3.org/2007/05/addressing/metadata" xmlns:wsa="http://schemas.xmlsoap.org/ws/2004/08/addressing" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="ServicePratica" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://tempuri.org/Imports">
+      <xsd:import schemaLocation="http://localhost/SAServices/Svc/Pratica.svc?xsd=xsd0" namespace="http://tempuri.org/" />
+      <xsd:import schemaLocation="http://localhost/SAServices/Svc/Pratica.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+      <xsd:import schemaLocation="http://localhost/SAServices/Svc/Pratica.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/SAServices.ServiceEntity.Request.Documenti.Pratica" />
+      <xsd:import schemaLocation="http://localhost/SAServices/Svc/Pratica.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/SAServices.ServiceEntity.Base" />
+      <xsd:import schemaLocation="http://localhost/SAServices/Svc/Pratica.svc?xsd=xsd4" namespace="http://schemas.datacontract.org/2004/07/SAServices.Entity.Model.Security" />
+      <xsd:import schemaLocation="http://localhost/SAServices/Svc/Pratica.svc?xsd=xsd5" namespace="http://schemas.datacontract.org/2004/07/SAServices.Entity.Base" />
+      <xsd:import schemaLocation="http://localhost/SAServices/Svc/Pratica.svc?xsd=xsd6" namespace="http://schemas.datacontract.org/2004/07/SAServices.Entity.Model.Documenti" />
+      <xsd:import schemaLocation="http://localhost/SAServices/Svc/Pratica.svc?xsd=xsd7" namespace="http://schemas.datacontract.org/2004/07/SAServices.Entity.Model.Anagrafica" />
+      <xsd:import schemaLocation="http://localhost/SAServices/Svc/Pratica.svc?xsd=xsd8" namespace="http://schemas.datacontract.org/2004/07/SAServices.ServiceEntity.Response.Documenti.Pratica" />
+      <xsd:import schemaLocation="http://localhost/SAServices/Svc/Pratica.svc?xsd=xsd9" namespace="http://schemas.datacontract.org/2004/07/SAServices.ServiceEntity.Response" />
+    </xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="IServicePratica_PraticaInsert_InputMessage">
+    <wsdl:part name="parameters" element="tns:PraticaInsert" />
+  </wsdl:message>
+  <wsdl:message name="IServicePratica_PraticaInsert_OutputMessage">
+    <wsdl:part name="parameters" element="tns:PraticaInsertResponse" />
+  </wsdl:message>
+  <wsdl:message name="IServicePratica_PraticaGet_InputMessage">
+    <wsdl:part name="parameters" element="tns:PraticaGet" />
+  </wsdl:message>
+  <wsdl:message name="IServicePratica_PraticaGet_OutputMessage">
+    <wsdl:part name="parameters" element="tns:PraticaGetResponse" />
+  </wsdl:message>
+  <wsdl:message name="IServicePratica_PraticaUpdate_InputMessage">
+    <wsdl:part name="parameters" element="tns:PraticaUpdate" />
+  </wsdl:message>
+  <wsdl:message name="IServicePratica_PraticaUpdate_OutputMessage">
+    <wsdl:part name="parameters" element="tns:PraticaUpdateResponse" />
+  </wsdl:message>
+  <wsdl:portType name="IServicePratica">
+    <wsdl:operation name="PraticaInsert">
+      <wsdl:input wsaw:Action="http://tempuri.org/IServicePratica/PraticaInsert" message="tns:IServicePratica_PraticaInsert_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IServicePratica/PraticaInsertResponse" message="tns:IServicePratica_PraticaInsert_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="PraticaGet">
+      <wsdl:input wsaw:Action="http://tempuri.org/IServicePratica/PraticaGet" message="tns:IServicePratica_PraticaGet_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IServicePratica/PraticaGetResponse" message="tns:IServicePratica_PraticaGet_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="PraticaUpdate">
+      <wsdl:input wsaw:Action="http://tempuri.org/IServicePratica/PraticaUpdate" message="tns:IServicePratica_PraticaUpdate_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IServicePratica/PraticaUpdateResponse" message="tns:IServicePratica_PraticaUpdate_OutputMessage" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="BasicHttpBinding_IServicePratica" type="tns:IServicePratica">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="PraticaInsert">
+      <soap:operation soapAction="http://tempuri.org/IServicePratica/PraticaInsert" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="PraticaGet">
+      <soap:operation soapAction="http://tempuri.org/IServicePratica/PraticaGet" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="PraticaUpdate">
+      <soap:operation soapAction="http://tempuri.org/IServicePratica/PraticaUpdate" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="ServicePratica">
+    <wsdl:port name="BasicHttpBinding_IServicePratica" binding="tns:BasicHttpBinding_IServicePratica">
+      <soap:address location="http://localhost/SAServices/Svc/Pratica.svc" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

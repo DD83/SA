@@ -1,0 +1,1923 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ltl_A" xml:space="preserve">
+    <value>a</value>
+  </data>
+  <data name="ltl_AbilitaSOFT" xml:space="preserve">
+    <value>Activează gestiunea SOFT</value>
+  </data>
+  <data name="ltl_Abilitato" xml:space="preserve">
+    <value>Activat</value>
+  </data>
+  <data name="ltl_Accedi" xml:space="preserve">
+    <value>Accesează</value>
+  </data>
+  <data name="ltl_Accessori" xml:space="preserve">
+    <value>Accesorii</value>
+  </data>
+  <data name="ltl_AccontiResidui" xml:space="preserve">
+    <value>Avansuri/Restanţe</value>
+  </data>
+  <data name="ltl_AcquisizioneFoto" xml:space="preserve">
+    <value>Încărcare fotografii</value>
+  </data>
+  <data name="ltl_AcquisizioneModulo" xml:space="preserve">
+    <value>Încărcare formular</value>
+  </data>
+  <data name="ltl_AcquisizioneRicostruzione" xml:space="preserve">
+    <value>Încărcare reconstituire fapte</value>
+  </data>
+  <data name="ltl_AcquisizioneRicostruzioneFatti" xml:space="preserve">
+    <value>Încărcare reconstituire fapte</value>
+  </data>
+  <data name="ltl_AddAccontoResiduo" xml:space="preserve">
+    <value>Adaugă avans/restanţă</value>
+  </data>
+  <data name="ltl_AddAllegato" xml:space="preserve">
+    <value>Adaugă ataşament</value>
+  </data>
+  <data name="ltl_AddCentroLiquidazione" xml:space="preserve">
+    <value>Adaugă un centru nou de despăgubire</value>
+  </data>
+  <data name="ltl_AddDelega" xml:space="preserve">
+    <value>Adaugă împuternicirea</value>
+  </data>
+  <data name="ltl_AddDocumento" xml:space="preserve">
+    <value>Adaugă documentul</value>
+  </data>
+  <data name="ltl_AddDotazione" xml:space="preserve">
+    <value>Adaugă dotarea</value>
+  </data>
+  <data name="ltl_AddLiquidatore" xml:space="preserve">
+    <value>Adaugă un nou plătitor</value>
+  </data>
+  <data name="ltl_AddNota" xml:space="preserve">
+    <value>Adaugă nota</value>
+  </data>
+  <data name="ltl_AddNotaaNoteInterne" xml:space="preserve">
+    <value>Adaugă nota la notele interne</value>
+  </data>
+  <data name="ltl_AddNuovaTratta" xml:space="preserve">
+    <value>Adaugă un nou tronson</value>
+  </data>
+  <data name="ltl_AddPagamento" xml:space="preserve">
+    <value>Adaugă plată</value>
+  </data>
+  <data name="ltl_AddRegione" xml:space="preserve">
+    <value>Adaugă regiune</value>
+  </data>
+  <data name="ltl_AddRichiamo" xml:space="preserve">
+    <value>Adaugă admonestare</value>
+  </data>
+  <data name="ltl_AddSede" xml:space="preserve">
+    <value>Adaugă sediu</value>
+  </data>
+  <data name="ltl_AddTablet" xml:space="preserve">
+    <value>Adaugă tableta</value>
+  </data>
+  <data name="ltl_AddTariffarioAssicurazione" xml:space="preserve">
+    <value>Asociază o nouă listă de preţuri cu societatea</value>
+  </data>
+  <data name="ltl_AddTariffarioFornitore" xml:space="preserve">
+    <value>Asociază o nouă listă de preţuri cu furnizorul</value>
+  </data>
+  <data name="ltl_AddUtente" xml:space="preserve">
+    <value>Adaugă utilizator</value>
+  </data>
+  <data name="ltl_AddVeicolo" xml:space="preserve">
+    <value>Adaugă un vehicul</value>
+  </data>
+  <data name="ltl_Agenzie" xml:space="preserve">
+    <value>Agenţii</value>
+  </data>
+  <data name="ltl_AggiornaLista" xml:space="preserve">
+    <value>Actualizează lista</value>
+  </data>
+  <data name="ltl_AggiornaOgni10" xml:space="preserve">
+    <value>Actualizează la fiecare 10''</value>
+  </data>
+  <data name="ltl_AggiungiDotazione" xml:space="preserve">
+    <value>Adaugă dotarea</value>
+  </data>
+  <data name="ltl_AggiungiElemento" xml:space="preserve">
+    <value>Adaugă un nou element</value>
+  </data>
+  <data name="ltl_AggiungiLiquidatore" xml:space="preserve">
+    <value>Adaugă plătitor</value>
+  </data>
+  <data name="ltl_AggiungiNuovo" xml:space="preserve">
+    <value>Adaugă un nou</value>
+  </data>
+  <data name="ltl_AggiungiRateizzazione" xml:space="preserve">
+    <value>Adaugă plata în rate</value>
+  </data>
+  <data name="ltl_AggiungiRifiutoPericoloso" xml:space="preserve">
+    <value>Adaugă deşeu periculos</value>
+  </data>
+  <data name="ltl_AggiungiUnNuovoElemento" xml:space="preserve">
+    <value>Adaugă un nou element</value>
+  </data>
+  <data name="ltl_AggiungiVeicolo" xml:space="preserve">
+    <value>Adaugă un vehicul</value>
+  </data>
+  <data name="ltl_Al" xml:space="preserve">
+    <value>până la</value>
+  </data>
+  <data name="ltl_AlKm" xml:space="preserve">
+    <value>La Km</value>
+  </data>
+  <data name="ltl_AllaData" xml:space="preserve">
+    <value>Până pe data</value>
+  </data>
+  <data name="ltl_AllegatiPraticaIterLiq" xml:space="preserve">
+    <value>Anexe Dosar şi proces de despăgubire</value>
+  </data>
+  <data name="ltl_Allegato" xml:space="preserve">
+    <value>Anexă</value>
+  </data>
+  <data name="ltl_AllineamentoRidInviato" xml:space="preserve">
+    <value>Aliniere debit direct trimisă</value>
+  </data>
+  <data name="ltl_AltraDocumentazione" xml:space="preserve">
+    <value>Alte documente</value>
+  </data>
+  <data name="ltl_Amm" xml:space="preserve">
+    <value>Adm.</value>
+  </data>
+  <data name="ltl_Anno" xml:space="preserve">
+    <value>An</value>
+  </data>
+  <data name="ltl_AnnotazioniVarie" xml:space="preserve">
+    <value>Diverse menţiuni</value>
+  </data>
+  <data name="ltl_Annulla" xml:space="preserve">
+    <value>Anulează</value>
+  </data>
+  <data name="ltl_AnnullaAzione" xml:space="preserve">
+    <value>Anulează acţiunea</value>
+  </data>
+  <data name="ltl_AnnullaPratica" xml:space="preserve">
+    <value>Anulează dosarul</value>
+  </data>
+  <data name="ltl_ApriMappa" xml:space="preserve">
+    <value>Deschide harta</value>
+  </data>
+  <data name="ltl_Arrivo" xml:space="preserve">
+    <value>Sosire</value>
+  </data>
+  <data name="ltl_Asciutto" xml:space="preserve">
+    <value>Uscat</value>
+  </data>
+  <data name="ltl_Assente" xml:space="preserve">
+    <value>Lipsă</value>
+  </data>
+  <data name="ltl_Assicurazione" xml:space="preserve">
+    <value>Asigurare</value>
+  </data>
+  <data name="ltl_AssicurazioneDebitrice" xml:space="preserve">
+    <value>Asigurare debitor</value>
+  </data>
+  <data name="ltl_AssicurazioneLiquidatrice" xml:space="preserve">
+    <value>Asigurare plătitor</value>
+  </data>
+  <data name="ltl_Assicurazioni" xml:space="preserve">
+    <value>Asigurări</value>
+  </data>
+  <data name="ltl_Attivita" xml:space="preserve">
+    <value>Activităţi</value>
+  </data>
+  <data name="ltl_AutChiamante" xml:space="preserve">
+    <value>Aut. apelantă</value>
+  </data>
+  <data name="ltl_Autorita" xml:space="preserve">
+    <value>Autorităţi</value>
+  </data>
+  <data name="ltl_Autostrada" xml:space="preserve">
+    <value>Autostradă</value>
+  </data>
+  <data name="ltl_Autostradale" xml:space="preserve">
+    <value>Autostradal</value>
+  </data>
+  <data name="ltl_Avanti" xml:space="preserve">
+    <value>Înainte</value>
+  </data>
+  <data name="ltl_AvvisaQuandoEseguito" xml:space="preserve">
+    <value>Avertizează după executare</value>
+  </data>
+  <data name="ltl_Azioni" xml:space="preserve">
+    <value>Acţiuni</value>
+  </data>
+  <data name="ltl_Bagnato" xml:space="preserve">
+    <value>Ud</value>
+  </data>
+  <data name="ltl_Banca" xml:space="preserve">
+    <value>Banca</value>
+  </data>
+  <data name="ltl_BloccaPagamenti" xml:space="preserve">
+    <value>Blochează plăţile pentru acest dosar</value>
+  </data>
+  <data name="ltl_BloccoAperturaPratica" xml:space="preserve">
+    <value>Blocare deschidere dosar</value>
+  </data>
+  <data name="ltl_Bonifica" xml:space="preserve">
+    <value>Ameliorare ecologică</value>
+  </data>
+  <data name="ltl_BonusAutoattivazione" xml:space="preserve">
+    <value>Bonus autoactivări</value>
+  </data>
+  <data name="ltl_CampiRicerca" xml:space="preserve">
+    <value>Câmpuri de căutare</value>
+  </data>
+  <data name="ltl_Cancella" xml:space="preserve">
+    <value>Şterge</value>
+  </data>
+  <data name="ltl_Cap" xml:space="preserve">
+    <value>C.P.</value>
+  </data>
+  <data name="ltl_CapDesc" xml:space="preserve">
+    <value>Cod poştal</value>
+  </data>
+  <data name="ltl_Carica" xml:space="preserve">
+    <value>Încarcă</value>
+  </data>
+  <data name="ltl_Carico" xml:space="preserve">
+    <value>Încărcătură</value>
+  </data>
+  <data name="ltl_CartaServiziAbilitata" xml:space="preserve">
+    <value>Carta serviciilor activată</value>
+  </data>
+  <data name="ltl_CartellaFtp" xml:space="preserve">
+    <value>Director FTP</value>
+  </data>
+  <data name="ltl_Cellulare" xml:space="preserve">
+    <value>Telefon mobil</value>
+  </data>
+  <data name="ltl_CentraleComando" xml:space="preserve">
+    <value>Centrală de comandă</value>
+  </data>
+  <data name="ltl_CentriLiquidazione" xml:space="preserve">
+    <value>Centre de plată</value>
+  </data>
+  <data name="ltl_CentriLogisticiOperativi" xml:space="preserve">
+    <value>Centre logistice operaţionale</value>
+  </data>
+  <data name="ltl_CentroLiquidazione" xml:space="preserve">
+    <value>Centru de plată</value>
+  </data>
+  <data name="ltl_Cerca" xml:space="preserve">
+    <value>Caută</value>
+  </data>
+  <data name="ltl_CercaEsistente" xml:space="preserve">
+    <value>Caută element existent</value>
+  </data>
+  <data name="ltl_CercaTraCorpiCensiti" xml:space="preserve">
+    <value>Caută între organele înregistrate</value>
+  </data>
+  <data name="ltl_CFIntestatarioCC" xml:space="preserve">
+    <value>Cod personal Titular CC</value>
+  </data>
+  <data name="ltl_Chiamante" xml:space="preserve">
+    <value>Apelant</value>
+  </data>
+  <data name="ltl_Chiamata" xml:space="preserve">
+    <value>Apel</value>
+  </data>
+  <data name="ltl_Chilometro" xml:space="preserve">
+    <value>Kilometru</value>
+  </data>
+  <data name="ltl_ChiudiPratica" xml:space="preserve">
+    <value>Închide dosarul</value>
+  </data>
+  <data name="ltl_Chiusura" xml:space="preserve">
+    <value>Închidere</value>
+  </data>
+  <data name="ltl_Cig" xml:space="preserve">
+    <value>CIG</value>
+  </data>
+  <data name="ltl_Circoscrizione" xml:space="preserve">
+    <value>Sect.</value>
+  </data>
+  <data name="ltl_CircoscrizioneL" xml:space="preserve">
+    <value>Sector</value>
+  </data>
+  <data name="ltl_Civico" xml:space="preserve">
+    <value>Nr. stradă</value>
+  </data>
+  <data name="ltl_CivicoDesc" xml:space="preserve">
+    <value>Număr stradă</value>
+  </data>
+  <data name="ltl_CLO" xml:space="preserve">
+    <value>C.L.O.</value>
+  </data>
+  <data name="ltl_CLOFornitori" xml:space="preserve">
+    <value>CLO/Furnizori</value>
+  </data>
+  <data name="ltl_CLOPrincipale" xml:space="preserve">
+    <value>CLO principal</value>
+  </data>
+  <data name="ltl_Codice" xml:space="preserve">
+    <value>Cod</value>
+  </data>
+  <data name="ltl_CodiceANIA" xml:space="preserve">
+    <value>Cod ANIA</value>
+  </data>
+  <data name="ltl_CodiceFiscale" xml:space="preserve">
+    <value>Cod personal de identificare</value>
+  </data>
+  <data name="ltl_CodiceiAteco" xml:space="preserve">
+    <value>Coduri Ateco</value>
+  </data>
+  <data name="ltl_CodiceMateriale" xml:space="preserve">
+    <value>Cod material</value>
+  </data>
+  <data name="ltl_CodLiquidatore" xml:space="preserve">
+    <value>Cod plătitor</value>
+  </data>
+  <data name="ltl_Cognome" xml:space="preserve">
+    <value>Nume de familie</value>
+  </data>
+  <data name="ltl_Collegata" xml:space="preserve">
+    <value>Conectat</value>
+  </data>
+  <data name="ltl_Comandi" xml:space="preserve">
+    <value>Comenzi</value>
+  </data>
+  <data name="ltl_Commerciale" xml:space="preserve">
+    <value>Agent comercial</value>
+  </data>
+  <data name="ltl_Commerciali" xml:space="preserve">
+    <value>Agenţi comerciali</value>
+  </data>
+  <data name="ltl_Compatibilita" xml:space="preserve">
+    <value>Compatibilitate</value>
+  </data>
+  <data name="ltl_CompetenzaDal" xml:space="preserve">
+    <value>Competenţă din</value>
+  </data>
+  <data name="ltl_CompilatoreModulo" xml:space="preserve">
+    <value>Cine completează formularul</value>
+  </data>
+  <data name="ltl_Completa1VerificaPerIVerbaliSelezionati" xml:space="preserve">
+    <value>Finalizează prima verificare pentru procesele-verbale selectate</value>
+  </data>
+  <data name="ltl_Completa2VerificaPerIVerbaliSelezionati" xml:space="preserve">
+    <value>Finalizează a doua verificare pentru procesele-verbale selectate</value>
+  </data>
+  <data name="ltl_Comune" xml:space="preserve">
+    <value>Localitate</value>
+  </data>
+  <data name="ltl_ComuneNascita" xml:space="preserve">
+    <value>Localitatea naşterii</value>
+  </data>
+  <data name="ltl_Con" xml:space="preserve">
+    <value>Cu</value>
+  </data>
+  <data name="ltl_Conferma" xml:space="preserve">
+    <value>Confirmare</value>
+  </data>
+  <data name="ltl_ConfermaAnnulla" xml:space="preserve">
+    <value>Sigur doreşti să anulezi?</value>
+  </data>
+  <data name="ltl_ConfermaChiusura" xml:space="preserve">
+    <value>Sigur doreşti să închizi?</value>
+  </data>
+  <data name="ltl_ConfermaEliminaProforma" xml:space="preserve">
+    <value>Sigur doreşti să elimini pro-forma?</value>
+  </data>
+  <data name="ltl_ConfermaPassword" xml:space="preserve">
+    <value>Confirmă parola</value>
+  </data>
+  <data name="ltl_ConfirmEliminazione" xml:space="preserve">
+    <value>return(confirm('Confirmi eliminarea?'));</value>
+  </data>
+  <data name="ltl_ConFornitoriEsterni" xml:space="preserve">
+    <value>Cu furnizori externi</value>
+  </data>
+  <data name="ltl_CONSIP" xml:space="preserve">
+    <value>CONSIP</value>
+  </data>
+  <data name="ltl_Contatti" xml:space="preserve">
+    <value>Contacte</value>
+  </data>
+  <data name="ltl_Contatto" xml:space="preserve">
+    <value>Contact</value>
+  </data>
+  <data name="ltl_ConVeicoli" xml:space="preserve">
+    <value>Cu vehicule</value>
+  </data>
+  <data name="ltl_CoordinateBancarie" xml:space="preserve">
+    <value>Date bancare</value>
+  </data>
+  <data name="ltl_CorpiIntervenuti" xml:space="preserve">
+    <value>Organe sosite la faţa locului</value>
+  </data>
+  <data name="ltl_Corpo" xml:space="preserve">
+    <value>Organ</value>
+  </data>
+  <data name="ltl_CorpoIntervento" xml:space="preserve">
+    <value>Organ sosit la faţa locului</value>
+  </data>
+  <data name="ltl_CorpoPreLoco" xml:space="preserve">
+    <value>Organ prezent la faţa locului</value>
+  </data>
+  <data name="ltl_CorpoVerInteg" xml:space="preserve">
+    <value>Organ proces-verbal integral</value>
+  </data>
+  <data name="ltl_CorrettamenteEffettuato" xml:space="preserve">
+    <value>efectuat corect.</value>
+  </data>
+  <data name="ltl_Costo" xml:space="preserve">
+    <value>Cost</value>
+  </data>
+  <data name="ltl_CostoPratica" xml:space="preserve">
+    <value>Costul dosarului</value>
+  </data>
+  <data name="ltl_CreditoServizio" xml:space="preserve">
+    <value>Credit de serviciu</value>
+  </data>
+  <data name="ltl_CriteriDiRicerca" xml:space="preserve">
+    <value>Criterii de căutare</value>
+  </data>
+  <data name="ltl_Da" xml:space="preserve">
+    <value>de la</value>
+  </data>
+  <data name="ltl_Dal" xml:space="preserve">
+    <value>de la</value>
+  </data>
+  <data name="ltl_DalKm" xml:space="preserve">
+    <value>De la Km</value>
+  </data>
+  <data name="ltl_DallaData" xml:space="preserve">
+    <value>Din data</value>
+  </data>
+  <data name="ltl_Data" xml:space="preserve">
+    <value>Data</value>
+  </data>
+  <data name="ltl_Data1Sottoscrizione" xml:space="preserve">
+    <value>Data primei semnări</value>
+  </data>
+  <data name="ltl_DataAcquisizioneFoto" xml:space="preserve">
+    <value>Dată încărcare fotografii</value>
+  </data>
+  <data name="ltl_DataAcquisizioneModulo" xml:space="preserve">
+    <value>Dată încărcare formular</value>
+  </data>
+  <data name="ltl_DataAcuisizioneVerbale" xml:space="preserve">
+    <value>Dată încărcare proces-verbal</value>
+  </data>
+  <data name="ltl_DataArr" xml:space="preserve">
+    <value>Data sos.</value>
+  </data>
+  <data name="ltl_DataAttestazioneServizio" xml:space="preserve">
+    <value>Dată primire adeverinţă de serviciu</value>
+  </data>
+  <data name="ltl_DataAttivazioneServizio" xml:space="preserve">
+    <value>Dată cerere adeverinţă de serviciu</value>
+  </data>
+  <data name="ltl_DataAvvioSoft" xml:space="preserve">
+    <value>Dată demarare Soft</value>
+  </data>
+  <data name="ltl_DataCh" xml:space="preserve">
+    <value>Dată înch.</value>
+  </data>
+  <data name="ltl_DataChiusuraSinistro" xml:space="preserve">
+    <value>Dată închidere accident</value>
+  </data>
+  <data name="ltl_DataConvenzioneNonVal" xml:space="preserve">
+    <value>Data de expirare a convenţiei nu este completată</value>
+  </data>
+  <data name="ltl_DataDeccorenza" xml:space="preserve">
+    <value>Dată începere</value>
+  </data>
+  <data name="ltl_DataFattura" xml:space="preserve">
+    <value>Data facturii</value>
+  </data>
+  <data name="ltl_DataFine" xml:space="preserve">
+    <value>Dată încheiere</value>
+  </data>
+  <data name="ltl_DataFineAttivita" xml:space="preserve">
+    <value>Dată încheiere activitate</value>
+  </data>
+  <data name="ltl_DataInizio" xml:space="preserve">
+    <value>Dată început</value>
+  </data>
+  <data name="ltl_DataInizioAttivita" xml:space="preserve">
+    <value>Dată început activitate</value>
+  </data>
+  <data name="ltl_DataInserimento" xml:space="preserve">
+    <value>Data introducerii</value>
+  </data>
+  <data name="ltl_DataLiquidazione" xml:space="preserve">
+    <value>Data plăţii</value>
+  </data>
+  <data name="ltl_DataModulo" xml:space="preserve">
+    <value>Dată formular</value>
+  </data>
+  <data name="ltl_DataNascita" xml:space="preserve">
+    <value>Data naşterii</value>
+  </data>
+  <data name="ltl_DataPresaInCarico" xml:space="preserve">
+    <value>Dată preluare dosar</value>
+  </data>
+  <data name="ltl_DataProforma" xml:space="preserve">
+    <value>Dată pro-formă</value>
+  </data>
+  <data name="ltl_DataRinnovo" xml:space="preserve">
+    <value>Dată reînnoire</value>
+  </data>
+  <data name="ltl_DataScadenza" xml:space="preserve">
+    <value>Dată de expirare</value>
+  </data>
+  <data name="ltl_DataScadenzaConvenzione" xml:space="preserve">
+    <value>Dată de expirare convenţie</value>
+  </data>
+  <data name="ltl_DataSinistro" xml:space="preserve">
+    <value>Data accidentului</value>
+  </data>
+  <data name="ltl_DatiAnagrafici" xml:space="preserve">
+    <value>Date personale</value>
+  </data>
+  <data name="ltl_DatiLogin" xml:space="preserve">
+    <value>Date login</value>
+  </data>
+  <data name="ltl_DatiProforma" xml:space="preserve">
+    <value>Date pro-formă</value>
+  </data>
+  <data name="ltl_DatoNecessario" xml:space="preserve">
+    <value>Dată necesară</value>
+  </data>
+  <data name="ltl_Delega" xml:space="preserve">
+    <value>Împuternicire</value>
+  </data>
+  <data name="ltl_DelegheIncasso" xml:space="preserve">
+    <value>Împuterniciri pentru încasare</value>
+  </data>
+  <data name="ltl_Denominazione" xml:space="preserve">
+    <value>Denumire</value>
+  </data>
+  <data name="ltl_DenominazioneAutostrada" xml:space="preserve">
+    <value>Denumire autostradă</value>
+  </data>
+  <data name="ltl_DescCig" xml:space="preserve">
+    <value>Cod de identificare licitaţie</value>
+  </data>
+  <data name="ltl_Descrizione" xml:space="preserve">
+    <value>Descriere</value>
+  </data>
+  <data name="ltl_Destinatari" xml:space="preserve">
+    <value>Destinatari</value>
+  </data>
+  <data name="ltl_Dettagli" xml:space="preserve">
+    <value>Detalii</value>
+  </data>
+  <data name="ltl_DettagliConvenzione" xml:space="preserve">
+    <value>Detalii convenţie</value>
+  </data>
+  <data name="ltl_DettaglioLiquidazioni" xml:space="preserve">
+    <value>Detaliu plăţi</value>
+  </data>
+  <data name="ltl_DettaglioStatoAmministrativo" xml:space="preserve">
+    <value>Detaliu situaţie administrativă</value>
+  </data>
+  <data name="ltl_Direzione" xml:space="preserve">
+    <value>Direcţie</value>
+  </data>
+  <data name="ltl_DM460" xml:space="preserve">
+    <value>DM 460</value>
+  </data>
+  <data name="ltl_Documento" xml:space="preserve">
+    <value>Document</value>
+  </data>
+  <data name="ltl_Dotazione" xml:space="preserve">
+    <value>Dotare</value>
+  </data>
+  <data name="ltl_Dotazioni" xml:space="preserve">
+    <value>Dotări</value>
+  </data>
+  <data name="ltl_DotazioniDisponibili" xml:space="preserve">
+    <value>Dotări disponibile</value>
+  </data>
+  <data name="ltl_Elimina" xml:space="preserve">
+    <value>Elimină</value>
+  </data>
+  <data name="ltl_EliminaElemento" xml:space="preserve">
+    <value>Elimină acest element</value>
+  </data>
+  <data name="ltl_EliminaProforma" xml:space="preserve">
+    <value>Elimină pro-forma</value>
+  </data>
+  <data name="ltl_EliminaStima" xml:space="preserve">
+    <value>Elimină estimarea</value>
+  </data>
+  <data name="ltl_Email" xml:space="preserve">
+    <value>E-mail</value>
+  </data>
+  <data name="ltl_EmailInvioDocTrasparenza" xml:space="preserve">
+    <value>E-mail trimitere documente transparenţă</value>
+  </data>
+  <data name="ltl_EmailInvioResocontoTrasparenza" xml:space="preserve">
+    <value>E-mail trimitere raport transparenţă</value>
+  </data>
+  <data name="ltl_EnteConvenzionato" xml:space="preserve">
+    <value>Societate cu convenţie</value>
+  </data>
+  <data name="ltl_Errore" xml:space="preserve">
+    <value>Atenţie, datele de acces introduse nu sunt valabile.</value>
+  </data>
+  <data name="ltl_ErroreCodiceFiscale" xml:space="preserve">
+    <value>Cod personal nevalid</value>
+  </data>
+  <data name="ltl_ErroreData" xml:space="preserve">
+    <value>Dată nevalidă</value>
+  </data>
+  <data name="ltl_ErroreDataOra" xml:space="preserve">
+    <value>Dată şi oră nevalide</value>
+  </data>
+  <data name="ltl_ErroreDatiInseriti" xml:space="preserve">
+    <value>Eroare date introduse</value>
+  </data>
+  <data name="ltl_ErroreEmail" xml:space="preserve">
+    <value>Adresă de e-mail nevalidă</value>
+  </data>
+  <data name="ltl_ErroreFormatIntero" xml:space="preserve">
+    <value>Număr întreg nevalid</value>
+  </data>
+  <data name="ltl_ErroreFormatNumero" xml:space="preserve">
+    <value>Număr nevalid</value>
+  </data>
+  <data name="ltl_ErroreFormatProtocollo" xml:space="preserve">
+    <value>Număr de înregistrare nevalid</value>
+  </data>
+  <data name="ltl_ErroreFormatValuta" xml:space="preserve">
+    <value>Valută nevalidă</value>
+  </data>
+  <data name="ltl_ErroreImportiLiquidatiMaggiori" xml:space="preserve">
+    <value>Sumele plătite nu sunt depăşi valoarea totală a pro-formei</value>
+  </data>
+  <data name="ltl_ErroreNoCodiceFiscale" xml:space="preserve">
+    <value>Cod personal obligatoriu</value>
+  </data>
+  <data name="ltl_ErroreNoData" xml:space="preserve">
+    <value>Dată obligatorie</value>
+  </data>
+  <data name="ltl_ErroreNoDataCLO" xml:space="preserve">
+    <value>Trebuie să specifici datele de Sosire/Încheiere pentru CLO introdus.</value>
+  </data>
+  <data name="ltl_ErroreNoDataFornitoreEsterno" xml:space="preserve">
+    <value>Trebuie să specifici datele de Sosire/Încheiere pentru Furnizorul extern introdus.</value>
+  </data>
+  <data name="ltl_ErroreNoDataOperatore" xml:space="preserve">
+    <value>Trebuie să specifici datele de Sosire/Încheiere pentru Operatorii suplimentari.</value>
+  </data>
+  <data name="ltl_ErroreNoDotazione" xml:space="preserve">
+    <value>Dotare nespecificată</value>
+  </data>
+  <data name="ltl_ErroreNoFornitoreEsterno" xml:space="preserve">
+    <value>Trebuie să specifici Furnizorul extern introdus.</value>
+  </data>
+  <data name="ltl_ErroreNoMezzoCLO" xml:space="preserve">
+    <value>Trebuie să specifici mijlocul folosit de CLO.</value>
+  </data>
+  <data name="ltl_ErroreNoNumeroOperatori" xml:space="preserve">
+    <value>Trebuie să specifici numărul de  Operatori suplimentari.</value>
+  </data>
+  <data name="ltl_ErroreNoPartitaIva" xml:space="preserve">
+    <value>Cod fiscal obligatoriu</value>
+  </data>
+  <data name="ltl_ErroreNoTaragaModelloVeicolo" xml:space="preserve">
+    <value>Selectează modelul şi numărul de înmatriculare al</value>
+  </data>
+  <data name="ltl_ErrorePartitaIva" xml:space="preserve">
+    <value>Cod fiscal nevalid</value>
+  </data>
+  <data name="ltl_Esci" xml:space="preserve">
+    <value>Ieşi</value>
+  </data>
+  <data name="ltl_EsciEsteso" xml:space="preserve">
+    <value>Ieşi din aplicaţie</value>
+  </data>
+  <data name="ltl_Escludi" xml:space="preserve">
+    <value>Exclude</value>
+  </data>
+  <data name="ltl_EscludiDaIterLiquidativo" xml:space="preserve">
+    <value>Exclude din procesul de despăgubire</value>
+  </data>
+  <data name="ltl_EscludiRicVerbale" xml:space="preserve">
+    <value>Exclude cerere proces-verbal</value>
+  </data>
+  <data name="ltl_EsitoRicerca" xml:space="preserve">
+    <value>Rezultat căutare</value>
+  </data>
+  <data name="ltl_EsportaExcel" xml:space="preserve">
+    <value>Exportă în Excel</value>
+  </data>
+  <data name="ltl_EsportaInExcel" xml:space="preserve">
+    <value>Exportă în Excel</value>
+  </data>
+  <data name="ltl_Esterni" xml:space="preserve">
+    <value>Externi</value>
+  </data>
+  <data name="ltl_Evidenza" xml:space="preserve">
+    <value>Evidenţă</value>
+  </data>
+  <data name="ltl_ExSIC" xml:space="preserve">
+    <value>Fost SIC</value>
+  </data>
+  <data name="ltl_Fascicolo" xml:space="preserve">
+    <value>Dosar</value>
+  </data>
+  <data name="ltl_FascicoloDocumento" xml:space="preserve">
+    <value>Dosar document</value>
+  </data>
+  <data name="ltl_FatturaGestore" xml:space="preserve">
+    <value>Factură gestionar</value>
+  </data>
+  <data name="ltl_Fatturate" xml:space="preserve">
+    <value>Facturate</value>
+  </data>
+  <data name="ltl_Fatture" xml:space="preserve">
+    <value>Facturi</value>
+  </data>
+  <data name="ltl_Fax" xml:space="preserve">
+    <value>Fax</value>
+  </data>
+  <data name="ltl_Femmina" xml:space="preserve">
+    <value>Feminin</value>
+  </data>
+  <data name="ltl_FileCollegati" xml:space="preserve">
+    <value>Fişiere conectate</value>
+  </data>
+  <data name="ltl_Fine" xml:space="preserve">
+    <value>Sfârşit</value>
+  </data>
+  <data name="ltl_FirmataDa" xml:space="preserve">
+    <value>Semnat de</value>
+  </data>
+  <data name="ltl_Fisica" xml:space="preserve">
+    <value>Fizică</value>
+  </data>
+  <data name="ltl_FondoStradale" xml:space="preserve">
+    <value>Carosabil</value>
+  </data>
+  <data name="ltl_Fornitore" xml:space="preserve">
+    <value>Furnizor</value>
+  </data>
+  <data name="ltl_FornitoreEsterno" xml:space="preserve">
+    <value>Furnizor extern</value>
+  </data>
+  <data name="ltl_Fornitori" xml:space="preserve">
+    <value>Furnizori</value>
+  </data>
+  <data name="ltl_FornitoriEsterni" xml:space="preserve">
+    <value>Furnizori externi</value>
+  </data>
+  <data name="ltl_Fotografia" xml:space="preserve">
+    <value>Fotografie</value>
+  </data>
+  <data name="ltl_FotoNonPermesse" xml:space="preserve">
+    <value>Efectuarea fotografiilor nu este permisă</value>
+  </data>
+  <data name="ltl_FotoNonPresenti" xml:space="preserve">
+    <value>Nu există fotografii</value>
+  </data>
+  <data name="ltl_GeneraPassword" xml:space="preserve">
+    <value>Generează parola</value>
+  </data>
+  <data name="ltl_GeneraPraticaDiInfrazione" xml:space="preserve">
+    <value>Generează dosar infracţiune</value>
+  </data>
+  <data name="ltl_GeneraProforme" xml:space="preserve">
+    <value>Generează pro-forme</value>
+  </data>
+  <data name="ltl_GeneraTrasparenza" xml:space="preserve">
+    <value>Generează transparenţă</value>
+  </data>
+  <data name="ltl_GestioneInfrazioni" xml:space="preserve">
+    <value>Gestiune infracţiuni</value>
+  </data>
+  <data name="ltl_GestioneSOFT" xml:space="preserve">
+    <value>Gestiune SOFT</value>
+  </data>
+  <data name="ltl_GestioneTariffario" xml:space="preserve">
+    <value>Gestiune listă de preţuri</value>
+  </data>
+  <data name="ltl_Gestore" xml:space="preserve">
+    <value>Gestionar</value>
+  </data>
+  <data name="ltl_Ghiacciato" xml:space="preserve">
+    <value>Cu gheaţă</value>
+  </data>
+  <data name="ltl_GiorniPagamento" xml:space="preserve">
+    <value>Zile plată</value>
+  </data>
+  <data name="ltl_GiorniScadenzaRichiesta" xml:space="preserve">
+    <value>Zile expirare cerere</value>
+  </data>
+  <data name="ltl_Giuridica" xml:space="preserve">
+    <value>Juridică</value>
+  </data>
+  <data name="ltl_GPSAttivo" xml:space="preserve">
+    <value>GPS activ</value>
+  </data>
+  <data name="ltl_Grandine" xml:space="preserve">
+    <value>Grindină</value>
+  </data>
+  <data name="ltl_GruppoAssicurativo" xml:space="preserve">
+    <value>Grup de asigurare</value>
+  </data>
+  <data name="ltl_GruppoAssicurazione" xml:space="preserve">
+    <value>Grup asigurare</value>
+  </data>
+  <data name="ltl_Help" xml:space="preserve">
+    <value>Ajutor</value>
+  </data>
+  <data name="ltl_IBAN" xml:space="preserve">
+    <value>IBAN</value>
+  </data>
+  <data name="ltl_ImportiLiquidati" xml:space="preserve">
+    <value>Sume plătite</value>
+  </data>
+  <data name="ltl_Importo" xml:space="preserve">
+    <value>Sumă</value>
+  </data>
+  <data name="ltl_ImportoConcordato" xml:space="preserve">
+    <value>Sumă convenită</value>
+  </data>
+  <data name="ltl_ImportoLimite" xml:space="preserve">
+    <value>Sumă maximă</value>
+  </data>
+  <data name="ltl_ImportoLiquidato" xml:space="preserve">
+    <value>Sumă plătită</value>
+  </data>
+  <data name="ltl_ImportoMaturato" xml:space="preserve">
+    <value>Sumă acumulată</value>
+  </data>
+  <data name="ltl_ImportoPrevisto" xml:space="preserve">
+    <value>Sumă prevăzută</value>
+  </data>
+  <data name="ltl_ImportoRata" xml:space="preserve">
+    <value>Sumă rată</value>
+  </data>
+  <data name="ltl_ImportoTotale" xml:space="preserve">
+    <value>Sumă totală</value>
+  </data>
+  <data name="ltl_ImpostaDataSinistro" xml:space="preserve">
+    <value>Setează data accidentului</value>
+  </data>
+  <data name="ltl_Incidente" xml:space="preserve">
+    <value>Accident</value>
+  </data>
+  <data name="ltl_IncidenteNonRilevato" xml:space="preserve">
+    <value>Accident nedetectat</value>
+  </data>
+  <data name="ltl_Indietro" xml:space="preserve">
+    <value>Înapoi</value>
+  </data>
+  <data name="ltl_Indirizzo" xml:space="preserve">
+    <value>Adresă</value>
+  </data>
+  <data name="ltl_IndirizzoIncidente" xml:space="preserve">
+    <value>Adresă accident</value>
+  </data>
+  <data name="ltl_IndirizzoInternet" xml:space="preserve">
+    <value>Adresă internet nevalidă</value>
+  </data>
+  <data name="ltl_IndirizzoRecapito" xml:space="preserve">
+    <value>Adresă de livrare</value>
+  </data>
+  <data name="ltl_IndirizzoSA" xml:space="preserve">
+    <value>Largo Ferruccio Mengaroni, 25 - 00133 Roma</value>
+  </data>
+  <data name="ltl_Indirizzo_Legale" xml:space="preserve">
+    <value>Adresă sediu social</value>
+  </data>
+  <data name="ltl_Indirizzo_Residenza" xml:space="preserve">
+    <value>Adresă domiciliu</value>
+  </data>
+  <data name="ltl_InEvidenza" xml:space="preserve">
+    <value>În evidenţă</value>
+  </data>
+  <data name="ltl_Info" xml:space="preserve">
+    <value>Informaţii</value>
+  </data>
+  <data name="ltl_Info1" xml:space="preserve">
+    <value>Pentru a intra în sistem trebuie să introduci numele de utilizator şi parola.</value>
+  </data>
+  <data name="ltl_InfoAggiuntive" xml:space="preserve">
+    <value>Informaţii suplimentare</value>
+  </data>
+  <data name="ltl_InfoGenerali" xml:space="preserve">
+    <value>Informaţii generale</value>
+  </data>
+  <data name="ltl_InformazioniAggiuntiveSversamento" xml:space="preserve">
+    <value>Informaţii suplimentare despre deversare</value>
+  </data>
+  <data name="ltl_InfraGruppo" xml:space="preserve">
+    <value>Intra-grup</value>
+  </data>
+  <data name="ltl_Infrastruttura" xml:space="preserve">
+    <value>Infrastructură</value>
+  </data>
+  <data name="ltl_Inizio" xml:space="preserve">
+    <value>Început</value>
+  </data>
+  <data name="ltl_Innevato" xml:space="preserve">
+    <value>Cu zăpadă</value>
+  </data>
+  <data name="ltl_InserimentoNuovaPratica" xml:space="preserve">
+    <value>Introducere dosar nou</value>
+  </data>
+  <data name="ltl_InserisciPratica" xml:space="preserve">
+    <value>Introdu dosarul</value>
+  </data>
+  <data name="ltl_InserisciPraticaInIterLiq" xml:space="preserve">
+    <value>Introdu dosarul în Procesul de despăgubire</value>
+  </data>
+  <data name="ltl_InserisciProforma" xml:space="preserve">
+    <value>Introdu pro-forma</value>
+  </data>
+  <data name="ltl_InSosta" xml:space="preserve">
+    <value>Staţionat</value>
+  </data>
+  <data name="ltl_InterventiComplessi" xml:space="preserve">
+    <value>Intervenţii complexe</value>
+  </data>
+  <data name="ltl_Intervento" xml:space="preserve">
+    <value>Intervenţie</value>
+  </data>
+  <data name="ltl_InterventoComplesso" xml:space="preserve">
+    <value>Intervenţie complexă</value>
+  </data>
+  <data name="ltl_IntestatarioCC" xml:space="preserve">
+    <value>Titular CC</value>
+  </data>
+  <data name="ltl_IntestatarioPrinc" xml:space="preserve">
+    <value>Titular principal</value>
+  </data>
+  <data name="ltl_InviaNotifica" xml:space="preserve">
+    <value>Trimite notificarea</value>
+  </data>
+  <data name="ltl_InviaNotificaAllaCompagnia" xml:space="preserve">
+    <value>Trimite notificarea societăţii</value>
+  </data>
+  <data name="ltl_InviaProformaPec" xml:space="preserve">
+    <value>Trimite pro-forma prin PEC</value>
+  </data>
+  <data name="ltl_InviatoFax" xml:space="preserve">
+    <value>Fax trimis</value>
+  </data>
+  <data name="ltl_Invio" xml:space="preserve">
+    <value>Trimitere</value>
+  </data>
+  <data name="ltl_InvioMail" xml:space="preserve">
+    <value>Trimitere e-mail</value>
+  </data>
+  <data name="ltl_InvioMailRiep" xml:space="preserve">
+    <value>Trimitere e-mail de sinteză</value>
+  </data>
+  <data name="ltl_InvioMailTrasparenza" xml:space="preserve">
+    <value>Trimitere e-mail transparenţă</value>
+  </data>
+  <data name="ltl_Liquidato" xml:space="preserve">
+    <value>Plătit</value>
+  </data>
+  <data name="ltl_Liquidatore" xml:space="preserve">
+    <value>Plătitor</value>
+  </data>
+  <data name="ltl_Liquidatori" xml:space="preserve">
+    <value>Plătitori</value>
+  </data>
+  <data name="ltl_LiquidatoriAssociati" xml:space="preserve">
+    <value>Plătitori asociaţi</value>
+  </data>
+  <data name="ltl_ListaDeiVerbali" xml:space="preserve">
+    <value>Lista proceselor-verbale</value>
+  </data>
+  <data name="ltl_ListaPraticheRegolizzare" xml:space="preserve">
+    <value>Lista dosarelor de regularizat</value>
+  </data>
+  <data name="ltl_ListaPraticheSospese" xml:space="preserve">
+    <value>Lista dosarelor suspendate</value>
+  </data>
+  <data name="ltl_Localizzazione" xml:space="preserve">
+    <value>Localizare</value>
+  </data>
+  <data name="ltl_LocalizzazioneIncidente" xml:space="preserve">
+    <value>Localizare accident</value>
+  </data>
+  <data name="ltl_Logo" xml:space="preserve">
+    <value>Siglă</value>
+  </data>
+  <data name="ltl_Mag30kg" xml:space="preserve">
+    <value>Dacă depăşeşte 30 Kg completează Fir.</value>
+  </data>
+  <data name="ltl_Mappa" xml:space="preserve">
+    <value>Hartă</value>
+  </data>
+  <data name="ltl_Marca" xml:space="preserve">
+    <value>Marcă</value>
+  </data>
+  <data name="ltl_MarcaModello" xml:space="preserve">
+    <value>Marcă&lt;br/&gt;Model</value>
+  </data>
+  <data name="ltl_MarcaVeicolo" xml:space="preserve">
+    <value>Marcă vehicul</value>
+  </data>
+  <data name="ltl_Mas30kgTot" xml:space="preserve">
+    <value>Maxim 30 Kg în total.</value>
+  </data>
+  <data name="ltl_Maschio" xml:space="preserve">
+    <value>Masculin</value>
+  </data>
+  <data name="ltl_Materiali" xml:space="preserve">
+    <value>Materiale</value>
+  </data>
+  <data name="ltl_MatricolaDotazione" xml:space="preserve">
+    <value>Număr de serie dotare</value>
+  </data>
+  <data name="ltl_Messaggi" xml:space="preserve">
+    <value>Mesaje</value>
+  </data>
+  <data name="ltl_Meteo" xml:space="preserve">
+    <value>Meteo</value>
+  </data>
+  <data name="ltl_Mezzo" xml:space="preserve">
+    <value>Mijloc</value>
+  </data>
+  <data name="ltl_Modello" xml:space="preserve">
+    <value>Model</value>
+  </data>
+  <data name="ltl_ModelloVeicolo" xml:space="preserve">
+    <value>Model vehicul</value>
+  </data>
+  <data name="ltl_Modifica" xml:space="preserve">
+    <value>Modifică</value>
+  </data>
+  <data name="ltl_ModificaElemento" xml:space="preserve">
+    <value>Modifică acest element</value>
+  </data>
+  <data name="ltl_ModuloFirmatoSulPosto" xml:space="preserve">
+    <value>Formular semnat la faţa locului</value>
+  </data>
+  <data name="ltl_ModuloNonPresente" xml:space="preserve">
+    <value>Formularul nu există</value>
+  </data>
+  <data name="ltl_ModuloSA" xml:space="preserve">
+    <value>Formular SA</value>
+  </data>
+  <data name="ltl_Mostrate" xml:space="preserve">
+    <value>Arătaţi</value>
+  </data>
+  <data name="ltl_MotivoSospensione" xml:space="preserve">
+    <value>Motivul suspendării</value>
+  </data>
+  <data name="ltl_MsgGeneraProforme" xml:space="preserve">
+    <value>Apăsând tasta ""Generează pro-forme"" va începe procesul de generare a pro-formelor.</value>
+  </data>
+  <data name="ltl_N" xml:space="preserve">
+    <value>Nr.</value>
+  </data>
+  <data name="ltl_NaNContatti" xml:space="preserve">
+    <value>Niciun contact</value>
+  </data>
+  <data name="ltl_NascondiVerbaleIntegrale" xml:space="preserve">
+    <value>Ascunde procesul-verbal integral pentru societate</value>
+  </data>
+  <data name="ltl_Natura" xml:space="preserve">
+    <value>Natura</value>
+  </data>
+  <data name="ltl_NavigaTraPagine" xml:space="preserve">
+    <value>Comută între pagini</value>
+  </data>
+  <data name="ltl_Nebbia" xml:space="preserve">
+    <value>Ceaţă</value>
+  </data>
+  <data name="ltl_NessunComandoSel" xml:space="preserve">
+    <value>Nicio comandă selectată</value>
+  </data>
+  <data name="ltl_NessunVerbaleDaVerificare" xml:space="preserve">
+    <value>Niciun proces-verbal de verificat.</value>
+  </data>
+  <data name="ltl_Neve" xml:space="preserve">
+    <value>Zăpadă</value>
+  </data>
+  <data name="ltl_NewContatto" xml:space="preserve">
+    <value>Adaugă contact nou</value>
+  </data>
+  <data name="ltl_No" xml:space="preserve">
+    <value>Nu</value>
+  </data>
+  <data name="ltl_NoAcconti" xml:space="preserve">
+    <value>Nu există avansuri</value>
+  </data>
+  <data name="ltl_NoData" xml:space="preserve">
+    <value>Nu există date disponibile</value>
+  </data>
+  <data name="ltl_Nome" xml:space="preserve">
+    <value>Prenume</value>
+  </data>
+  <data name="ltl_nomeUtente" xml:space="preserve">
+    <value>Nume utilizator</value>
+  </data>
+  <data name="ltl_Nominativo" xml:space="preserve">
+    <value>Nume</value>
+  </data>
+  <data name="ltl_NonOperativo" xml:space="preserve">
+    <value>Neoperaţional</value>
+  </data>
+  <data name="ltl_NonPericolosi" xml:space="preserve">
+    <value>Nepericuloase</value>
+  </data>
+  <data name="ltl_Nota" xml:space="preserve">
+    <value>Notă</value>
+  </data>
+  <data name="ltl_Note" xml:space="preserve">
+    <value>Note</value>
+  </data>
+  <data name="ltl_NoteEnteGestore" xml:space="preserve">
+    <value>Note pentru societatea de gestionare</value>
+  </data>
+  <data name="ltl_NoteEsclusioneDaIter" xml:space="preserve">
+    <value>Note excludere din procesul de despăgubire</value>
+  </data>
+  <data name="ltl_NotePerSalaOperativa" xml:space="preserve">
+    <value>Note pentru sala operaţională</value>
+  </data>
+  <data name="ltl_NoteSalaOperativa" xml:space="preserve">
+    <value>Note sală operaţională</value>
+  </data>
+  <data name="ltl_NotificaPerTe" xml:space="preserve">
+    <value>O notificare pentru tine</value>
+  </data>
+  <data name="ltl_NotificaProtocolloSversamento" xml:space="preserve">
+    <value>Notificare nr. de înregistrare deversare</value>
+  </data>
+  <data name="ltl_NotificaProtocolloTrasparenza" xml:space="preserve">
+    <value>Notificare nr. de înregistrare transparenţă</value>
+  </data>
+  <data name="ltl_NoTratteAutostrada" xml:space="preserve">
+    <value>Nu există tronsoane pentru această autostradă</value>
+  </data>
+  <data name="ltl_Npolizza" xml:space="preserve">
+    <value>Nr. poliţă</value>
+  </data>
+  <data name="ltl_Nsinistro" xml:space="preserve">
+    <value>Nr. accident</value>
+  </data>
+  <data name="ltl_Num" xml:space="preserve">
+    <value>Nr.</value>
+  </data>
+  <data name="ltl_Numero" xml:space="preserve">
+    <value>Număr</value>
+  </data>
+  <data name="ltl_NumeroAutostrada" xml:space="preserve">
+    <value>Număr autostradă</value>
+  </data>
+  <data name="ltl_NumeroFattura" xml:space="preserve">
+    <value>Număr factură</value>
+  </data>
+  <data name="ltl_NumeroPratica" xml:space="preserve">
+    <value>Număr dosar</value>
+  </data>
+  <data name="ltl_NumeroProforma" xml:space="preserve">
+    <value>Număr pro-formă</value>
+  </data>
+  <data name="ltl_NumeroSerialeGPS" xml:space="preserve">
+    <value>Număr de serie GPS</value>
+  </data>
+  <data name="ltl_NumeroSinistro" xml:space="preserve">
+    <value>Număr accident</value>
+  </data>
+  <data name="ltl_NumIscrizioneAlbo" xml:space="preserve">
+    <value>Nr. înregistrare registru</value>
+  </data>
+  <data name="ltl_NumIscrizioneCameraCommercio" xml:space="preserve">
+    <value>Nr. înregistrare camera de comerţ</value>
+  </data>
+  <data name="ltl_NumIscrizioneRea" xml:space="preserve">
+    <value>Nr înregistrare Rea</value>
+  </data>
+  <data name="ltl_NumPolizza" xml:space="preserve">
+    <value>Nr. poliţă</value>
+  </data>
+  <data name="ltl_Nuova" xml:space="preserve">
+    <value>Nouă</value>
+  </data>
+  <data name="ltl_NuovaDelega" xml:space="preserve">
+    <value>Împuternicire nouă</value>
+  </data>
+  <data name="ltl_NuovaNota" xml:space="preserve">
+    <value>Notă nouă</value>
+  </data>
+  <data name="ltl_NuovoAllegato" xml:space="preserve">
+    <value>Anexă nouă</value>
+  </data>
+  <data name="ltl_NuovoDocumento" xml:space="preserve">
+    <value>Document nou</value>
+  </data>
+  <data name="ltl_Ok" xml:space="preserve">
+    <value>Ok</value>
+  </data>
+  <data name="ltl_OpCentrale" xml:space="preserve">
+    <value>Op. central</value>
+  </data>
+  <data name="ltl_OperatoreInt" xml:space="preserve">
+    <value>Operator int.</value>
+  </data>
+  <data name="ltl_Opzioni" xml:space="preserve">
+    <value>Opţiuni</value>
+  </data>
+  <data name="ltl_Orario" xml:space="preserve">
+    <value>Oră</value>
+  </data>
+  <data name="ltl_OrarioArrivo" xml:space="preserve">
+    <value>Oră sosire</value>
+  </data>
+  <data name="ltl_OrarioInvio" xml:space="preserve">
+    <value>Oră trimitere</value>
+  </data>
+  <data name="ltl_OrariOperatoriAggiuntivi" xml:space="preserve">
+    <value>Ore operatori suplimentari</value>
+  </data>
+  <data name="ltl_Ordine" xml:space="preserve">
+    <value>Ordine</value>
+  </data>
+  <data name="ltl_OrdineChiamata" xml:space="preserve">
+    <value>Ordine de apelare</value>
+  </data>
+  <data name="ltl_PartitaIva" xml:space="preserve">
+    <value>Cod fiscal</value>
+  </data>
+  <data name="ltl_Password" xml:space="preserve">
+    <value>Parolă</value>
+  </data>
+  <data name="ltl_PasswordNonCoincide" xml:space="preserve">
+    <value>Parola de confirmare nu coincide</value>
+  </data>
+  <data name="ltl_Pec" xml:space="preserve">
+    <value>Pec</value>
+  </data>
+  <data name="ltl_Penale" xml:space="preserve">
+    <value>Penal</value>
+  </data>
+  <data name="ltl_PercorsoDocumento" xml:space="preserve">
+    <value>Demers document</value>
+  </data>
+  <data name="ltl_PercRC" xml:space="preserve">
+    <value>% R. C.</value>
+  </data>
+  <data name="ltl_Pericolosi" xml:space="preserve">
+    <value>Periculoase</value>
+  </data>
+  <data name="ltl_Pericoloso" xml:space="preserve">
+    <value>Periculos</value>
+  </data>
+  <data name="ltl_PerOgniListaMostrati" xml:space="preserve">
+    <value>Pentru fiecare listă se vor afişa numai primele 200 de înregistrări</value>
+  </data>
+  <data name="ltl_PerUnImporto" xml:space="preserve">
+    <value>în valoare de €</value>
+  </data>
+  <data name="ltl_Pioggia" xml:space="preserve">
+    <value>Ploaie</value>
+  </data>
+  <data name="ltl_Polizza" xml:space="preserve">
+    <value>Poliţă</value>
+  </data>
+  <data name="ltl_Pratica" xml:space="preserve">
+    <value>Dosar</value>
+  </data>
+  <data name="ltl_Pratiche" xml:space="preserve">
+    <value>Dosare</value>
+  </data>
+  <data name="ltl_Predefinito" xml:space="preserve">
+    <value>Predefinit</value>
+  </data>
+  <data name="ltl_PresaInCa" xml:space="preserve">
+    <value>Preluare dosar</value>
+  </data>
+  <data name="ltl_PrimaRata" xml:space="preserve">
+    <value>Prima rată</value>
+  </data>
+  <data name="ltl_Principale" xml:space="preserve">
+    <value>Principal</value>
+  </data>
+  <data name="ltl_ProbabileCAI" xml:space="preserve">
+    <value>CAA probabil</value>
+  </data>
+  <data name="ltl_ProceduraAvviataCorrettamente" xml:space="preserve">
+    <value>Procedura a fost demarată corect.</value>
+  </data>
+  <data name="ltl_Proforma" xml:space="preserve">
+    <value>Pro-formă</value>
+  </data>
+  <data name="ltl_Proforme" xml:space="preserve">
+    <value>Pro-forme</value>
+  </data>
+  <data name="ltl_ProformeConcoNonLiqui" xml:space="preserve">
+    <value>Afişează pro-formele cu sume convenite şi neplătite</value>
+  </data>
+  <data name="ltl_Protocollo" xml:space="preserve">
+    <value>Nr. de înregistrare</value>
+  </data>
+  <data name="ltl_Provincia" xml:space="preserve">
+    <value>Provincie</value>
+  </data>
+  <data name="ltl_ProvinciaNascita" xml:space="preserve">
+    <value>Provincia naşterii</value>
+  </data>
+  <data name="ltl_QtaFoto" xml:space="preserve">
+    <value>Nr. fotografii</value>
+  </data>
+  <data name="ltl_QtaVeicoli" xml:space="preserve">
+    <value>Nr. vehicule</value>
+  </data>
+  <data name="ltl_Ragione_Sociale" xml:space="preserve">
+    <value>Denumirea societăţii</value>
+  </data>
+  <data name="ltl_RangeDa" xml:space="preserve">
+    <value>Interval între</value>
+  </data>
+  <data name="ltl_RappreLegale" xml:space="preserve">
+    <value>Reprezentant legal</value>
+  </data>
+  <data name="ltl_Rate" xml:space="preserve">
+    <value>Rate</value>
+  </data>
+  <data name="ltl_Rateizzazioni" xml:space="preserve">
+    <value>Plăţi în rate</value>
+  </data>
+  <data name="ltl_Recapiti" xml:space="preserve">
+    <value>Adrese</value>
+  </data>
+  <data name="ltl_Referente" xml:space="preserve">
+    <value>Referent</value>
+  </data>
+  <data name="ltl_Regional" xml:space="preserve">
+    <value>Regional</value>
+  </data>
+  <data name="ltl_Regione" xml:space="preserve">
+    <value>Regiune</value>
+  </data>
+  <data name="ltl_RegioneCompetenza" xml:space="preserve">
+    <value>Regiune competenţă</value>
+  </data>
+  <data name="ltl_RegioneCompetenzaCONSAP" xml:space="preserve">
+    <value>Regiune competenţă CONSAP</value>
+  </data>
+  <data name="ltl_ReInviaPEC" xml:space="preserve">
+    <value>Trimite din nou PEC</value>
+  </data>
+  <data name="ltl_Residuo" xml:space="preserve">
+    <value>Rest</value>
+  </data>
+  <data name="ltl_RespCivile" xml:space="preserve">
+    <value>Răsp. civilă</value>
+  </data>
+  <data name="ltl_ResponsabilePresunto" xml:space="preserve">
+    <value>Responsabil presupus</value>
+  </data>
+  <data name="ltl_ResponsabilitaCivile" xml:space="preserve">
+    <value>Răspundere civilă</value>
+  </data>
+  <data name="ltl_Ricerca" xml:space="preserve">
+    <value>Căutare</value>
+  </data>
+  <data name="ltl_RicercaCentraleOperativa" xml:space="preserve">
+    <value>Căutare centrală operaţională</value>
+  </data>
+  <data name="ltl_RicercaPratica" xml:space="preserve">
+    <value>Căutare dosar</value>
+  </data>
+  <data name="ltl_RicercaProforme" xml:space="preserve">
+    <value>Căutare pro-forme</value>
+  </data>
+  <data name="ltl_RicercaRapportiDiServizio" xml:space="preserve">
+    <value>Căutare rapoarte de activitate</value>
+  </data>
+  <data name="ltl_Richiami" xml:space="preserve">
+    <value>Admonestări</value>
+  </data>
+  <data name="ltl_RichiediConfermaLettura" xml:space="preserve">
+    <value>Cere confirmarea de citire</value>
+  </data>
+  <data name="ltl_RichiestaModulo" xml:space="preserve">
+    <value>Cerere formular</value>
+  </data>
+  <data name="ltl_RichiestaRicostruzione" xml:space="preserve">
+    <value>Cerere reconstituire fapte</value>
+  </data>
+  <data name="ltl_RichiestaRicostruzioneFatti" xml:space="preserve">
+    <value>Cerere reconstituire fapte</value>
+  </data>
+  <data name="ltl_RichiestaVerbale" xml:space="preserve">
+    <value>Cerere proces-verbal</value>
+  </data>
+  <data name="ltl_Riferimento" xml:space="preserve">
+    <value>Referinţă</value>
+  </data>
+  <data name="ltl_Rifiuti" xml:space="preserve">
+    <value>Deşeuri</value>
+  </data>
+  <data name="ltl_RifNum" xml:space="preserve">
+    <value>Ref. nr.</value>
+  </data>
+  <data name="ltl_Rimuovi" xml:space="preserve">
+    <value>Elimină</value>
+  </data>
+  <data name="ltl_RimuoviCLO" xml:space="preserve">
+    <value>Elimină acest CLO</value>
+  </data>
+  <data name="ltl_RimuoviElemento" xml:space="preserve">
+    <value>Elimină acest element</value>
+  </data>
+  <data name="ltl_RimuoviQuestoVeicolo" xml:space="preserve">
+    <value>Elimină acest vehicul</value>
+  </data>
+  <data name="ltl_Rinnovo" xml:space="preserve">
+    <value>Reînnoire</value>
+  </data>
+  <data name="ltl_Risultati" xml:space="preserve">
+    <value>Rezultate</value>
+  </data>
+  <data name="ltl_Ruolo" xml:space="preserve">
+    <value>Funcţie</value>
+  </data>
+  <data name="ltl_Ruota90" xml:space="preserve">
+    <value>Roteşte 90° sens orar</value>
+  </data>
+  <data name="ltl_Ruota90Anti" xml:space="preserve">
+    <value>Roteşte 90° sens antiorar</value>
+  </data>
+  <data name="ltl_Salva" xml:space="preserve">
+    <value>Salvează</value>
+  </data>
+  <data name="ltl_SalvaElemento" xml:space="preserve">
+    <value>Salvează acest element</value>
+  </data>
+  <data name="ltl_Salvataggio" xml:space="preserve">
+    <value>Salvare</value>
+  </data>
+  <data name="ltl_ScadenzaConvenzione" xml:space="preserve">
+    <value>Expirare convenţie</value>
+  </data>
+  <data name="ltl_ScadenzaIscrizioneAlbo" xml:space="preserve">
+    <value>Dată expirare înscriere registru</value>
+  </data>
+  <data name="ltl_Scarico" xml:space="preserve">
+    <value>Descărcare</value>
+  </data>
+  <data name="ltl_ScatolaNera" xml:space="preserve">
+    <value>Cutie neagră</value>
+  </data>
+  <data name="ltl_ScattateFotoSversamento" xml:space="preserve">
+    <value>Fotografii făcute deversării</value>
+  </data>
+  <data name="ltl_Sede" xml:space="preserve">
+    <value>Sediu</value>
+  </data>
+  <data name="ltl_Sedi" xml:space="preserve">
+    <value>Sedii</value>
+  </data>
+  <data name="ltl_SelezionaComando" xml:space="preserve">
+    <value>Selectează comanda</value>
+  </data>
+  <data name="ltl_Selezionati" xml:space="preserve">
+    <value>Selectate</value>
+  </data>
+  <data name="ltl_SelezioneDestinatario" xml:space="preserve">
+    <value>Selectare destinatar</value>
+  </data>
+  <data name="ltl_SelezioneObbligatoria" xml:space="preserve">
+    <value>Selectare obligatorie</value>
+  </data>
+  <data name="ltl_SenzaVeicoli" xml:space="preserve">
+    <value>Fără vehicule</value>
+  </data>
+  <data name="ltl_ServiziAttiAggiuntivi" xml:space="preserve">
+    <value>Servicii şi acte suplimentare</value>
+  </data>
+  <data name="ltl_Servizio" xml:space="preserve">
+    <value>Serviciu</value>
+  </data>
+  <data name="ltl_Sesso" xml:space="preserve">
+    <value>Sex</value>
+  </data>
+  <data name="ltl_Si" xml:space="preserve">
+    <value>Da</value>
+  </data>
+  <data name="ltl_SIC" xml:space="preserve">
+    <value>SIC</value>
+  </data>
+  <data name="ltl_SiglaAssicurazione" xml:space="preserve">
+    <value>Asig.</value>
+  </data>
+  <data name="ltl_SiglaDocumento" xml:space="preserve">
+    <value>Doc.</value>
+  </data>
+  <data name="ltl_Sinistro" xml:space="preserve">
+    <value>Accident</value>
+  </data>
+  <data name="ltl_SMSAPP" xml:space="preserve">
+    <value>SMSAPP</value>
+  </data>
+  <data name="ltl_Sole" xml:space="preserve">
+    <value>Soare</value>
+  </data>
+  <data name="ltl_Sosp" xml:space="preserve">
+    <value>Susp.</value>
+  </data>
+  <data name="ltl_SpecIndAlternativo" xml:space="preserve">
+    <value>Specifică o adresă de livrare alternativă</value>
+  </data>
+  <data name="ltl_SpuntaSeFirmate" xml:space="preserve">
+    <value>Bifează NUMAI dacă sunt semnate şi datate</value>
+  </data>
+  <data name="ltl_SpuntaSottiscrizione" xml:space="preserve">
+    <value>Bifează în caz de semnare</value>
+  </data>
+  <data name="ltl_Stampa" xml:space="preserve">
+    <value>Imprimă</value>
+  </data>
+  <data name="ltl_StampaFattura" xml:space="preserve">
+    <value>Imprimă factura</value>
+  </data>
+  <data name="ltl_StampaModulo" xml:space="preserve">
+    <value>Imprimă formularul</value>
+  </data>
+  <data name="ltl_StampaProforme" xml:space="preserve">
+    <value>Imprimă pro-forme</value>
+  </data>
+  <data name="ltl_StampaRiepilogo" xml:space="preserve">
+    <value>Imprimă rezumatul</value>
+  </data>
+  <data name="ltl_StampaStima" xml:space="preserve">
+    <value>Imprimă estimarea</value>
+  </data>
+  <data name="ltl_Stato" xml:space="preserve">
+    <value>Situaţie</value>
+  </data>
+  <data name="ltl_StatoAmministrativo" xml:space="preserve">
+    <value>Situaţie administrativă</value>
+  </data>
+  <data name="ltl_StatoPratica" xml:space="preserve">
+    <value>Situaţie dosar</value>
+  </data>
+  <data name="ltl_StatoPredefinito" xml:space="preserve">
+    <value>Situaţie predefinită</value>
+  </data>
+  <data name="ltl_StepDa" xml:space="preserve">
+    <value>Step de la</value>
+  </data>
+  <data name="ltl_Str" xml:space="preserve">
+    <value>Str.</value>
+  </data>
+  <data name="ltl_Strada" xml:space="preserve">
+    <value>Strada</value>
+  </data>
+  <data name="ltl_Strade" xml:space="preserve">
+    <value>Străzi</value>
+  </data>
+  <data name="ltl_su" xml:space="preserve">
+    <value>sus</value>
+  </data>
+  <data name="ltl_SuperPartes" xml:space="preserve">
+    <value>Super Partes</value>
+  </data>
+  <data name="ltl_Supporto" xml:space="preserve">
+    <value>Suport</value>
+  </data>
+  <data name="ltl_Tablet" xml:space="preserve">
+    <value>Tabletă</value>
+  </data>
+  <data name="ltl_Targa" xml:space="preserve">
+    <value>Număr de înmatriculare</value>
+  </data>
+  <data name="ltl_TargaTelaio" xml:space="preserve">
+    <value>Număr de înmatriculare&lt;br/&gt;Serie şasiu</value>
+  </data>
+  <data name="ltl_Tariffa" xml:space="preserve">
+    <value>Preţ</value>
+  </data>
+  <data name="ltl_Tariffario" xml:space="preserve">
+    <value>Listă de preţuri</value>
+  </data>
+  <data name="ltl_Telaio" xml:space="preserve">
+    <value>Serie şasiu</value>
+  </data>
+  <data name="ltl_Telefono" xml:space="preserve">
+    <value>Telefon</value>
+  </data>
+  <data name="ltl_Termine" xml:space="preserve">
+    <value>Termen</value>
+  </data>
+  <data name="ltl_TestoNota" xml:space="preserve">
+    <value>Text notă</value>
+  </data>
+  <data name="ltl_Tipo" xml:space="preserve">
+    <value>Tip</value>
+  </data>
+  <data name="ltl_TipoContatto" xml:space="preserve">
+    <value>Tip contact</value>
+  </data>
+  <data name="ltl_TipoContratto" xml:space="preserve">
+    <value>Tip contract</value>
+  </data>
+  <data name="ltl_TipoCorpo" xml:space="preserve">
+    <value>Tip organ</value>
+  </data>
+  <data name="ltl_TipoGenerico" xml:space="preserve">
+    <value>Tip generic</value>
+  </data>
+  <data name="ltl_TipoIncidente" xml:space="preserve">
+    <value>Tip accident</value>
+  </data>
+  <data name="ltl_TipoIntervento" xml:space="preserve">
+    <value>Tip intervenţie</value>
+  </data>
+  <data name="ltl_Tipologia" xml:space="preserve">
+    <value>Tipologie</value>
+  </data>
+  <data name="ltl_TipoMateriale" xml:space="preserve">
+    <value>Tip material</value>
+  </data>
+  <data name="ltl_TipoMezzo" xml:space="preserve">
+    <value>Tip mijloc</value>
+  </data>
+  <data name="ltl_TipoPagamento" xml:space="preserve">
+    <value>Tip plată</value>
+  </data>
+  <data name="ltl_TipoPersona" xml:space="preserve">
+    <value>Tip persoană</value>
+  </data>
+  <data name="ltl_TipoRifiuto" xml:space="preserve">
+    <value>Tip deşeu</value>
+  </data>
+  <data name="ltl_TipoStrada" xml:space="preserve">
+    <value>Tip stradă</value>
+  </data>
+  <data name="ltl_TipoTariffario" xml:space="preserve">
+    <value>Tip listă de preţuri</value>
+  </data>
+  <data name="ltl_Tipo_Agenzia" xml:space="preserve">
+    <value>Tip agenţie</value>
+  </data>
+  <data name="ltl_Titolo" xml:space="preserve">
+    <value>Titlu</value>
+  </data>
+  <data name="ltl_TogliSospensione" xml:space="preserve">
+    <value>Elimină suspendarea</value>
+  </data>
+  <data name="ltl_Toponimo" xml:space="preserve">
+    <value>Toponim</value>
+  </data>
+  <data name="ltl_TornaAlleListe" xml:space="preserve">
+    <value>Înapoi la listele generale...</value>
+  </data>
+  <data name="ltl_Totale" xml:space="preserve">
+    <value>Total</value>
+  </data>
+  <data name="ltl_TotaleImportiLiquidati" xml:space="preserve">
+    <value>Total sume plătite</value>
+  </data>
+  <data name="ltl_TotaleImportiNonLiquidati" xml:space="preserve">
+    <value>Total sume neplătite</value>
+  </data>
+  <data name="ltl_TotaleImportiProforma" xml:space="preserve">
+    <value>Total sume pro-formă</value>
+  </data>
+  <data name="ltl_TotaleLiquidato" xml:space="preserve">
+    <value>Total plătit</value>
+  </data>
+  <data name="ltl_TotaleNonLiquidato" xml:space="preserve">
+    <value>Total neplătit</value>
+  </data>
+  <data name="ltl_TotaleProforma" xml:space="preserve">
+    <value>Total pro-formă</value>
+  </data>
+  <data name="ltl_Trasparenza" xml:space="preserve">
+    <value>Transparenţă</value>
+  </data>
+  <data name="ltl_Tratta" xml:space="preserve">
+    <value>Tronson</value>
+  </data>
+  <data name="ltl_Tratte" xml:space="preserve">
+    <value>Tronsoane</value>
+  </data>
+  <data name="ltl_TratteAssociate" xml:space="preserve">
+    <value>Tronsoane asociate</value>
+  </data>
+  <data name="ltl_Trovata" xml:space="preserve">
+    <value>Găsită</value>
+  </data>
+  <data name="ltl_Trovate" xml:space="preserve">
+    <value>Găsite</value>
+  </data>
+  <data name="ltl_Tutti" xml:space="preserve">
+    <value>Toate</value>
+  </data>
+  <data name="ltl_Ultima" xml:space="preserve">
+    <value>Ultima</value>
+  </data>
+  <data name="ltl_UltimaRata" xml:space="preserve">
+    <value>Ultima rată</value>
+  </data>
+  <data name="ltl_UniqueId" xml:space="preserve">
+    <value>Unique Id</value>
+  </data>
+  <data name="ltl_UsaSOFTInTest" xml:space="preserve">
+    <value>Foloseşte SOFT în test</value>
+  </data>
+  <data name="ltl_Uscita" xml:space="preserve">
+    <value>Ieşire</value>
+  </data>
+  <data name="ltl_UtenteAbilitato" xml:space="preserve">
+    <value>Utilizator autorizat</value>
+  </data>
+  <data name="ltl_UtenteIncaricato" xml:space="preserve">
+    <value>Utilizator împuternicit</value>
+  </data>
+  <data name="ltl_VaiAllaPraticaDiTrasparenza" xml:space="preserve">
+    <value>Mergi la dosarul de transparenţă</value>
+  </data>
+  <data name="ltl_VaiAllaPraticaSversamento" xml:space="preserve">
+    <value>Mergi la dosarul deversare</value>
+  </data>
+  <data name="ltl_VaiIterLiquidativo" xml:space="preserve">
+    <value>Mergi la procesul de despăgubire</value>
+  </data>
+  <data name="ltl_Valore" xml:space="preserve">
+    <value>Valoare</value>
+  </data>
+  <data name="ltl_ValoreMinimo" xml:space="preserve">
+    <value>Valoare minimă</value>
+  </data>
+  <data name="ltl_Valori" xml:space="preserve">
+    <value>Valori</value>
+  </data>
+  <data name="ltl_Veicoli" xml:space="preserve">
+    <value>Vehicule</value>
+  </data>
+  <data name="ltl_VeicoliCoinvolti" xml:space="preserve">
+    <value>Vehicule implicate</value>
+  </data>
+  <data name="ltl_Veicolo" xml:space="preserve">
+    <value>Vehicul</value>
+  </data>
+  <data name="ltl_VeicoloIgnoto" xml:space="preserve">
+    <value>Vehicul necunoscut</value>
+  </data>
+  <data name="ltl_VeicoloNonPresenti" xml:space="preserve">
+    <value>Nu există vehicule consultaţi Forţele de ordine</value>
+  </data>
+  <data name="ltl_VenditoreCollegato" xml:space="preserve">
+    <value>Vânzător conectat</value>
+  </data>
+  <data name="ltl_Verbale" xml:space="preserve">
+    <value>Proces-verbal</value>
+  </data>
+  <data name="ltl_VerbaleIntegrale" xml:space="preserve">
+    <value>Proces-verbal integral</value>
+  </data>
+  <data name="ltl_VerbaleLetto" xml:space="preserve">
+    <value>Proces-verbal deja citit</value>
+  </data>
+  <data name="ltl_VerbaliDaVerificare" xml:space="preserve">
+    <value>Procese-verbale de verificat</value>
+  </data>
+  <data name="ltl_Verbalizzante" xml:space="preserve">
+    <value>Care verbalizează</value>
+  </data>
+  <data name="ltl_VerificaPratica" xml:space="preserve">
+    <value>Verifică dosarul</value>
+  </data>
+  <data name="ltl_VerificaVerbali" xml:space="preserve">
+    <value>Verifică procesele-verbale</value>
+  </data>
+  <data name="ltl_VisibileDaClo" xml:space="preserve">
+    <value>Vizibil din CLO</value>
+  </data>
+  <data name="ltr_MezzoIntervento" xml:space="preserve">
+    <value>Mijloc de intervenţie</value>
+  </data>
+  <data name="ltr_NoteSalaOperativa" xml:space="preserve">
+    <value>Note sală operaţională</value>
+  </data>
+</root>

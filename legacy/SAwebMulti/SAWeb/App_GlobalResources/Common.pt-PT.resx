@@ -1,0 +1,2181 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ltl_A" xml:space="preserve">
+    <value>a</value>
+  </data>
+  <data name="ltl_AbilitaSOFT" xml:space="preserve">
+    <value>Permitir a gestão SOFT</value>
+  </data>
+  <data name="ltl_Abilitato" xml:space="preserve">
+    <value>Habilitado</value>
+  </data>
+  <data name="ltl_Accedi" xml:space="preserve">
+    <value>Acede</value>
+  </data>
+  <data name="ltl_Accessori" xml:space="preserve">
+    <value>Acessórios</value>
+  </data>
+  <data name="ltl_AccontiResidui" xml:space="preserve">
+    <value>Adiantamentos / Resíduos </value>
+  </data>
+  <data name="ltl_AcquisizioneFoto" xml:space="preserve">
+    <value>Captura Foto</value>
+  </data>
+  <data name="ltl_AcquisizioneModulo" xml:space="preserve">
+    <value>Captura Formulário</value>
+  </data>
+  <data name="ltl_AcquisizioneRicostruzione" xml:space="preserve">
+    <value>Captura Reconstrução dos Factos</value>
+  </data>
+  <data name="ltl_AcquisizioneRicostruzioneFatti" xml:space="preserve">
+    <value>Aquisição reconstrução dos factos</value>
+  </data>
+  <data name="ltl_AddAccontoResiduo" xml:space="preserve">
+    <value>junta anticipaçao/residuo</value>
+  </data>
+  <data name="ltl_AddAllegato" xml:space="preserve">
+    <value>junta anexo</value>
+  </data>
+  <data name="ltl_AddCentroLiquidazione" xml:space="preserve">
+    <value>Adicionar novo centro liquidatário</value>
+  </data>
+  <data name="ltl_AddDelega" xml:space="preserve">
+    <value>junta procuraçao</value>
+  </data>
+  <data name="ltl_AddDocumento" xml:space="preserve">
+    <value>Adicionar documento</value>
+  </data>
+  <data name="ltl_AddDotazione" xml:space="preserve">
+    <value>junta dotaçao</value>
+  </data>
+  <data name="ltl_AddLiquidatore" xml:space="preserve">
+    <value>Adicionar novo liquidatário</value>
+  </data>
+  <data name="ltl_AddNota" xml:space="preserve">
+    <value>Adicionar nota</value>
+  </data>
+  <data name="ltl_AddNotaaNoteInterne" xml:space="preserve">
+    <value>Adicionar a nota às notas internas</value>
+  </data>
+  <data name="ltl_AddNuovaTratta" xml:space="preserve">
+    <value>junta nova ???</value>
+  </data>
+  <data name="ltl_AddPagamento" xml:space="preserve">
+    <value>Adicionar Pagamento</value>
+  </data>
+  <data name="ltl_AddRegione" xml:space="preserve">
+    <value>Adicionar Distrito</value>
+  </data>
+  <data name="ltl_AddRichiamo" xml:space="preserve">
+    <value>Adicionar lembrete </value>
+  </data>
+  <data name="ltl_AddSede" xml:space="preserve">
+    <value>Adicionar sede</value>
+  </data>
+  <data name="ltl_AddTablet" xml:space="preserve">
+    <value>Junta tablet</value>
+  </data>
+  <data name="ltl_AddTariffarioAssicurazione" xml:space="preserve">
+    <value>Juntar o novo tarifario a seguradora</value>
+  </data>
+  <data name="ltl_AddTariffarioFornitore" xml:space="preserve">
+    <value>Associar novo tarifário ao fornecedor </value>
+  </data>
+  <data name="ltl_AddUtente" xml:space="preserve">
+    <value>Adicionar utilizador</value>
+  </data>
+  <data name="ltl_AddVeicolo" xml:space="preserve">
+    <value>junta veiculo</value>
+  </data>
+  <data name="ltl_Agenzie" xml:space="preserve">
+    <value>Agencias</value>
+  </data>
+  <data name="ltl_AggiornaLista" xml:space="preserve">
+    <value>Actualizar listagem</value>
+  </data>
+  <data name="ltl_AggiornaOgni10" xml:space="preserve">
+    <value>Actualiza a cada 10"</value>
+  </data>
+  <data name="ltl_AggiungiDotazione" xml:space="preserve">
+    <value>Adicionar equipamento</value>
+  </data>
+  <data name="ltl_AggiungiElemento" xml:space="preserve">
+    <value>junto novo elemento</value>
+  </data>
+  <data name="ltl_AggiungiLiquidatore" xml:space="preserve">
+    <value>Junta liquidadore</value>
+  </data>
+  <data name="ltl_AggiungiNuovo" xml:space="preserve">
+    <value>Adicionar novo</value>
+  </data>
+  <data name="ltl_AggiungiRateizzazione" xml:space="preserve">
+    <value>Adicionar prestações</value>
+  </data>
+  <data name="ltl_AggiungiRifiutoPericoloso" xml:space="preserve">
+    <value>Adiciona resíduo perigoso</value>
+  </data>
+  <data name="ltl_AggiungiVeicolo" xml:space="preserve">
+    <value>Adicionar veículo</value>
+  </data>
+  <data name="ltl_Al" xml:space="preserve">
+    <value>a</value>
+  </data>
+  <data name="ltl_AlKm" xml:space="preserve">
+    <value>Ao Km</value>
+  </data>
+  <data name="ltl_AllaData" xml:space="preserve">
+    <value>Na data </value>
+  </data>
+  <data name="ltl_AllegatiPraticaIterLiq" xml:space="preserve">
+    <value>Anexar processo e  nota de liquidação</value>
+  </data>
+  <data name="ltl_Allegato" xml:space="preserve">
+    <value>anexo</value>
+  </data>
+  <data name="ltl_AllineamentoRidInviato" xml:space="preserve">
+    <value>Allineamento Rid Inviato_pt2</value>
+  </data>
+  <data name="ltl_AltraDocumentazione" xml:space="preserve">
+    <value>outra documentaçao</value>
+  </data>
+  <data name="ltl_Amm" xml:space="preserve">
+    <value>Admin.</value>
+  </data>
+  <data name="ltl_Anno" xml:space="preserve">
+    <value>Ano</value>
+  </data>
+  <data name="ltl_AnnotazioniVarie" xml:space="preserve">
+    <value>notas varias</value>
+  </data>
+  <data name="ltl_Annulla" xml:space="preserve">
+    <value>cancela</value>
+  </data>
+  <data name="ltl_AnnullaAzione" xml:space="preserve">
+    <value>cancela acçao</value>
+  </data>
+  <data name="ltl_AnnullaPratica" xml:space="preserve">
+    <value>Cancelar dossier</value>
+  </data>
+  <data name="ltl_ApriMappa" xml:space="preserve">
+    <value>Abrir Mapa</value>
+  </data>
+  <data name="ltl_Arrivo" xml:space="preserve">
+    <value>Chegada</value>
+  </data>
+  <data name="ltl_Asciutto" xml:space="preserve">
+    <value>Seco</value>
+  </data>
+  <data name="ltl_Assente" xml:space="preserve">
+    <value>Ausente</value>
+  </data>
+  <data name="ltl_Assicurazione" xml:space="preserve">
+    <value>Seguro</value>
+  </data>
+  <data name="ltl_AssicurazioneDebitrice" xml:space="preserve">
+    <value>Seguradora devedora</value>
+  </data>
+  <data name="ltl_AssicurazioneLiquidatrice" xml:space="preserve">
+    <value>Seguradora liquidadora</value>
+  </data>
+  <data name="ltl_Assicurazioni" xml:space="preserve">
+    <value>Seguradoras</value>
+  </data>
+  <data name="ltl_Attivita" xml:space="preserve">
+    <value>Acções</value>
+  </data>
+  <data name="ltl_AutChiamante" xml:space="preserve">
+    <value>Autoridade demandante</value>
+  </data>
+  <data name="ltl_Autorita" xml:space="preserve">
+    <value>Autoridade</value>
+  </data>
+  <data name="ltl_Autostrada" xml:space="preserve">
+    <value>Autoestrada</value>
+  </data>
+  <data name="ltl_Autostradale" xml:space="preserve">
+    <value>Auto-estrada</value>
+  </data>
+  <data name="ltl_Avanti" xml:space="preserve">
+    <value>segue</value>
+  </data>
+  <data name="ltl_AvvisaQuandoEseguito" xml:space="preserve">
+    <value>Avisa quando executado</value>
+  </data>
+  <data name="ltl_Azioni" xml:space="preserve">
+    <value>Ações</value>
+  </data>
+  <data name="ltl_Bagnato" xml:space="preserve">
+    <value>Molhado</value>
+  </data>
+  <data name="ltl_Banca" xml:space="preserve">
+    <value>Banco</value>
+  </data>
+  <data name="ltl_BloccaPagamenti" xml:space="preserve">
+    <value>Bloquear os pagamentos para este dossier</value>
+  </data>
+  <data name="ltl_BloccoAperturaPratica" xml:space="preserve">
+    <value>Bloquear abertura de processo</value>
+  </data>
+  <data name="ltl_Bonifica" xml:space="preserve">
+    <value>ripristino</value>
+  </data>
+  <data name="ltl_BonusAutoattivazione" xml:space="preserve">
+    <value>Bonus autoativaçoes</value>
+  </data>
+  <data name="ltl_CampiRicerca" xml:space="preserve">
+    <value>Campos de pesquisa</value>
+  </data>
+  <data name="ltl_Cancella" xml:space="preserve">
+    <value>Anula</value>
+  </data>
+  <data name="ltl_Cap" xml:space="preserve">
+    <value>CP</value>
+  </data>
+  <data name="ltl_CapDesc" xml:space="preserve">
+    <value>Codigo correio</value>
+  </data>
+  <data name="ltl_Carica" xml:space="preserve">
+    <value>Cobrar</value>
+  </data>
+  <data name="ltl_Carico" xml:space="preserve">
+    <value>Carga</value>
+  </data>
+  <data name="ltl_CartaServiziAbilitata" xml:space="preserve">
+    <value>Carta serviços habilitada</value>
+  </data>
+  <data name="ltl_CartellaFtp" xml:space="preserve">
+    <value>Pasta FTP </value>
+  </data>
+  <data name="ltl_Cellulare" xml:space="preserve">
+    <value>telemovel</value>
+  </data>
+  <data name="ltl_CentraleComando" xml:space="preserve">
+    <value>central de comando</value>
+  </data>
+  <data name="ltl_CentriLiquidazione" xml:space="preserve">
+    <value>Centros de liquidação</value>
+  </data>
+  <data name="ltl_CentriLogisticiOperativi" xml:space="preserve">
+    <value>Centros Logísticos Operacionais</value>
+  </data>
+  <data name="ltl_CentroLiquidazione" xml:space="preserve">
+    <value>CentroLiquidações</value>
+  </data>
+  <data name="ltl_Cerca" xml:space="preserve">
+    <value>Pesquisa</value>
+  </data>
+  <data name="ltl_CercaEsistente" xml:space="preserve">
+    <value>Procura existente</value>
+  </data>
+  <data name="ltl_CercaTraCorpiCensiti" xml:space="preserve">
+    <value>procura entre os corpos cencidos</value>
+  </data>
+  <data name="ltl_CFIntestatarioCC" xml:space="preserve">
+    <value>NIF titular conta Bancaria</value>
+  </data>
+  <data name="ltl_Chiamante" xml:space="preserve">
+    <value>Contactante</value>
+  </data>
+  <data name="ltl_Chiamata" xml:space="preserve">
+    <value>Chamada</value>
+  </data>
+  <data name="ltl_Chilometro" xml:space="preserve">
+    <value>Quilómetro</value>
+  </data>
+  <data name="ltl_ChiudiPratica" xml:space="preserve">
+    <value>Fechar dossier</value>
+  </data>
+  <data name="ltl_Chiusura" xml:space="preserve">
+    <value>Fecho</value>
+  </data>
+  <data name="ltl_Cig" xml:space="preserve">
+    <value>CIG_pt2</value>
+  </data>
+  <data name="ltl_Circoscrizione" xml:space="preserve">
+    <value>Freg.</value>
+  </data>
+  <data name="ltl_CircoscrizioneL" xml:space="preserve">
+    <value>Freguesia</value>
+  </data>
+  <data name="ltl_Civico" xml:space="preserve">
+    <value>N° porta</value>
+  </data>
+  <data name="ltl_CivicoDesc" xml:space="preserve">
+    <value>Numero civico</value>
+  </data>
+  <data name="ltl_CLO" xml:space="preserve">
+    <value>C.L.O.</value>
+  </data>
+  <data name="ltl_CLOFornitori" xml:space="preserve">
+    <value>CLO/Fornecedores</value>
+  </data>
+  <data name="ltl_CLOPrincipale" xml:space="preserve">
+    <value>CLO principal</value>
+  </data>
+  <data name="ltl_Codice" xml:space="preserve">
+    <value>Código</value>
+  </data>
+  <data name="ltl_CodiceANIA" xml:space="preserve">
+    <value>Código APS</value>
+  </data>
+  <data name="ltl_CodiceFiscale" xml:space="preserve">
+    <value>Numero identificaçao Fiscal</value>
+  </data>
+  <data name="ltl_CodiceiAteco" xml:space="preserve">
+    <value>códigos ?????</value>
+  </data>
+  <data name="ltl_CodiceMateriale" xml:space="preserve">
+    <value>Código Material</value>
+  </data>
+  <data name="ltl_CodLiquidatore" xml:space="preserve">
+    <value>Codigo liquidatores</value>
+  </data>
+  <data name="ltl_Cognome" xml:space="preserve">
+    <value>Primero Nome</value>
+  </data>
+  <data name="ltl_Collegata" xml:space="preserve">
+    <value>Conectada</value>
+  </data>
+  <data name="ltl_Comandi" xml:space="preserve">
+    <value>Comandos</value>
+  </data>
+  <data name="ltl_Commerciale" xml:space="preserve">
+    <value>Comercial</value>
+  </data>
+  <data name="ltl_Commerciali" xml:space="preserve">
+    <value>Comerciais</value>
+  </data>
+  <data name="ltl_Compatibilita" xml:space="preserve">
+    <value>compatibilidade </value>
+  </data>
+  <data name="ltl_CompetenzaDal" xml:space="preserve">
+    <value>Competência de</value>
+  </data>
+  <data name="ltl_CompilatoreModulo" xml:space="preserve">
+    <value>Compilador Formulário</value>
+  </data>
+  <data name="ltl_Completa1VerificaPerIVerbaliSelezionati" xml:space="preserve">
+    <value>Completar 1a verificação para os processos selecionados</value>
+  </data>
+  <data name="ltl_Completa2VerificaPerIVerbaliSelezionati" xml:space="preserve">
+    <value>Completar 2a verificação para os processos seecionados</value>
+  </data>
+  <data name="ltl_Comune" xml:space="preserve">
+    <value>Município</value>
+  </data>
+  <data name="ltl_ComuneNascita" xml:space="preserve">
+    <value>Municipio de nascimento</value>
+  </data>
+  <data name="ltl_Con" xml:space="preserve">
+    <value>Com</value>
+  </data>
+  <data name="ltl_Conferma" xml:space="preserve">
+    <value>Confirmação</value>
+  </data>
+  <data name="ltl_ConfermaAnnulla" xml:space="preserve">
+    <value>Tem certeza que deseja cancelar? </value>
+  </data>
+  <data name="ltl_ConfermaChiusura" xml:space="preserve">
+    <value>Tem certeza que deseja fechar? </value>
+  </data>
+  <data name="ltl_ConfermaEliminaProforma" xml:space="preserve">
+    <value>Tem certeza  que deseja eliminar a pró-forma? </value>
+  </data>
+  <data name="ltl_ConfermaPassword" xml:space="preserve">
+    <value>Confirmar password</value>
+  </data>
+  <data name="ltl_ConfirmEliminazione" xml:space="preserve">
+    <value>Confirmar a eliminação?</value>
+  </data>
+  <data name="ltl_ConFornitoriEsterni" xml:space="preserve">
+    <value>Com fornecedores externos</value>
+  </data>
+  <data name="ltl_CONSIP" xml:space="preserve">
+    <value>CONSIP_pt2</value>
+  </data>
+  <data name="ltl_Contatti" xml:space="preserve">
+    <value>Contatos</value>
+  </data>
+  <data name="ltl_Contatto" xml:space="preserve">
+    <value>Contato</value>
+  </data>
+  <data name="ltl_ConVeicoli" xml:space="preserve">
+    <value>Com veículos</value>
+  </data>
+  <data name="ltl_CoordinateBancarie" xml:space="preserve">
+    <value>NIB</value>
+  </data>
+  <data name="ltl_CorpiIntervenuti" xml:space="preserve">
+    <value>Autoridades Envolvidas</value>
+  </data>
+  <data name="ltl_Corpo" xml:space="preserve">
+    <value>Autoridade</value>
+  </data>
+  <data name="ltl_CorpoIntervento" xml:space="preserve">
+    <value>xxx xxx</value>
+  </data>
+  <data name="ltl_CorpoPreLoco" xml:space="preserve">
+    <value>Autoridade presente no local</value>
+  </data>
+  <data name="ltl_CorpoVerInteg" xml:space="preserve">
+    <value>Autoridade Autuante</value>
+  </data>
+  <data name="ltl_CorrettamenteEffettuato" xml:space="preserve">
+    <value>Executado correctamente</value>
+  </data>
+  <data name="ltl_Costo" xml:space="preserve">
+    <value>Custo</value>
+  </data>
+  <data name="ltl_CostoPratica" xml:space="preserve">
+    <value>Custo da operação</value>
+  </data>
+  <data name="ltl_CreditoServizio" xml:space="preserve">
+    <value>Serviço de crédito </value>
+  </data>
+  <data name="ltl_CriteriDiRicerca" xml:space="preserve">
+    <value>Critérios de pesquisa</value>
+  </data>
+  <data name="ltl_Da" xml:space="preserve">
+    <value>De</value>
+  </data>
+  <data name="ltl_Dal" xml:space="preserve">
+    <value>de</value>
+  </data>
+  <data name="ltl_DalKm" xml:space="preserve">
+    <value>Desde o Km</value>
+  </data>
+  <data name="ltl_DallaData" xml:space="preserve">
+    <value>A partir da data </value>
+  </data>
+  <data name="ltl_Data" xml:space="preserve">
+    <value>Data</value>
+  </data>
+  <data name="ltl_Data1Sottoscrizione" xml:space="preserve">
+    <value>Data 1.ra assinatura</value>
+  </data>
+  <data name="ltl_DataAcquisizioneFoto" xml:space="preserve">
+    <value>Data aquisição foto</value>
+  </data>
+  <data name="ltl_DataAcquisizioneModulo" xml:space="preserve">
+    <value>Data aquisição módulo</value>
+  </data>
+  <data name="ltl_DataAcuisizioneVerbale" xml:space="preserve">
+    <value>Data aquisição Auto</value>
+  </data>
+  <data name="ltl_DataArr" xml:space="preserve">
+    <value>Data Cheg.</value>
+  </data>
+  <data name="ltl_DataAttestazioneServizio" xml:space="preserve">
+    <value>Data recepção declaração de serviço</value>
+  </data>
+  <data name="ltl_DataAttivazioneServizio" xml:space="preserve">
+    <value>Data pedido declaração de serviço</value>
+  </data>
+  <data name="ltl_DataAvvioSoft" xml:space="preserve">
+    <value>Data de inicio Soft</value>
+  </data>
+  <data name="ltl_DataCh" xml:space="preserve">
+    <value>Data Cham.</value>
+  </data>
+  <data name="ltl_DataChiusuraSinistro" xml:space="preserve">
+    <value>Data fecho do sinistro</value>
+  </data>
+  <data name="ltl_DataConvenzioneNonVal" xml:space="preserve">
+    <value>A data do termo do Protocolo não foi indicada</value>
+  </data>
+  <data name="ltl_DataDeccorenza" xml:space="preserve">
+    <value>data de inicio</value>
+  </data>
+  <data name="ltl_DataFattura" xml:space="preserve">
+    <value>Data Fatura</value>
+  </data>
+  <data name="ltl_DataFine" xml:space="preserve">
+    <value>Data de fim</value>
+  </data>
+  <data name="ltl_DataFineAttivita" xml:space="preserve">
+    <value>Data fim atividade</value>
+  </data>
+  <data name="ltl_DataInizio" xml:space="preserve">
+    <value>Data de inicio</value>
+  </data>
+  <data name="ltl_DataInizioAttivita" xml:space="preserve">
+    <value>Data início actividade</value>
+  </data>
+  <data name="ltl_DataInserimento" xml:space="preserve">
+    <value>Data de introdução</value>
+  </data>
+  <data name="ltl_DataLiquidazione" xml:space="preserve">
+    <value>Data de liquidação</value>
+  </data>
+  <data name="ltl_DataModulo" xml:space="preserve">
+    <value>Data formulario</value>
+  </data>
+  <data name="ltl_DataNascita" xml:space="preserve">
+    <value>Data nascimento</value>
+  </data>
+  <data name="ltl_DataPresaInCarico" xml:space="preserve">
+    <value>Dados tomados a cargo</value>
+  </data>
+  <data name="ltl_DataProforma" xml:space="preserve">
+    <value>Data proforma</value>
+  </data>
+  <data name="ltl_DataRinnovo" xml:space="preserve">
+    <value>data renovaçao</value>
+  </data>
+  <data name="ltl_DataScadenza" xml:space="preserve">
+    <value>data de vencimento</value>
+  </data>
+  <data name="ltl_DataScadenzaConvenzione" xml:space="preserve">
+    <value>data vencimento protocolo</value>
+  </data>
+  <data name="ltl_DataSinistro" xml:space="preserve">
+    <value>Data do sinistro</value>
+  </data>
+  <data name="ltl_DatiAnagrafici" xml:space="preserve">
+    <value>dados anagraficos</value>
+  </data>
+  <data name="ltl_DatiLogin" xml:space="preserve">
+    <value>Dados login</value>
+  </data>
+  <data name="ltl_DatiProforma" xml:space="preserve">
+    <value>Dados proforma</value>
+  </data>
+  <data name="ltl_DatoNecessario" xml:space="preserve">
+    <value>Dado necessário</value>
+  </data>
+  <data name="ltl_Delega" xml:space="preserve">
+    <value>procura</value>
+  </data>
+  <data name="ltl_DelegheIncasso" xml:space="preserve">
+    <value>Procuração para a cobrança</value>
+  </data>
+  <data name="ltl_Denominazione" xml:space="preserve">
+    <value>Denominação</value>
+  </data>
+  <data name="ltl_DenominazioneAutostrada" xml:space="preserve">
+    <value>Nome Autoestrada</value>
+  </data>
+  <data name="ltl_DescCig" xml:space="preserve">
+    <value>Codigo identificaçao concurso publico</value>
+  </data>
+  <data name="ltl_Descrizione" xml:space="preserve">
+    <value>Descrição</value>
+  </data>
+  <data name="ltl_Destinatari" xml:space="preserve">
+    <value>Destinatários</value>
+  </data>
+  <data name="ltl_Dettagli" xml:space="preserve">
+    <value>Detalhes</value>
+  </data>
+  <data name="ltl_DettagliConvenzione" xml:space="preserve">
+    <value>detalhes acordos</value>
+  </data>
+  <data name="ltl_DettaglioLiquidazioni" xml:space="preserve">
+    <value>Detalhes liquidações</value>
+  </data>
+  <data name="ltl_DettaglioStatoAmministrativo" xml:space="preserve">
+    <value>Detalhe estado administrativo</value>
+  </data>
+  <data name="ltl_Direzione" xml:space="preserve">
+    <value>Direção</value>
+  </data>
+  <data name="ltl_DM460" xml:space="preserve">
+    <value>DM 460</value>
+  </data>
+  <data name="ltl_Documento" xml:space="preserve">
+    <value>Documento</value>
+  </data>
+  <data name="ltl_Dotazione" xml:space="preserve">
+    <value>Equipamento</value>
+  </data>
+  <data name="ltl_Dotazioni" xml:space="preserve">
+    <value>Equipamentos</value>
+  </data>
+  <data name="ltl_DotazioniDisponibili" xml:space="preserve">
+    <value>EquipamentosDisponíveis</value>
+  </data>
+  <data name="ltl_Elimina" xml:space="preserve">
+    <value>Elimina</value>
+  </data>
+  <data name="ltl_EliminaElemento" xml:space="preserve">
+    <value>Remover este item </value>
+  </data>
+  <data name="ltl_EliminaProforma" xml:space="preserve">
+    <value>Eliminar proforma</value>
+  </data>
+  <data name="ltl_EliminaStima" xml:space="preserve">
+    <value>Eliminar estimativa</value>
+  </data>
+  <data name="ltl_Email" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="ltl_EmailInvioDocTrasparenza" xml:space="preserve">
+    <value>Email envio documentos transparência</value>
+  </data>
+  <data name="ltl_EmailInvioResocontoTrasparenza" xml:space="preserve">
+    <value>Email envio resumo transparência</value>
+  </data>
+  <data name="ltl_EnteConvenzionato" xml:space="preserve">
+    <value>Entidade Convencionada</value>
+  </data>
+  <data name="ltl_Errore" xml:space="preserve">
+    <value>Atenção, as credenciais inseridas não são válidas</value>
+  </data>
+  <data name="ltl_ErroreCodiceFiscale" xml:space="preserve">
+    <value>Código NIF inválido </value>
+  </data>
+  <data name="ltl_ErroreData" xml:space="preserve">
+    <value>Data inválida </value>
+  </data>
+  <data name="ltl_ErroreDataOra" xml:space="preserve">
+    <value>Data e hora inválidas</value>
+  </data>
+  <data name="ltl_ErroreDatiInseriti" xml:space="preserve">
+    <value>Erros nos dados inseridos</value>
+  </data>
+  <data name="ltl_ErroreEmail" xml:space="preserve">
+    <value>E-mail inválido </value>
+  </data>
+  <data name="ltl_ErroreFormatIntero" xml:space="preserve">
+    <value>Total  inválido </value>
+  </data>
+  <data name="ltl_ErroreFormatNumero" xml:space="preserve">
+    <value>Número inválido </value>
+  </data>
+  <data name="ltl_ErroreFormatProtocollo" xml:space="preserve">
+    <value>Número de protocolo inválido </value>
+  </data>
+  <data name="ltl_ErroreFormatValuta" xml:space="preserve">
+    <value>Moeda inválida</value>
+  </data>
+  <data name="ltl_ErroreImportiLiquidatiMaggiori" xml:space="preserve">
+    <value>Os valores pagos não podem ser maiores que o total pro-forma </value>
+  </data>
+  <data name="ltl_ErroreNoCodiceFiscale" xml:space="preserve">
+    <value>Código NIF obrigatório</value>
+  </data>
+  <data name="ltl_ErroreNoData" xml:space="preserve">
+    <value>Data obrigatória </value>
+  </data>
+  <data name="ltl_ErroreNoDataCLO" xml:space="preserve">
+    <value>Necessário especificar as datas de chegada / fim para o CLO inserido</value>
+  </data>
+  <data name="ltl_ErroreNoDataFornitoreEsterno" xml:space="preserve">
+    <value>Necessário especificar as datas de chegada/fim para o fornecedor externo inserido</value>
+  </data>
+  <data name="ltl_ErroreNoDataOperatore" xml:space="preserve">
+    <value>Necessário especificar as datas de chegada/fim para os CLOs adicionais</value>
+  </data>
+  <data name="ltl_ErroreNoDotazione" xml:space="preserve">
+    <value>Equipamentos não especificados</value>
+  </data>
+  <data name="ltl_ErroreNoFornitoreEsterno" xml:space="preserve">
+    <value>Necessário especificar o fornecedor externo inserido</value>
+  </data>
+  <data name="ltl_ErroreNoMezzoCLO" xml:space="preserve">
+    <value>Necessário especificar os meios utilizados pelo CLO</value>
+  </data>
+  <data name="ltl_ErroreNoNumeroOperatori" xml:space="preserve">
+    <value>É necessário especificar o número de operadores adicionais</value>
+  </data>
+  <data name="ltl_ErroreNoPartitaIva" xml:space="preserve">
+    <value>IVA obrigatório </value>
+  </data>
+  <data name="ltl_ErroreNoTaragaModelloVeicolo" xml:space="preserve">
+    <value>Selecionar o modelo e a matricula do veículo</value>
+  </data>
+  <data name="ltl_ErrorePartitaIva" xml:space="preserve">
+    <value>IVA inválido </value>
+  </data>
+  <data name="ltl_Esci" xml:space="preserve">
+    <value>Sair </value>
+  </data>
+  <data name="ltl_EsciEsteso" xml:space="preserve">
+    <value>Sair da aplicação</value>
+  </data>
+  <data name="ltl_Escludi" xml:space="preserve">
+    <value>Exclui</value>
+  </data>
+  <data name="ltl_EscludiDaIterLiquidativo" xml:space="preserve">
+    <value>Excluir do processo liquidativo</value>
+  </data>
+  <data name="ltl_EscludiRicVerbale" xml:space="preserve">
+    <value>Excluir pedido auto polícia ?</value>
+  </data>
+  <data name="ltl_EsitoRicerca" xml:space="preserve">
+    <value>xxx xxx</value>
+  </data>
+  <data name="ltl_EsportaExcel" xml:space="preserve">
+    <value>Exporta para Excel</value>
+  </data>
+  <data name="ltl_EsportaInExcel" xml:space="preserve">
+    <value>Exportar em Excel</value>
+  </data>
+  <data name="ltl_Esterni" xml:space="preserve">
+    <value>Externos</value>
+  </data>
+  <data name="ltl_Evidenza" xml:space="preserve">
+    <value>Provas</value>
+  </data>
+  <data name="ltl_ExSIC" xml:space="preserve">
+    <value>Ex SIC_pt3</value>
+  </data>
+  <data name="ltl_Fascicolo" xml:space="preserve">
+    <value>Ficheiro</value>
+  </data>
+  <data name="ltl_FascicoloDocumento" xml:space="preserve">
+    <value>Ficheiro documento</value>
+  </data>
+  <data name="ltl_FatturaGestore" xml:space="preserve">
+    <value>Gestor de fatura</value>
+  </data>
+  <data name="ltl_Fatturate" xml:space="preserve">
+    <value>Facturados</value>
+  </data>
+  <data name="ltl_Fatture" xml:space="preserve">
+    <value>Faturas</value>
+  </data>
+  <data name="ltl_Fax" xml:space="preserve">
+    <value>Fax</value>
+  </data>
+  <data name="ltl_Femmina" xml:space="preserve">
+    <value>Sexo feminino</value>
+  </data>
+  <data name="ltl_FileCollegati" xml:space="preserve">
+    <value>Ficheiros ligados</value>
+  </data>
+  <data name="ltl_Fine" xml:space="preserve">
+    <value>Fim</value>
+  </data>
+  <data name="ltl_FirmataDa" xml:space="preserve">
+    <value>assinada para</value>
+  </data>
+  <data name="ltl_Fisica" xml:space="preserve">
+    <value>Fisica</value>
+  </data>
+  <data name="ltl_FondoStradale" xml:space="preserve">
+    <value>Estrada</value>
+  </data>
+  <data name="ltl_Fornitore" xml:space="preserve">
+    <value>Fornecedor</value>
+  </data>
+  <data name="ltl_FornitoreEsterno" xml:space="preserve">
+    <value>Fornecedor Externo</value>
+  </data>
+  <data name="ltl_Fornitori" xml:space="preserve">
+    <value>Fornecedores</value>
+  </data>
+  <data name="ltl_FornitoriEsterni" xml:space="preserve">
+    <value>Fornecedores Externos</value>
+  </data>
+  <data name="ltl_Fotografia" xml:space="preserve">
+    <value>Foto</value>
+  </data>
+  <data name="ltl_FotoNonPermesse" xml:space="preserve">
+    <value>Piso da estrada</value>
+  </data>
+  <data name="ltl_FotoNonPresenti" xml:space="preserve">
+    <value>Fotos não apresentadas</value>
+  </data>
+  <data name="ltl_GeneraPassword" xml:space="preserve">
+    <value>Produz password</value>
+  </data>
+  <data name="ltl_GeneraPraticaDiInfrazione" xml:space="preserve">
+    <value>Gera dossier de infração</value>
+  </data>
+  <data name="ltl_GeneraProforme" xml:space="preserve">
+    <value>Gera proforma</value>
+  </data>
+  <data name="ltl_GeneraTrasparenza" xml:space="preserve">
+    <value>Gera transparência</value>
+  </data>
+  <data name="ltl_GestioneInfrazioni" xml:space="preserve">
+    <value>GestãoInfrações</value>
+  </data>
+  <data name="ltl_GestioneSOFT" xml:space="preserve">
+    <value>Gestão SOFT</value>
+  </data>
+  <data name="ltl_GestioneTariffario" xml:space="preserve">
+    <value>Gestao tarifario</value>
+  </data>
+  <data name="ltl_Gestore" xml:space="preserve">
+    <value>Gestor</value>
+  </data>
+  <data name="ltl_Ghiacciato" xml:space="preserve">
+    <value>Com gelo</value>
+  </data>
+  <data name="ltl_GiorniPagamento" xml:space="preserve">
+    <value>Dias de pagamento</value>
+  </data>
+  <data name="ltl_GiorniScadenzaRichiesta" xml:space="preserve">
+    <value>Dias expiração pedido</value>
+  </data>
+  <data name="ltl_Giuridica" xml:space="preserve">
+    <value>Juridica</value>
+  </data>
+  <data name="ltl_GPSAttivo" xml:space="preserve">
+    <value>GPS ativo</value>
+  </data>
+  <data name="ltl_Grandine" xml:space="preserve">
+    <value>Granizo</value>
+  </data>
+  <data name="ltl_GruppoAssicurativo" xml:space="preserve">
+    <value>Grupo das companhias de seguro</value>
+  </data>
+  <data name="ltl_GruppoAssicurazione" xml:space="preserve">
+    <value>Grupo segurador</value>
+  </data>
+  <data name="ltl_Help" xml:space="preserve">
+    <value>Ajuda</value>
+  </data>
+  <data name="ltl_IBAN" xml:space="preserve">
+    <value>IBAN</value>
+  </data>
+  <data name="ltl_ImportiLiquidati" xml:space="preserve">
+    <value>Valores pagos</value>
+  </data>
+  <data name="ltl_Importo" xml:space="preserve">
+    <value>importancia</value>
+  </data>
+  <data name="ltl_ImportoConcordato" xml:space="preserve">
+    <value>Valor acordado</value>
+  </data>
+  <data name="ltl_ImportoLimite" xml:space="preserve">
+    <value>Valor máximo</value>
+  </data>
+  <data name="ltl_ImportoLiquidato" xml:space="preserve">
+    <value>Valor liquidado </value>
+  </data>
+  <data name="ltl_ImportoMaturato" xml:space="preserve">
+    <value>Valor madurado (???)</value>
+  </data>
+  <data name="ltl_ImportoPrevisto" xml:space="preserve">
+    <value>Valor estimado</value>
+  </data>
+  <data name="ltl_ImportoRata" xml:space="preserve">
+    <value>Valor da prestação</value>
+  </data>
+  <data name="ltl_ImportoTotale" xml:space="preserve">
+    <value>importancia total</value>
+  </data>
+  <data name="ltl_ImpostaDataSinistro" xml:space="preserve">
+    <value>Define a data do sinistro</value>
+  </data>
+  <data name="ltl_Incidente" xml:space="preserve">
+    <value>Acidente</value>
+  </data>
+  <data name="ltl_IncidenteNonRilevato" xml:space="preserve">
+    <value>Acidente não detectado</value>
+  </data>
+  <data name="ltl_Indietro" xml:space="preserve">
+    <value>atras</value>
+  </data>
+  <data name="ltl_Indirizzo" xml:space="preserve">
+    <value>Endereço</value>
+  </data>
+  <data name="ltl_IndirizzoIncidente" xml:space="preserve">
+    <value>Morada acidente</value>
+  </data>
+  <data name="ltl_IndirizzoInternet" xml:space="preserve">
+    <value>Endereço de Internet inválido </value>
+  </data>
+  <data name="ltl_IndirizzoRecapito" xml:space="preserve">
+    <value>Morada correio</value>
+  </data>
+  <data name="ltl_IndirizzoSA" xml:space="preserve">
+    <value>Eurosistra Portugal, Lda. Rua dos Castanheiros, Vila 120, Quinta da Marinha, 2750-002 Cascais </value>
+  </data>
+  <data name="ltl_Indirizzo_Legale" xml:space="preserve">
+    <value>Morada sede legal</value>
+  </data>
+  <data name="ltl_Indirizzo_Residenza" xml:space="preserve">
+    <value>Morada residencia</value>
+  </data>
+  <data name="ltl_InEvidenza" xml:space="preserve">
+    <value>Destacar</value>
+  </data>
+  <data name="ltl_Info" xml:space="preserve">
+    <value>Informações</value>
+  </data>
+  <data name="ltl_Info1" xml:space="preserve">
+    <value>Para efectuar o acesso ao sistema é necessário inserir o nome de utilizador e a password.</value>
+  </data>
+  <data name="ltl_InfoAggiuntive" xml:space="preserve">
+    <value>Outras informaçoes</value>
+  </data>
+  <data name="ltl_InfoGenerali" xml:space="preserve">
+    <value>Info geral</value>
+  </data>
+  <data name="ltl_InformazioniAggiuntiveSversamento" xml:space="preserve">
+    <value>Informações Adicionais sobre o Derrame</value>
+  </data>
+  <data name="ltl_InfraGruppo" xml:space="preserve">
+    <value>Sub-grupo</value>
+  </data>
+  <data name="ltl_Infrastruttura" xml:space="preserve">
+    <value>Infra-estrutura </value>
+  </data>
+  <data name="ltl_Inizio" xml:space="preserve">
+    <value>Início</value>
+  </data>
+  <data name="ltl_Innevato" xml:space="preserve">
+    <value>Com neve</value>
+  </data>
+  <data name="ltl_InserimentoNuovaPratica" xml:space="preserve">
+    <value>Inserção de Novo Dossier</value>
+  </data>
+  <data name="ltl_InserisciPratica" xml:space="preserve">
+    <value>Inserir dossier</value>
+  </data>
+  <data name="ltl_InserisciPraticaInIterLiq" xml:space="preserve">
+    <value>Anexar processo à nota de liquidação</value>
+  </data>
+  <data name="ltl_InserisciProforma" xml:space="preserve">
+    <value>Anexar Proforma</value>
+  </data>
+  <data name="ltl_InSosta" xml:space="preserve">
+    <value>Estacionado</value>
+  </data>
+  <data name="ltl_InterventiComplessi" xml:space="preserve">
+    <value>Intervenções complexas</value>
+  </data>
+  <data name="ltl_Intervento" xml:space="preserve">
+    <value>Intervenção</value>
+  </data>
+  <data name="ltl_InterventoComplesso" xml:space="preserve">
+    <value>Intervenção Complexa</value>
+  </data>
+  <data name="ltl_IntestatarioCC" xml:space="preserve">
+    <value>titular conta bancaria</value>
+  </data>
+  <data name="ltl_IntestatarioPrinc" xml:space="preserve">
+    <value>Titular principal</value>
+  </data>
+  <data name="ltl_InviaNotifica" xml:space="preserve">
+    <value>Enviar notificação</value>
+  </data>
+  <data name="ltl_InviaNotificaAllaCompagnia" xml:space="preserve">
+    <value>Envia notificação à companhia</value>
+  </data>
+  <data name="ltl_InviaProformaPec" xml:space="preserve">
+    <value>Enviar proforma via correio certificado</value>
+  </data>
+  <data name="ltl_InviatoFax" xml:space="preserve">
+    <value>Enviado fax</value>
+  </data>
+  <data name="ltl_Invio" xml:space="preserve">
+    <value>Envio</value>
+  </data>
+  <data name="ltl_InvioMail" xml:space="preserve">
+    <value>envio mail</value>
+  </data>
+  <data name="ltl_InvioMailRiep" xml:space="preserve">
+    <value>envio mail resumo</value>
+  </data>
+  <data name="ltl_InvioMailTrasparenza" xml:space="preserve">
+    <value>Envio Mail transparência</value>
+  </data>
+  <data name="ltl_Liquidato" xml:space="preserve">
+    <value>Liquidado</value>
+  </data>
+  <data name="ltl_Liquidatore" xml:space="preserve">
+    <value>Liquidatário</value>
+  </data>
+  <data name="ltl_Liquidatori" xml:space="preserve">
+    <value>Liquidatário</value>
+  </data>
+  <data name="ltl_LiquidatoriAssociati" xml:space="preserve">
+    <value>Liquidatores associados</value>
+  </data>
+  <data name="ltl_ListaDeiVerbali" xml:space="preserve">
+    <value>Lista dos processos</value>
+  </data>
+  <data name="ltl_ListaPraticheRegolizzare" xml:space="preserve">
+    <value>Lista dos processos por regularizar </value>
+  </data>
+  <data name="ltl_ListaPraticheSospese" xml:space="preserve">
+    <value>Listagem de processos suspensos</value>
+  </data>
+  <data name="ltl_Localizzazione" xml:space="preserve">
+    <value>Localização</value>
+  </data>
+  <data name="ltl_LocalizzazioneIncidente" xml:space="preserve">
+    <value>Localização do Acidente</value>
+  </data>
+  <data name="ltl_Logo" xml:space="preserve">
+    <value>Logotipo</value>
+  </data>
+  <data name="ltl_Mag30kg" xml:space="preserve">
+    <value>Se Maior que 30 Kg fazer Fir.</value>
+  </data>
+  <data name="ltl_Mappa" xml:space="preserve">
+    <value>Mapa</value>
+  </data>
+  <data name="ltl_Marca" xml:space="preserve">
+    <value>Marca</value>
+  </data>
+  <data name="ltl_MarcaModello" xml:space="preserve">
+    <value>Marca&lt;br/&gt;Modelo</value>
+  </data>
+  <data name="ltl_MarcaVeicolo" xml:space="preserve">
+    <value>Marca veículo</value>
+  </data>
+  <data name="ltl_Mas30kgTot" xml:space="preserve">
+    <value>Máximo 30 Kg no total</value>
+  </data>
+  <data name="ltl_Maschio" xml:space="preserve">
+    <value>Sexo masculino</value>
+  </data>
+  <data name="ltl_Materiali" xml:space="preserve">
+    <value>Materiais</value>
+  </data>
+  <data name="ltl_MatricolaDotazione" xml:space="preserve">
+    <value>N° identificativo</value>
+  </data>
+  <data name="ltl_Messaggi" xml:space="preserve">
+    <value>Mensagens</value>
+  </data>
+  <data name="ltl_Meteo" xml:space="preserve">
+    <value>Meteo</value>
+  </data>
+  <data name="ltl_Mezzo" xml:space="preserve">
+    <value>Meio</value>
+  </data>
+  <data name="ltl_Modello" xml:space="preserve">
+    <value>Modelo</value>
+  </data>
+  <data name="ltl_ModelloVeicolo" xml:space="preserve">
+    <value>Modelo veículo</value>
+  </data>
+  <data name="ltl_Modifica" xml:space="preserve">
+    <value>Modificação</value>
+  </data>
+  <data name="ltl_ModificaElemento" xml:space="preserve">
+    <value>muda este elemento</value>
+  </data>
+  <data name="ltl_ModuloFirmatoSulPosto" xml:space="preserve">
+    <value>Formulário Assinado no Local</value>
+  </data>
+  <data name="ltl_ModuloNonPresente" xml:space="preserve">
+    <value>Módulo não presente </value>
+  </data>
+  <data name="ltl_ModuloSA" xml:space="preserve">
+    <value>Formulário SA</value>
+  </data>
+  <data name="ltl_Mostrate" xml:space="preserve">
+    <value>Exibição/Exposição/Demonstração</value>
+  </data>
+  <data name="ltl_MotivoSospensione" xml:space="preserve">
+    <value>Motivo suspensão</value>
+  </data>
+  <data name="ltl_MsgGeneraProforme" xml:space="preserve">
+    <value>Ao pressionar a tecla "criar proforma" será ativado o processo de produção das proformas</value>
+  </data>
+  <data name="ltl_N" xml:space="preserve">
+    <value>Num.</value>
+  </data>
+  <data name="ltl_NaNContatti" xml:space="preserve">
+    <value>Nenhum contato</value>
+  </data>
+  <data name="ltl_NascondiVerbaleIntegrale" xml:space="preserve">
+    <value>Ocultar auto completo à Companhia</value>
+  </data>
+  <data name="ltl_Natura" xml:space="preserve">
+    <value>Natureza</value>
+  </data>
+  <data name="ltl_NavigaTraPagine" xml:space="preserve">
+    <value>navegaçao entre as paginas</value>
+  </data>
+  <data name="ltl_Nebbia" xml:space="preserve">
+    <value>Nevoeiro</value>
+  </data>
+  <data name="ltl_NessunComandoSel" xml:space="preserve">
+    <value>nenhum comando selecionado</value>
+  </data>
+  <data name="ltl_NessunVerbaleDaVerificare" xml:space="preserve">
+    <value>Nenhum processo para verificar</value>
+  </data>
+  <data name="ltl_Neve" xml:space="preserve">
+    <value>Neve</value>
+  </data>
+  <data name="ltl_NewContatto" xml:space="preserve">
+    <value>Junta novo contato</value>
+  </data>
+  <data name="ltl_No" xml:space="preserve">
+    <value>Não</value>
+  </data>
+  <data name="ltl_NoAcconti" xml:space="preserve">
+    <value>nao sao presentes antecipaçoes</value>
+  </data>
+  <data name="ltl_NoData" xml:space="preserve">
+    <value>nenhum dato disponivel</value>
+  </data>
+  <data name="ltl_Nome" xml:space="preserve">
+    <value>Nome</value>
+  </data>
+  <data name="ltl_nomeUtente" xml:space="preserve">
+    <value>Nome de utilizador</value>
+  </data>
+  <data name="ltl_Nominativo" xml:space="preserve">
+    <value>Nome</value>
+  </data>
+  <data name="ltl_NonOperativo" xml:space="preserve">
+    <value>nao operacional</value>
+  </data>
+  <data name="ltl_NonPericolosi" xml:space="preserve">
+    <value>Não perigosos</value>
+  </data>
+  <data name="ltl_Nota" xml:space="preserve">
+    <value>Nota</value>
+  </data>
+  <data name="ltl_Note" xml:space="preserve">
+    <value>Notas</value>
+  </data>
+  <data name="ltl_NoteEnteGestore" xml:space="preserve">
+    <value>Notas para a Entidade Responsável</value>
+  </data>
+  <data name="ltl_NoteEsclusioneDaIter" xml:space="preserve">
+    <value>Notas exclusão do processo</value>
+  </data>
+  <data name="ltl_NotePerSalaOperativa" xml:space="preserve">
+    <value>notas para sala operacional</value>
+  </data>
+  <data name="ltl_NoteSalaOperativa" xml:space="preserve">
+    <value>Notas central operacional</value>
+  </data>
+  <data name="ltl_NotificaPerTe" xml:space="preserve">
+    <value>Uma notificação para si</value>
+  </data>
+  <data name="ltl_NotificaProtocolloSversamento" xml:space="preserve">
+    <value>Notificação Protocolo Derrame num.</value>
+  </data>
+  <data name="ltl_NotificaProtocolloTrasparenza" xml:space="preserve">
+    <value>Notificação Protocolo Transparência num.</value>
+  </data>
+  <data name="ltl_NoTratteAutostrada" xml:space="preserve">
+    <value>Não existem troços para esta Autoestrada </value>
+  </data>
+  <data name="ltl_Npolizza" xml:space="preserve">
+    <value>N° apólice</value>
+  </data>
+  <data name="ltl_Nsinistro" xml:space="preserve">
+    <value>N° sinistro</value>
+  </data>
+  <data name="ltl_Num" xml:space="preserve">
+    <value>N.°</value>
+  </data>
+  <data name="ltl_Numero" xml:space="preserve">
+    <value>Número</value>
+  </data>
+  <data name="ltl_NumeroAutostrada" xml:space="preserve">
+    <value>Numero Autoestrada</value>
+  </data>
+  <data name="ltl_NumeroFattura" xml:space="preserve">
+    <value>Numero fatura</value>
+  </data>
+  <data name="ltl_NumeroPratica" xml:space="preserve">
+    <value>Numero processo</value>
+  </data>
+  <data name="ltl_NumeroProforma" xml:space="preserve">
+    <value>Número proforma</value>
+  </data>
+  <data name="ltl_NumeroSerialeGPS" xml:space="preserve">
+    <value>numero serie do GPS</value>
+  </data>
+  <data name="ltl_NumeroSinistro" xml:space="preserve">
+    <value>Número de sinistro</value>
+  </data>
+  <data name="ltl_NumIscrizioneAlbo" xml:space="preserve">
+    <value>N.ro inscriçao registo</value>
+  </data>
+  <data name="ltl_NumIscrizioneCameraCommercio" xml:space="preserve">
+    <value>N. de inscrição na câmara de comércio </value>
+  </data>
+  <data name="ltl_NumIscrizioneRea" xml:space="preserve">
+    <value>N.ro inscriçao registos das empresas</value>
+  </data>
+  <data name="ltl_NumPolizza" xml:space="preserve">
+    <value>N.° apólice</value>
+  </data>
+  <data name="ltl_Nuova" xml:space="preserve">
+    <value>Nova</value>
+  </data>
+  <data name="ltl_NuovaDelega" xml:space="preserve">
+    <value>nova procuraçao</value>
+  </data>
+  <data name="ltl_NuovaNota" xml:space="preserve">
+    <value>Nova nota</value>
+  </data>
+  <data name="ltl_NuovoAllegato" xml:space="preserve">
+    <value>novo anexo</value>
+  </data>
+  <data name="ltl_NuovoDocumento" xml:space="preserve">
+    <value>Novo documento</value>
+  </data>
+  <data name="ltl_Ok" xml:space="preserve">
+    <value>Ok</value>
+  </data>
+  <data name="ltl_OpCentrale" xml:space="preserve">
+    <value>Op. Central</value>
+  </data>
+  <data name="ltl_OperatoreInt" xml:space="preserve">
+    <value>Operador Int.</value>
+  </data>
+  <data name="ltl_Opzioni" xml:space="preserve">
+    <value>Opções</value>
+  </data>
+  <data name="ltl_Orario" xml:space="preserve">
+    <value>Horário</value>
+  </data>
+  <data name="ltl_OrarioArrivo" xml:space="preserve">
+    <value>Hora de chegada</value>
+  </data>
+  <data name="ltl_OrarioInvio" xml:space="preserve">
+    <value>Hora de envio</value>
+  </data>
+  <data name="ltl_Ordine" xml:space="preserve">
+    <value>Ordem</value>
+  </data>
+  <data name="ltl_OrdineChiamata" xml:space="preserve">
+    <value>Ordem de chamada</value>
+  </data>
+  <data name="ltl_PartitaIva" xml:space="preserve">
+    <value>Numero Iva</value>
+  </data>
+  <data name="ltl_Password" xml:space="preserve">
+    <value>Password</value>
+  </data>
+  <data name="ltl_PasswordNonCoincide" xml:space="preserve">
+    <value>A password de confirmação nao coincide</value>
+  </data>
+  <data name="ltl_Pec" xml:space="preserve">
+    <value>Correio certificado</value>
+  </data>
+  <data name="ltl_Penale" xml:space="preserve">
+    <value>Penal</value>
+  </data>
+  <data name="ltl_PercorsoDocumento" xml:space="preserve">
+    <value>Percurso documento</value>
+  </data>
+  <data name="ltl_PercRC" xml:space="preserve">
+    <value>% R. C.</value>
+  </data>
+  <data name="ltl_Pericolosi" xml:space="preserve">
+    <value>Perigosos</value>
+  </data>
+  <data name="ltl_Pericoloso" xml:space="preserve">
+    <value>Perigoso</value>
+  </data>
+  <data name="ltl_PerOgniListaMostrati" xml:space="preserve">
+    <value>Para cada lista são mostrados apenas os primeiros 200 registros </value>
+  </data>
+  <data name="ltl_PerUnImporto" xml:space="preserve">
+    <value>Para um valor de €</value>
+  </data>
+  <data name="ltl_Pioggia" xml:space="preserve">
+    <value>Chuva</value>
+  </data>
+  <data name="ltl_Polizza" xml:space="preserve">
+    <value>Apólice</value>
+  </data>
+  <data name="ltl_Pratica" xml:space="preserve">
+    <value>Dossier</value>
+  </data>
+  <data name="ltl_Pratiche" xml:space="preserve">
+    <value>Processos</value>
+  </data>
+  <data name="ltl_Predefinito" xml:space="preserve">
+    <value>Predefinido</value>
+  </data>
+  <data name="ltl_PresaInCa" xml:space="preserve">
+    <value>Tomar conta Caso</value>
+  </data>
+  <data name="ltl_PrimaRata" xml:space="preserve">
+    <value>Primeira prestação</value>
+  </data>
+  <data name="ltl_Principale" xml:space="preserve">
+    <value>Principal</value>
+  </data>
+  <data name="ltl_ProbabileCAI" xml:space="preserve">
+    <value>Provável DAAA</value>
+  </data>
+  <data name="ltl_ProceduraAvviataCorrettamente" xml:space="preserve">
+    <value>O procedimento foi iniciado com êxito</value>
+  </data>
+  <data name="ltl_Proforma" xml:space="preserve">
+    <value>Proforma</value>
+  </data>
+  <data name="ltl_Proforme" xml:space="preserve">
+    <value>Proforma</value>
+  </data>
+  <data name="ltl_ProformeConcoNonLiqui" xml:space="preserve">
+    <value>Mostrar proformas com valores acordados e não liquidados</value>
+  </data>
+  <data name="ltl_Protocollo" xml:space="preserve">
+    <value>Protocolo</value>
+  </data>
+  <data name="ltl_Provincia" xml:space="preserve">
+    <value>Distrito</value>
+  </data>
+  <data name="ltl_ProvinciaNascita" xml:space="preserve">
+    <value>Distrito de nascimento</value>
+  </data>
+  <data name="ltl_QtaFoto" xml:space="preserve">
+    <value>Quant Foto</value>
+  </data>
+  <data name="ltl_QtaVeicoli" xml:space="preserve">
+    <value>Quant Veículos</value>
+  </data>
+  <data name="ltl_Ragione_Sociale" xml:space="preserve">
+    <value>Nome empresa</value>
+  </data>
+  <data name="ltl_RangeDa" xml:space="preserve">
+    <value>Range da_pt2</value>
+  </data>
+  <data name="ltl_RappreLegale" xml:space="preserve">
+    <value>Rapresentante leal</value>
+  </data>
+  <data name="ltl_Rate" xml:space="preserve">
+    <value>Prestações</value>
+  </data>
+  <data name="ltl_Rateizzazioni" xml:space="preserve">
+    <value>Dividir as prestações</value>
+  </data>
+  <data name="ltl_Recapiti" xml:space="preserve">
+    <value>Endereços</value>
+  </data>
+  <data name="ltl_Referente" xml:space="preserve">
+    <value>Referente</value>
+  </data>
+  <data name="ltl_Regional" xml:space="preserve">
+    <value>Regional</value>
+  </data>
+  <data name="ltl_Regione" xml:space="preserve">
+    <value>Região/Distrito</value>
+  </data>
+  <data name="ltl_RegioneCompetenza" xml:space="preserve">
+    <value>Distrito de competência</value>
+  </data>
+  <data name="ltl_RegioneCompetenzaCONSAP" xml:space="preserve">
+    <value>Distrito de competência </value>
+  </data>
+  <data name="ltl_ReInviaPEC" xml:space="preserve">
+    <value>Re-envia PEC</value>
+  </data>
+  <data name="ltl_Residuo" xml:space="preserve">
+    <value>Resíduo</value>
+  </data>
+  <data name="ltl_RespCivile" xml:space="preserve">
+    <value>Resp civil</value>
+  </data>
+  <data name="ltl_ResponsabilePresunto" xml:space="preserve">
+    <value>Presumível responsável</value>
+  </data>
+  <data name="ltl_ResponsabilitaCivile" xml:space="preserve">
+    <value>Responsabilidade civil</value>
+  </data>
+  <data name="ltl_Ricerca" xml:space="preserve">
+    <value>Pesquisa</value>
+  </data>
+  <data name="ltl_RicercaCentraleOperativa" xml:space="preserve">
+    <value>Pesquisa Central Operacional</value>
+  </data>
+  <data name="ltl_RicercaPratica" xml:space="preserve">
+    <value>Pesquisa de processo</value>
+  </data>
+  <data name="ltl_RicercaProforme" xml:space="preserve">
+    <value>Procura proformas</value>
+  </data>
+  <data name="ltl_RicercaRapportiDiServizio" xml:space="preserve">
+    <value>Pesquisa relatórios de serviço</value>
+  </data>
+  <data name="ltl_Richiami" xml:space="preserve">
+    <value>Richiami_pt2</value>
+  </data>
+  <data name="ltl_RichiediConfermaLettura" xml:space="preserve">
+    <value>Pedir recibo leitura</value>
+  </data>
+  <data name="ltl_RichiestaModulo" xml:space="preserve">
+    <value>Pedido Formulário</value>
+  </data>
+  <data name="ltl_RichiestaRicostruzione" xml:space="preserve">
+    <value>Pedido Reconstrução dos factos</value>
+  </data>
+  <data name="ltl_RichiestaRicostruzioneFatti" xml:space="preserve">
+    <value>Pedido reconstituição dos factos</value>
+  </data>
+  <data name="ltl_RichiestaRicostruzioneFatti1" xml:space="preserve">
+    <value>Pedido de reconstituição dos factos</value>
+  </data>
+  <data name="ltl_RichiestaVerbale" xml:space="preserve">
+    <value>Pedido auto</value>
+  </data>
+  <data name="ltl_Riferimento" xml:space="preserve">
+    <value>Referência</value>
+  </data>
+  <data name="ltl_Rifiuti" xml:space="preserve">
+    <value>Resíduos</value>
+  </data>
+  <data name="ltl_RifNum" xml:space="preserve">
+    <value>Ref. n.°</value>
+  </data>
+  <data name="ltl_Rimuovi" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="ltl_RimuoviCLO" xml:space="preserve">
+    <value>Remove este CLO</value>
+  </data>
+  <data name="ltl_RimuoviElemento" xml:space="preserve">
+    <value>Remove este elemento</value>
+  </data>
+  <data name="ltl_RimuoviQuestoVeicolo" xml:space="preserve">
+    <value>Remover este veículo</value>
+  </data>
+  <data name="ltl_Rinnovo" xml:space="preserve">
+    <value>renovaçao</value>
+  </data>
+  <data name="ltl_Risultati" xml:space="preserve">
+    <value>Resultados</value>
+  </data>
+  <data name="ltl_Ruolo" xml:space="preserve">
+    <value>Ruolo_pt2</value>
+  </data>
+  <data name="ltl_Ruota90" xml:space="preserve">
+    <value>vira 90° em sentido horario</value>
+  </data>
+  <data name="ltl_Ruota90Anti" xml:space="preserve">
+    <value>vira de 90° em sentido antihorario</value>
+  </data>
+  <data name="ltl_Salva" xml:space="preserve">
+    <value>Gravar</value>
+  </data>
+  <data name="ltl_SalvaElemento" xml:space="preserve">
+    <value>guarda este elemento</value>
+  </data>
+  <data name="ltl_Salvataggio" xml:space="preserve">
+    <value>Resgate</value>
+  </data>
+  <data name="ltl_ScadenzaConvenzione" xml:space="preserve">
+    <value>Termo do Protocolo</value>
+  </data>
+  <data name="ltl_ScadenzaIscrizioneAlbo" xml:space="preserve">
+    <value>Data vencimento inscriçao registo</value>
+  </data>
+  <data name="ltl_Scarico" xml:space="preserve">
+    <value>Descarga</value>
+  </data>
+  <data name="ltl_ScatolaNera" xml:space="preserve">
+    <value>Caixa negra</value>
+  </data>
+  <data name="ltl_ScattateFotoSversamento" xml:space="preserve">
+    <value>Efetuadas fotos do derrame</value>
+  </data>
+  <data name="ltl_Sede" xml:space="preserve">
+    <value>Sede</value>
+  </data>
+  <data name="ltl_Sedi" xml:space="preserve">
+    <value>Sedes</value>
+  </data>
+  <data name="ltl_SelezionaComando" xml:space="preserve">
+    <value>seleciona comando</value>
+  </data>
+  <data name="ltl_Selezionati" xml:space="preserve">
+    <value>Selecionados</value>
+  </data>
+  <data name="ltl_SelezioneDestinatario" xml:space="preserve">
+    <value>Seleção destinatário</value>
+  </data>
+  <data name="ltl_SelezioneObbligatoria" xml:space="preserve">
+    <value>Selecção obrigatória</value>
+  </data>
+  <data name="ltl_SenzaVeicoli" xml:space="preserve">
+    <value>Sem veículos</value>
+  </data>
+  <data name="ltl_ServiziAttiAggiuntivi" xml:space="preserve">
+    <value>Serviços e actos adicionais</value>
+  </data>
+  <data name="ltl_Servizio" xml:space="preserve">
+    <value>serviço</value>
+  </data>
+  <data name="ltl_Sesso" xml:space="preserve">
+    <value>Sexo</value>
+  </data>
+  <data name="ltl_Si" xml:space="preserve">
+    <value>Sim</value>
+  </data>
+  <data name="ltl_SIC" xml:space="preserve">
+    <value>SIC</value>
+  </data>
+  <data name="ltl_SiglaAssicurazione" xml:space="preserve">
+    <value>Seguradora</value>
+  </data>
+  <data name="ltl_SiglaDocumento" xml:space="preserve">
+    <value>Doc.</value>
+  </data>
+  <data name="ltl_Sinistro" xml:space="preserve">
+    <value>Sinistro</value>
+  </data>
+  <data name="ltl_SMSAPP" xml:space="preserve">
+    <value>SMSAPP</value>
+  </data>
+  <data name="ltl_Sole" xml:space="preserve">
+    <value>Sol</value>
+  </data>
+  <data name="ltl_Sosp" xml:space="preserve">
+    <value>Pendente</value>
+  </data>
+  <data name="ltl_SpecIndAlternativo" xml:space="preserve">
+    <value>Specificar morada correio alternativo</value>
+  </data>
+  <data name="ltl_SpuntaSeFirmate" xml:space="preserve">
+    <value>Assinalar apenas se assinado e datado </value>
+  </data>
+  <data name="ltl_SpuntaSottiscrizione" xml:space="preserve">
+    <value>Verifique subscrição</value>
+  </data>
+  <data name="ltl_Stampa" xml:space="preserve">
+    <value>Imprimir</value>
+  </data>
+  <data name="ltl_StampaFattura" xml:space="preserve">
+    <value>Imprimir fatura</value>
+  </data>
+  <data name="ltl_StampaModulo" xml:space="preserve">
+    <value>Imprimir módulo</value>
+  </data>
+  <data name="ltl_StampaProforme" xml:space="preserve">
+    <value>Impressão de proformas</value>
+  </data>
+  <data name="ltl_StampaRiepilogo" xml:space="preserve">
+    <value>Imprimir resumo</value>
+  </data>
+  <data name="ltl_StampaStima" xml:space="preserve">
+    <value>Imprimir estimativa</value>
+  </data>
+  <data name="ltl_Stato" xml:space="preserve">
+    <value>Estado</value>
+  </data>
+  <data name="ltl_StatoAmministrativo" xml:space="preserve">
+    <value>Estado administrativo</value>
+  </data>
+  <data name="ltl_StatoPratica" xml:space="preserve">
+    <value>Estado do processo</value>
+  </data>
+  <data name="ltl_StatoPredefinito" xml:space="preserve">
+    <value>Estado predefinido</value>
+  </data>
+  <data name="ltl_StepDa" xml:space="preserve">
+    <value>Step da_pt2</value>
+  </data>
+  <data name="ltl_Str" xml:space="preserve">
+    <value>Extraordinária</value>
+  </data>
+  <data name="ltl_Strada" xml:space="preserve">
+    <value>Estrada</value>
+  </data>
+  <data name="ltl_Strade" xml:space="preserve">
+    <value>Estradas</value>
+  </data>
+  <data name="ltl_su" xml:space="preserve">
+    <value>sobre</value>
+  </data>
+  <data name="ltl_SuperPartes" xml:space="preserve">
+    <value>Super Partes</value>
+  </data>
+  <data name="ltl_Supporto" xml:space="preserve">
+    <value>apoio </value>
+  </data>
+  <data name="ltl_Tablet" xml:space="preserve">
+    <value>tablet</value>
+  </data>
+  <data name="ltl_Targa" xml:space="preserve">
+    <value>Matrícula</value>
+  </data>
+  <data name="ltl_TargaTelaio" xml:space="preserve">
+    <value>Matrícula&lt;br/&gt;Chassis</value>
+  </data>
+  <data name="ltl_Tariffa" xml:space="preserve">
+    <value>tarifa</value>
+  </data>
+  <data name="ltl_Tariffario" xml:space="preserve">
+    <value>Tarifário</value>
+  </data>
+  <data name="ltl_Telaio" xml:space="preserve">
+    <value>Chassis</value>
+  </data>
+  <data name="ltl_Telefono" xml:space="preserve">
+    <value>Telefone</value>
+  </data>
+  <data name="ltl_Termine" xml:space="preserve">
+    <value>Termo</value>
+  </data>
+  <data name="ltl_TestoNota" xml:space="preserve">
+    <value>Texto da nota</value>
+  </data>
+  <data name="ltl_Tipo" xml:space="preserve">
+    <value>Tipo</value>
+  </data>
+  <data name="ltl_TipoContatto" xml:space="preserve">
+    <value>Tipo de contato</value>
+  </data>
+  <data name="ltl_TipoContratto" xml:space="preserve">
+    <value>Tipo acordo</value>
+  </data>
+  <data name="ltl_TipoCorpo" xml:space="preserve">
+    <value>Tipo Entidade</value>
+  </data>
+  <data name="ltl_TipoGenerico" xml:space="preserve">
+    <value>Tipo genérico</value>
+  </data>
+  <data name="ltl_TipoIncidente" xml:space="preserve">
+    <value>Tipo de acidente</value>
+  </data>
+  <data name="ltl_TipoIntervento" xml:space="preserve">
+    <value>Tipo de intervenção</value>
+  </data>
+  <data name="ltl_Tipologia" xml:space="preserve">
+    <value>Tipologia</value>
+  </data>
+  <data name="ltl_TipoMateriale" xml:space="preserve">
+    <value>Tipo material</value>
+  </data>
+  <data name="ltl_TipoMezzo" xml:space="preserve">
+    <value>Tipo meio</value>
+  </data>
+  <data name="ltl_TipoPagamento" xml:space="preserve">
+    <value>Tipo de pagamento</value>
+  </data>
+  <data name="ltl_TipoPersona" xml:space="preserve">
+    <value>Tipo pessoa</value>
+  </data>
+  <data name="ltl_TipoRifiuto" xml:space="preserve">
+    <value>Tipo de resíduo</value>
+  </data>
+  <data name="ltl_TipoStrada" xml:space="preserve">
+    <value>Tipo de estrada</value>
+  </data>
+  <data name="ltl_TipoTariffario" xml:space="preserve">
+    <value>tipo tarifario</value>
+  </data>
+  <data name="ltl_Tipo_Agenzia" xml:space="preserve">
+    <value>Tipo agencia</value>
+  </data>
+  <data name="ltl_Titolo" xml:space="preserve">
+    <value>Titulo</value>
+  </data>
+  <data name="ltl_TogliSospensione" xml:space="preserve">
+    <value>Remover suspensão</value>
+  </data>
+  <data name="ltl_Toponimo" xml:space="preserve">
+    <value>Topónimo</value>
+  </data>
+  <data name="ltl_TornaAlleListe" xml:space="preserve">
+    <value>Voltar à lista geral ... </value>
+  </data>
+  <data name="ltl_Totale" xml:space="preserve">
+    <value>Total</value>
+  </data>
+  <data name="ltl_TotaleImportiLiquidati" xml:space="preserve">
+    <value>Total valor liquidado</value>
+  </data>
+  <data name="ltl_TotaleImportiNonLiquidati" xml:space="preserve">
+    <value>Total valor não liquidado</value>
+  </data>
+  <data name="ltl_TotaleImportiProforma" xml:space="preserve">
+    <value>Total valor proforma</value>
+  </data>
+  <data name="ltl_TotaleLiquidato" xml:space="preserve">
+    <value>Total liquidado</value>
+  </data>
+  <data name="ltl_TotaleNonLiquidato" xml:space="preserve">
+    <value>Total não liquidado</value>
+  </data>
+  <data name="ltl_TotaleProforma" xml:space="preserve">
+    <value>Total proforma</value>
+  </data>
+  <data name="ltl_Trasparenza" xml:space="preserve">
+    <value>Transparência</value>
+  </data>
+  <data name="ltl_Tratta" xml:space="preserve">
+    <value>Troço</value>
+  </data>
+  <data name="ltl_Tratte" xml:space="preserve">
+    <value>Rotas</value>
+  </data>
+  <data name="ltl_TratteAssociate" xml:space="preserve">
+    <value>Troços associados</value>
+  </data>
+  <data name="ltl_Trovata" xml:space="preserve">
+    <value>Encontrada</value>
+  </data>
+  <data name="ltl_Trovate" xml:space="preserve">
+    <value>Encontradas</value>
+  </data>
+  <data name="ltl_Tutti" xml:space="preserve">
+    <value>Todos</value>
+  </data>
+  <data name="ltl_Ultima" xml:space="preserve">
+    <value>Última</value>
+  </data>
+  <data name="ltl_UltimaRata" xml:space="preserve">
+    <value>Última parcela </value>
+  </data>
+  <data name="ltl_UniqueId" xml:space="preserve">
+    <value>numero unico ID</value>
+  </data>
+  <data name="ltl_UsaSOFTInTest" xml:space="preserve">
+    <value>Usar SOFT em test</value>
+  </data>
+  <data name="ltl_Uscita" xml:space="preserve">
+    <value>Saída</value>
+  </data>
+  <data name="ltl_UtenteAbilitato" xml:space="preserve">
+    <value>Utilizador habilitado</value>
+  </data>
+  <data name="ltl_UtenteIncaricato" xml:space="preserve">
+    <value>Utilizador autorizado</value>
+  </data>
+  <data name="ltl_VaiAllaPraticaDiTrasparenza" xml:space="preserve">
+    <value>Ir ao dossier de transparência</value>
+  </data>
+  <data name="ltl_VaiAllaPraticaSversamento" xml:space="preserve">
+    <value>Ir ao dossier de derrame</value>
+  </data>
+  <data name="ltl_VaiIterLiquidativo" xml:space="preserve">
+    <value>Ir ao processo de liquidação</value>
+  </data>
+  <data name="ltl_Valore" xml:space="preserve">
+    <value>Valor</value>
+  </data>
+  <data name="ltl_ValoreMinimo" xml:space="preserve">
+    <value>importancia minima</value>
+  </data>
+  <data name="ltl_Valori" xml:space="preserve">
+    <value>Valores</value>
+  </data>
+  <data name="ltl_Veicoli" xml:space="preserve">
+    <value>Veículos</value>
+  </data>
+  <data name="ltl_VeicoliCoinvolti" xml:space="preserve">
+    <value>Veículos Envolvidos</value>
+  </data>
+  <data name="ltl_Veicolo" xml:space="preserve">
+    <value>Veículo</value>
+  </data>
+  <data name="ltl_VeicoloIgnoto" xml:space="preserve">
+    <value>Veículo desconhecido</value>
+  </data>
+  <data name="ltl_VeicoloNonPresenti" xml:space="preserve">
+    <value>Veículos não presentes (requerer info. às F. Segurança)</value>
+  </data>
+  <data name="ltl_VenditoreCollegato" xml:space="preserve">
+    <value>vendedor de referencia</value>
+  </data>
+  <data name="ltl_Verbale" xml:space="preserve">
+    <value>Auto</value>
+  </data>
+  <data name="ltl_VerbaleIntegrale" xml:space="preserve">
+    <value>Auto</value>
+  </data>
+  <data name="ltl_VerbaleLetto" xml:space="preserve">
+    <value>Auto já lido</value>
+  </data>
+  <data name="ltl_VerbaliDaVerificare" xml:space="preserve">
+    <value>Processos para averiguar</value>
+  </data>
+  <data name="ltl_Verbalizzante" xml:space="preserve">
+    <value>Autuante</value>
+  </data>
+  <data name="ltl_VerificaPratica" xml:space="preserve">
+    <value>Verificar dossier</value>
+  </data>
+  <data name="ltl_VerificaVerbali" xml:space="preserve">
+    <value>Verificaçao processos</value>
+  </data>
+  <data name="ltl_VisibileDaClo" xml:space="preserve">
+    <value>Visível do CLO</value>
+  </data>
+  <data name="ltr_MezzoIntervento" xml:space="preserve">
+    <value>Meio de intervenção</value>
+  </data>
+  <data name="ltr_NoteSalaOperativa" xml:space="preserve">
+    <value>Notas sala operacional</value>
+  </data>
+  <data name="ltl_NomeAzienda" xml:space="preserve">
+    <value>Segurança e Ambiente Portugal</value>
+  </data>
+  <data name="loc_CAI" xml:space="preserve">
+    <value>CAI</value>
+  </data>
+  <data name="loc_Cellulare" xml:space="preserve">
+    <value>Cellulare</value>
+  </data>
+  <data name="loc_conteggio" xml:space="preserve">
+    <value>Conteggio</value>
+  </data>
+  <data name="loc_dataInserimento" xml:space="preserve">
+    <value>Data Inserimento</value>
+  </data>
+  <data name="loc_moduli" xml:space="preserve">
+    <value>xxxxxx</value>
+  </data>
+  <data name="loc_Modulo" xml:space="preserve">
+    <value>Modulo</value>
+  </data>
+  <data name="loc_modulo1" xml:space="preserve">
+    <value>xxxxxx</value>
+  </data>
+  <data name="loc_nominativo" xml:space="preserve">
+    <value>Nominativo</value>
+  </data>
+  <data name="loc_noteSalaOperativa" xml:space="preserve">
+    <value>note Sala Operativa</value>
+  </data>
+  <data name="loc_trovate" xml:space="preserve">
+    <value>Xxx</value>
+  </data>
+  <data name="loc_trovati" xml:space="preserve">
+    <value>Xxx</value>
+  </data>
+  <data name="loc_trovato" xml:space="preserve">
+    <value>Xxx</value>
+  </data>
+  <data name="ltl_VisualizzaPuntiNeri" xml:space="preserve">
+    <value>Visualizar pontos geográficos</value>
+  </data>
+  <data name="Ltr_PuntiNeri" xml:space="preserve">
+    <value>Pontos Negros/elevada sinistralidade</value>
+  </data>
+  <data name="ltl_AirbagEsplosi" xml:space="preserve">
+    <value>AirBag explodida</value>
+  </data>
+  <data name="ltl_Chiamanti" xml:space="preserve">
+    <value>Chamadores</value>
+  </data>
+  <data name="ltl_ChiusuraSinistro" xml:space="preserve">
+    <value>Fechando Esquerda</value>
+  </data>
+  <data name="ltl_DataIcidente" xml:space="preserve">
+    <value>Data de Incidentes</value>
+  </data>
+  <data name="ltl_DataImportazioneDW" xml:space="preserve">
+    <value>Importação de dados DigiWrite</value>
+  </data>
+  <data name="ltl_DateGenerali" xml:space="preserve">
+    <value>Datas Geral</value>
+  </data>
+  <data name="ltl_DatiScatoleNere" xml:space="preserve">
+    <value>Dados caixas pretas</value>
+  </data>
+  <data name="ltl_EsportaRiepilogo" xml:space="preserve">
+    <value>Resumo de exportação</value>
+  </data>
+  <data name="ltl_FeritiPresenti" xml:space="preserve">
+    <value>Presente Feridos</value>
+  </data>
+  <data name="ltl_FotoPresenti" xml:space="preserve">
+    <value>Fotos apresentadas</value>
+  </data>
+  <data name="ltl_InfoInserimento" xml:space="preserve">
+    <value>Informação entrar</value>
+  </data>
+  <data name="ltl_LuogoIncidente" xml:space="preserve">
+    <value>Colocar Acidente</value>
+  </data>
+  <data name="ltl_PedoniPresenti" xml:space="preserve">
+    <value>Pedestres Presentes</value>
+  </data>
+  <data name="ltl_PertinenzeDanneggiate" xml:space="preserve">
+    <value>Aparelhos Danificados</value>
+  </data>
+  <data name="ltl_PRA" xml:space="preserve">
+    <value>PRA</value>
+  </data>
+  <data name="ltl_PraticaSversamentCollegata" xml:space="preserve">
+    <value>Derramamento prática Conectado</value>
+  </data>
+  <data name="ltl_TestimoniPresenti" xml:space="preserve">
+    <value>Testemunhas Presentes</value>
+  </data>
+  <data name="ltl_TipoChiamante" xml:space="preserve">
+    <value>Tipo de Chamador</value>
+  </data>
+  <data name="ltl_TipoVeicolo" xml:space="preserve">
+    <value>Tipo de Veículo</value>
+  </data>
+  <data name="ltl_TrasportoCarroattrezzi" xml:space="preserve">
+    <value>Transporte Carroattrezzi</value>
+  </data>
+  <data name="ltl_UltimaModifica" xml:space="preserve">
+    <value>última alteração</value>
+  </data>
+  <data name="ltl_AggiuntaAllegato" xml:space="preserve">
+    <value>Acrescentando Anexo</value>
+  </data>
+  <data name="ltl_AllegatiIncidente" xml:space="preserve">
+    <value>Anexos de Acidentes</value>
+  </data>
+  <data name="ltl_AnnullaDocTra" xml:space="preserve">
+    <value>Anular Doc . Transparência</value>
+  </data>
+  <data name="ltl_ChiuduDocTra" xml:space="preserve">
+    <value>Fechar Doc . Transparência</value>
+  </data>
+  <data name="ltl_CodiceElemento" xml:space="preserve">
+    <value>Código Elemento</value>
+  </data>
+  <data name="ltl_Contatore" xml:space="preserve">
+    <value>Contador</value>
+  </data>
+  <data name="ltl_CorpoIntervenuto" xml:space="preserve">
+    <value>Corpo interveio</value>
+  </data>
+  <data name="ltl_FotoNo" xml:space="preserve">
+    <value>Fotos não permitido pela cidade</value>
+  </data>
+  <data name="ltl_FotoNoForzeOrdine" xml:space="preserve">
+    <value>Fotos não permitidos pela agência de aplicação da lei interveio</value>
+  </data>
+  <data name="ltl_GeneraSversamento" xml:space="preserve">
+    <value>Gera derramamento</value>
+  </data>
+  <data name="ltl_GradoDanno" xml:space="preserve">
+    <value>Pode danificar</value>
+  </data>
+  <data name="ltl_Grave" xml:space="preserve">
+    <value>Grave</value>
+  </data>
+  <data name="ltl_GravitaIncidente" xml:space="preserve">
+    <value>Incidente de gravidade</value>
+  </data>
+  <data name="ltl_InformazioniDocumentoTrasparenza" xml:space="preserve">
+    <value>Informações do Documento Transparência</value>
+  </data>
+  <data name="ltl_InsDocTra" xml:space="preserve">
+    <value>Digite Doc . Transparência</value>
+  </data>
+  <data name="ltl_Latitudine" xml:space="preserve">
+    <value>Latitude</value>
+  </data>
+  <data name="ltl_LatitudineArrivo" xml:space="preserve">
+    <value>Chegada latitude</value>
+  </data>
+  <data name="ltl_Lieve" xml:space="preserve">
+    <value>Leve</value>
+  </data>
+  <data name="ltl_ListaDocumenti" xml:space="preserve">
+    <value>Lista de documentos</value>
+  </data>
+  <data name="ltl_Longitudine" xml:space="preserve">
+    <value>Longitude</value>
+  </data>
+  <data name="ltl_LongitudineArrivo" xml:space="preserve">
+    <value>Chegada longitude</value>
+  </data>
+  <data name="ltl_Medio" xml:space="preserve">
+    <value>Média</value>
+  </data>
+  <data name="ltl_Morti" xml:space="preserve">
+    <value>Morto</value>
+  </data>
+  <data name="ltl_noccupanti" xml:space="preserve">
+    <value>N ° Ocupantes</value>
+  </data>
+  <data name="ltl_NoteSullaNotifica" xml:space="preserve">
+    <value>Notas sobre a notificação</value>
+  </data>
+  <data name="ltl_NumeroFeriti" xml:space="preserve">
+    <value>Número de feridos</value>
+  </data>
+  <data name="ltl_NumeroMorti" xml:space="preserve">
+    <value>Número de mortes</value>
+  </data>
+  <data name="ltl_NumeroPedoni" xml:space="preserve">
+    <value>Número de pedestres</value>
+  </data>
+  <data name="ltl_NumeroStrada" xml:space="preserve">
+    <value>Estrada número</value>
+  </data>
+  <data name="ltl_NumeroTestimoni" xml:space="preserve">
+    <value>Números de testemunhas</value>
+  </data>
+  <data name="ltl_presenzaFeriti" xml:space="preserve">
+    <value>Presença feridos</value>
+  </data>
+  <data name="ltl_PresenzaPedoni" xml:space="preserve">
+    <value>Presença pedestres</value>
+  </data>
+  <data name="ltl_PresenzaTestimoni" xml:space="preserve">
+    <value>Testemunhas lá</value>
+  </data>
+  <data name="ltl_ProvinciaOperatoreIntervenuto" xml:space="preserve">
+    <value>Falando província operador</value>
+  </data>
+  <data name="ltl_RicercaFornitori" xml:space="preserve">
+    <value>Busca fornecedores</value>
+  </data>
+  <data name="ltl_Richiesto" xml:space="preserve">
+    <value>Necessário</value>
+  </data>
+  <data name="ltl_Riferito" xml:space="preserve">
+    <value>Relatado</value>
+  </data>
+  <data name="ltl_SalvaDocTRa" xml:space="preserve">
+    <value>Guardar Doc . Transparência</value>
+  </data>
+  <data name="ltl_StatisticaMezziIntervenuti" xml:space="preserve">
+    <value>Intervenção estatísticas Meios</value>
+  </data>
+  <data name="ltl_VeicoloInSosta" xml:space="preserve">
+    <value>Veículo estacionado?</value>
+  </data>
+  <data name="ltl_Verificato" xml:space="preserve">
+    <value>Verificado</value>
+  </data>
+  <data name="ltl_InterventiAperti" xml:space="preserve">
+    <value>Intervenções Abertas</value>
+  </data>
+  <data name="ltl_InterventoAperto" xml:space="preserve">
+    <value>Intervenção Aberta</value>
+  </data>
+  <data name="ltl_OrariOperatoriAggiuntivi" xml:space="preserve">
+    <value>Outros operadores de auxílio</value>
+  </data>
+  <data name="ltl_FunzioneNonAutorizzata" xml:space="preserve">
+    <value>Função não autorizada</value>
+  </data>
+  <data name="ltl_Messaggio" xml:space="preserve">
+    <value>Mensagem</value>
+  </data>
+  <data name="ltl_MessaggioFunzioneNonAutorizzata" xml:space="preserve">
+    <value>A função solicitada não está disponível nesta vista</value>
+  </data>
+  <data name="ltl_rif" xml:space="preserve">
+    <value>referência</value>
+  </data>
+  <data name="ltr_ilDocumento" xml:space="preserve">
+    <value>O Documento</value>
+  </data>
+  <data name="ltr_numero" xml:space="preserve">
+    <value>número</value>
+  </data>
+  <data name="ltr_salvatoCorrettamente" xml:space="preserve">
+    <value>foi gravado corretamente.</value>
+  </data>
+</root>

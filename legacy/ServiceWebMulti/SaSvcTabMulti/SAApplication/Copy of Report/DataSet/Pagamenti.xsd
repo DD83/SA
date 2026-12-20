@@ -1,0 +1,119 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<xs:schema id="Pagamenti"
+                  targetNamespace="http://tempuri.org/Pagamenti.xsd"
+                  elementFormDefault="qualified"
+                  attributeFormDefault="qualified"
+                  xmlns="http://tempuri.org/Pagamenti.xsd"
+                  xmlns:mstns="http://tempuri.org/Pagamenti.xsd"
+                  xmlns:xs="http://www.w3.org/2001/XMLSchema"
+                  xmlns:msdata="urn:schemas-microsoft-com:xml-msdata"
+                  xmlns:msprop="urn:schemas-microsoft-com:xml-msprop">
+    <xs:element name="Pagamenti" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:EnableTableAdapterManager="true">
+        <xs:complexType>
+			<xs:choice minOccurs="0" maxOccurs="unbounded">
+				<xs:element name="Pagamento" >
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="IDDatiDocumento" type="xs:int" minOccurs="0" />
+							<xs:element name="Numero" type="xs:string" minOccurs="0" />
+							<xs:element name="Anno" type="xs:int" minOccurs="0" />
+							<xs:element name="DataCreazione" type="xs:date" minOccurs="0" />
+							<xs:element name="Note" type="xs:string" minOccurs="0" />
+							<xs:element name="Nominativo" type="xs:string" minOccurs="0" />
+              <xs:element name="Piva" type="xs:string" minOccurs="0" />
+							<xs:element name="Indirizzo" type="xs:string" minOccurs="0" />
+							<xs:element name="Cap" type="xs:string" minOccurs="0" />
+							<xs:element name="Comune" type="xs:string" minOccurs="0" />
+							<xs:element name="Provincia" type="xs:string" minOccurs="0" />
+							<xs:element name="Fax" type="xs:string" minOccurs="0" />
+							<xs:element name="ImportoPagamento" type="xs:decimal" minOccurs="0" />
+							<xs:element name="CompetenzaDal" type="xs:date" minOccurs="0" />
+							<xs:element name="CompetenzaAl" type="xs:date" minOccurs="0" />
+							<xs:element name="CompetenzaSaldiDal" type="xs:date" minOccurs="0" />
+							<xs:element name="CompetenzaSaldiAl" type="xs:date" minOccurs="0" />
+              <xs:element name="FiglioStrategieAvanzate" type="xs:boolean" minOccurs="0" />
+              <xs:element name="Descrizione" type="xs:string" minOccurs="0" />
+              <xs:element name="CIG" type="xs:string" minOccurs="0" />
+              <xs:element name="IBAN" type="xs:string" minOccurs="0" />
+              <xs:element name="Banca" type="xs:string" minOccurs="0" />
+              <xs:element name="NumeroFattura" type="xs:string" minOccurs="0" />
+              <xs:element name="DataFattura" type="xs:date" minOccurs="0" />
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+				<xs:element name="Riepilogo" >
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="Oggetto" type="xs:string" minOccurs="0" />
+							<xs:element name="Conteggio" type="xs:int" minOccurs="0" />
+							<xs:element name="ImportoMaturato" type="xs:decimal" minOccurs="0" />
+              <xs:element name="ImportoFatturato" type="xs:decimal" minOccurs="0" />
+							<xs:element name="ImportoResiduoSA" type="xs:decimal" minOccurs="0" />
+              <xs:element name="ImportoRA" type="xs:decimal" minOccurs="0" />
+              <xs:element name="ImportoIVA" type="xs:decimal" minOccurs="0" />
+              <xs:element name="PercentualeIVA" type="xs:decimal" minOccurs="0" />
+            </xs:sequence>
+					</xs:complexType>
+				</xs:element>
+				<xs:element name="Dettaglio" >
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="IDDatiDocPratica" type="xs:int" minOccurs="0" />
+							<xs:element name="NumeroPratica" type="xs:string" minOccurs="0" />
+							<xs:element name="DataSinistro" type="xs:date" minOccurs="0" />
+              <xs:element name="CIG" type="xs:string" minOccurs="0" />
+							<xs:element name="IDDatiDocProforma" type="xs:int" minOccurs="0" />
+							<xs:element name="NumeroProforma" type="xs:string" minOccurs="0" />
+							<xs:element name="DataProforma" type="xs:date" minOccurs="0" />
+							<xs:element name="Oggetto" type="xs:string" minOccurs="0" />
+							<xs:element name="ImportoMaturato" type="xs:decimal" minOccurs="0" />
+              <xs:element name="Comune" type="xs:string" minOccurs="0" />
+              <xs:element name="IndirizzoIncidente" type="xs:string" minOccurs="0" />
+              <xs:element name="CLO" type="xs:string" minOccurs="0" />
+              <xs:element name="ImportoFatturato" type="xs:decimal" minOccurs="0" />
+							<xs:element name="ImportoResiduoSA" type="xs:decimal" minOccurs="0" />
+              <xs:element name="ImportoRA" type="xs:decimal" minOccurs="0" />
+            </xs:sequence>
+					</xs:complexType>
+				</xs:element>
+					<xs:element name="Acconti" >
+					<xs:complexType>
+						<xs:sequence>
+						  <xs:element name="Oggetto" type="xs:string" minOccurs="0" />
+							<xs:element name="DataAcconto" type="xs:date" minOccurs="0" />
+							<xs:element name="Importo" type="xs:decimal" minOccurs="0" />
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+				<xs:element name="Infrazioni" >
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="NumeroPratica" type="xs:string" minOccurs="0" />
+							<xs:element name="DataRichiamo" type="xs:date" minOccurs="0" />
+              <xs:element name="TipoTariffario" type="xs:string" minOccurs="0" />
+							<xs:element name="ImportoSanzione" type="xs:decimal" minOccurs="0" />
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+        <xs:element name="Adempimenti" >
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="DataAdempimento" type="xs:date" minOccurs="0" />
+              <xs:element name="NumeroPratica" type="xs:string" minOccurs="0" />
+              <xs:element name="Descrizione" type="xs:string" minOccurs="0" />
+              <xs:element name="Importo" type="xs:decimal" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="RiepilogoAnno" >
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="Anno" type="xs:int" minOccurs="0" />
+              <xs:element name="Importo" type="xs:decimal" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>        
+      </xs:choice>
+        </xs:complexType>
+    </xs:element>
+</xs:schema>

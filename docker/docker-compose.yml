@@ -1,0 +1,42 @@
+# Avvio:  cd docker && cp .env.example .env && docker compose up --build
+# Con SQL Server locale:  docker compose --profile localdb up --build
+name: sa
+
+services:
+  api:
+    build: ../backend
+    environment:
+      ASPNETCORE_ENVIRONMENT: ${ASPNETCORE_ENVIRONMENT:-Production}
+      ConnectionStrings__SaDatabase: ${SA_DB_CONNECTION}
+      Jwt__Key: ${JWT_KEY}
+    ports:
+      - "5080:8080"
+    restart: unless-stopped
+
+  web:
+    build: ../frontend
+    depends_on:
+      - api
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+
+  # SQL Server in locale (facoltativo). Su Mac Apple Silicon gira in emulazione:
+  # in Docker Desktop attiva "Use Rosetta for x86_64/amd64 emulation on Apple Silicon".
+  sqlserver:
+    profiles: ["localdb"]
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    platform: linux/amd64
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD}
+      MSSQL_PID: Developer
+    ports:
+      - "1433:1433"
+    volumes:
+      - sqldata:/var/opt/mssql
+      - ./backup:/backup
+    restart: unless-stopped
+
+volumes:
+  sqldata:

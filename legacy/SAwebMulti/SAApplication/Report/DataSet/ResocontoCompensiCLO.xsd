@@ -1,0 +1,46 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<xs:schema id="ResocontoCompensiCLO"
+                  targetNamespace="http://tempuri.org/ResocontoCompensiCLO.xsd"
+                  elementFormDefault="qualified"
+                  attributeFormDefault="qualified"
+                  xmlns="http://tempuri.org/ResocontoCompensiCLO.xsd"
+                  xmlns:mstns="http://tempuri.org/ResocontoCompensiCLO.xsd"
+                  xmlns:xs="http://www.w3.org/2001/XMLSchema"
+                  xmlns:msdata="urn:schemas-microsoft-com:xml-msdata"
+                  xmlns:msprop="urn:schemas-microsoft-com:xml-msprop">
+	<xs:element name="ResocontoCompensiCLO" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:EnableTableAdapterManager="true">
+		<xs:complexType>
+			<xs:choice minOccurs="0" maxOccurs="unbounded">
+				<xs:element name="Titolo">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="Titolo" type="xs:string" minOccurs="0" />
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+				<xs:element name="ResocontoCompensiCLO">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="CLO" type="xs:string" minOccurs="0" />
+							<xs:element name="Totale" type="xs:decimal" minOccurs="0" />
+							<xs:element name="ConteggioConVeicoli" type="xs:int" minOccurs="0" />
+							<xs:element name="ConVeicoli" type="xs:decimal" minOccurs="0" />
+							<xs:element name="ConteggioSenzaVeicoli" type="xs:int" minOccurs="0" />
+							<xs:element name="SenzaVeicoli" type="xs:decimal" minOccurs="0" />
+							<xs:element name="ConteggioStraordinarioConFornitori" type="xs:int" minOccurs="0" />
+							<xs:element name="StraordinarioConFornitori" type="xs:decimal" minOccurs="0" />
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+				<xs:element name="Grafico">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="Categoria" type="xs:string" minOccurs="0" />
+							<xs:element name="Totale" type="xs:decimal" minOccurs="0" />
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+			</xs:choice>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

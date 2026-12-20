@@ -1,0 +1,2 @@
+﻿<%@ ServiceHost Service="SAServices.ServiceManager.Services.ServiceAuthorization" %>
+
