@@ -93,7 +93,7 @@ public sealed class SqlAssicurazioniRepository(ISqlConnectionFactory connections
             """, new { id }, cancellationToken: ct))).ToList();
         return new SchedaAssicurazione
         {
-            Id = r.Id, CodiceTipo = r.CodiceTipo, Denominazione = r.Denominazione, CodiceFiscale = r.CodiceFiscale, PartitaIva = r.PartitaIva,
+            Id = r.Id, IdUtente = r.IdUtente, CodiceTipo = r.CodiceTipo, Denominazione = r.Denominazione, CodiceFiscale = r.CodiceFiscale, PartitaIva = r.PartitaIva,
             Indirizzo = r.Indirizzo, Civico = r.Civico, Cap = r.Cap, Comune = r.Comune, SiglaProvincia = r.SiglaProvincia, Regione = r.Regione,
             Gruppo = r.Gruppo,
             Dati = new DatiAssicurazione

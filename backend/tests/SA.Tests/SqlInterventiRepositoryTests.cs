@@ -41,9 +41,13 @@ public sealed class SqlInterventiRepositoryTests : IAsyncLifetime
             SET IDENTITY_INSERT DatiDocumenti OFF;
             INSERT Pratiche (IDDatiDocumento) VALUES (900);
             INSERT TipiFornitori VALUES (1, 'CLO'), (2, 'enti'), (3, 'ALTRO');
+            SET IDENTITY_INSERT Utenti ON;
             INSERT Utenti (IDUtente, Nome, Cognome) VALUES (10, 'Mario', 'Rossi'), (20, 'Ana', 'Silva'), (30, NULL, N'Câmara de Lisboa');
+            SET IDENTITY_INSERT Utenti OFF;
             INSERT Fornitori (IDFornitore, IDUtente, IDTipoFornitore, Abilitato) VALUES (1, 10, 1, 1), (2, 20, 1, 0), (3, 10, 3, 1), (4, 30, 2, 1);
-            INSERT Indirizzi VALUES (1, 'Rua Augusta', '10', '1100-053', 'Lisboa', 'Lisboa', 'LX', 'Lisboa');
+            SET IDENTITY_INSERT Indirizzi ON;
+            INSERT Indirizzi (IDIndirizzo, Indirizzo, Civico, Cap, Comune, Provincia, SiglaProvincia, Regione) VALUES (1, 'Rua Augusta', '10', '1100-053', 'Lisboa', 'Lisboa', 'LX', 'Lisboa');
+            SET IDENTITY_INSERT Indirizzi OFF;
             UPDATE Fornitori SET IDIndirizzoResidenza = 1, IBAN = 'PT50000201231234567890154' WHERE IDFornitore = 1;
             INSERT ContattiTest (idutente, TipoContatto, Valore, Referente, predefinito) VALUES (10, 'Telefono', '+351 210 000 000', NULL, 1);
             INSERT VeicoliTest VALUES (1, 'AA-00-BB', NULL, NULL, 'Iveco', NULL, 'Daily', 1, 'GPS1', NULL, NULL),
@@ -336,7 +340,9 @@ public sealed class SqlInterventiRepositoryTests : IAsyncLifetime
     {
         await using (var c = new SqlConnection(_cs))
             await c.ExecuteAsync("""
+                SET IDENTITY_INSERT Utenti ON;
                 INSERT Utenti (IDUtente, Nome, Cognome) VALUES (40, NULL, 'Fidelidade'), (41, NULL, 'Grupo Fosun'), (42, NULL, 'Tranquilidade');
+                SET IDENTITY_INSERT Utenti OFF;
                 INSERT TipiAssicurazioni VALUES (1, 'Ass', 'Seguradora'), (2, 'GrupAss', 'Grupo');
                 INSERT Assicurazioni (IDAssicurazione, IDUtente, IDTipoAssicurazione, IDAssicurazionePadre, Cancellato) VALUES
                     (1, 40, 1, 2, 0), (2, 41, 2, NULL, 0), (3, 42, 1, NULL, 1);
@@ -360,6 +366,45 @@ public sealed class SqlInterventiRepositoryTests : IAsyncLifetime
         Assert.Null(s!.Dati.IdGruppo);
         Assert.Equal(123, s.Dati.CodiceAnia);
         Assert.Null(await repo.LeggiAsync(3, default));
+    }
+
+    [SkippableSqlFact]
+    public async Task Soggetti_su_sql_server()
+    {
+        await using (var c = new SqlConnection(_cs))
+            await c.ExecuteAsync("""
+                INSERT Province VALUES (1, 1, 'LX', 'Lisboa'), (2, 2, 'PO', 'Porto');
+                INSERT Comuni VALUES (100, 1, 'Lisboa', '1000'), (101, 1, 'Loures', '2670'), (200, 2, 'Porto', '4000');
+                INSERT TipiContatti VALUES (1, 'Email', 'Email', 1), (2, 'Tel', 'Telefone', 2);
+                """);
+        var repo = new SA.Infrastructure.Soggetti.SqlSoggettiRepository(new Factory(_cs));
+        Assert.Equal(["Lisboa", "Loures"], (await repo.CercaComuniAsync("L", default)).Select(c => c.Nome));
+        Assert.Equal("PO", (await repo.ComuneAsync(200, default))!.SiglaProvincia);
+
+        var s = await repo.LeggiAsync(20, default);
+        Assert.Null(s!.Indirizzo);
+        await repo.SalvaAsync(s with
+        {
+            Cognome = "Silva Reboques", Nome = null, PartitaIva = "501234567",
+            Indirizzo = new() { Indirizzo = "Rua do Ouro", Civico = "5", IdComune = 100 },
+            Contatti = [new() { IdTipoContatto = 1, Valore = "ana@example.pt", Predefinito = true }, new() { IdTipoContatto = 2, Valore = "210000000" }],
+        }, default);
+        s = await repo.LeggiAsync(20, default);
+        Assert.Equal("Silva Reboques", s!.Cognome);
+        Assert.Equal("Lisboa", s.Indirizzo!.Comune);
+        Assert.Equal("LX", s.Indirizzo.SiglaProvincia);
+        Assert.Equal(2, s.Contatti.Count);
+
+        // Modifico l'email, tolgo il telefono, sposto l'indirizzo: la riga di Indirizzi resta la stessa.
+        var email = s.Contatti.Single(c => c.IdTipoContatto == 1);
+        await repo.SalvaAsync(s with { Indirizzo = s.Indirizzo with { IdComune = 200 }, Contatti = [email with { Valore = "geral@example.pt" }] }, default);
+        s = await repo.LeggiAsync(20, default);
+        Assert.Equal("geral@example.pt", Assert.Single(s!.Contatti).Valore);
+        Assert.Equal("Porto", s.Indirizzo!.Comune);
+        await using var c2 = new SqlConnection(_cs);
+        Assert.Equal(1, await c2.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM Contatti"));
+        Assert.Equal(1, await c2.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM Indirizzi WHERE IDComune IS NOT NULL"));
+        Assert.Equal(1, await c2.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM Utenti WHERE IDUtente = 20 AND IDIndirizzoRecapito = IDIndirizzoResidenza"));
     }
 
     [SkippableSqlFact]

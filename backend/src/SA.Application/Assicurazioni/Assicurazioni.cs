@@ -49,6 +49,7 @@ public sealed record VoceSemplice(int Id, string? Nome);
 public sealed record SchedaAssicurazione
 {
     public int Id { get; init; }
+    public int IdUtente { get; init; }
     public string? CodiceTipo { get; init; }
     public string? Denominazione { get; init; }
     public string? CodiceFiscale { get; init; }

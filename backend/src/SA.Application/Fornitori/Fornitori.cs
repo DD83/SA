@@ -85,6 +85,8 @@ public sealed record DatiModificabiliFornitore
 public sealed record SchedaFornitore
 {
     public int Id { get; init; }
+    /// <summary>Riga di Utenti con anagrafica, indirizzo e contatti del fornitore.</summary>
+    public int IdUtente { get; init; }
     public string? CodiceTipoFornitore { get; init; }
     public string? TipoFornitore { get; init; }
     public string? Nominativo { get; init; }

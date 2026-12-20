@@ -12,6 +12,7 @@ using SA.Application.Strade;
 using SA.Application.Tariffari;
 using SA.Application.Utenti;
 using SA.Application.Assicurazioni;
+using SA.Application.Soggetti;
 
 namespace SA.Application;
 
@@ -31,6 +32,8 @@ public static class DependencyInjection
         services.AddScoped<TariffariService>();
         services.AddScoped<UtentiService>();
         services.AddScoped<AssicurazioniService>();
+        services.AddScoped<AccessoSoggetti>();
+        services.AddScoped<SoggettiService>();
         return services;
     }
 }

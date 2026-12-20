@@ -111,7 +111,7 @@ public sealed class SqlFornitoriRepository(ISqlConnectionFactory connections) : 
 
         return new SchedaFornitore
         {
-            Id = r.Id, CodiceTipoFornitore = r.CodiceTipoFornitore, TipoFornitore = r.TipoFornitore, Nominativo = r.Nominativo,
+            Id = r.Id, IdUtente = r.IdUtente ?? 0, CodiceTipoFornitore = r.CodiceTipoFornitore, TipoFornitore = r.TipoFornitore, Nominativo = r.Nominativo,
             Cognome = r.Cognome, Nome = r.Nome, CodiceFiscale = r.CodiceFiscale, PartitaIva = r.PartitaIva,
             Indirizzo = r.Indirizzo, Civico = r.Civico, Cap = r.Cap, Comune = r.Comune, SiglaProvincia = r.SiglaProvincia, Regione = r.Regione,
             NumeroIscrizioneRea = r.NumeroIscrizioneRea, NumeroIscrizioneAlbo = r.NumeroIscrizioneAlbo,

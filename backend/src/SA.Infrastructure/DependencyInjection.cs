@@ -23,6 +23,8 @@ using SA.Application.Utenti;
 using SA.Infrastructure.Utenti;
 using SA.Application.Assicurazioni;
 using SA.Infrastructure.Assicurazioni;
+using SA.Application.Soggetti;
+using SA.Infrastructure.Soggetti;
 using SA.Application.Interventi;
 using SA.Infrastructure.Interventi;
 
@@ -46,6 +48,7 @@ public static class DependencyInjection
         services.AddScoped<ITariffariRepository, SqlTariffariRepository>();
         services.AddScoped<IUtentiRepository, SqlUtentiRepository>();
         services.AddScoped<IAssicurazioniRepository, SqlAssicurazioniRepository>();
+        services.AddScoped<ISoggettiRepository, SqlSoggettiRepository>();
 
         var allegati = configuration.GetSection(AllegatiOptions.Section).Get<AllegatiOptions>() ?? new AllegatiOptions();
         services.AddSingleton(allegati);

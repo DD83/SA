@@ -11,7 +11,8 @@ CREATE VIEW VistaPratiche AS SELECT d.IDDatiDocumento, d.Numero FROM DatiDocumen
 GO
 CREATE TABLE TipiFornitori (IDTipoFornitore int PRIMARY KEY, Codice nvarchar(10));
 GO
-CREATE TABLE Utenti (IDUtente int PRIMARY KEY, Nome nvarchar(100), Cognome nvarchar(100), Interno bit NULL, IDIndirizzoResidenza int NULL,
+CREATE TABLE Utenti (IDUtente int IDENTITY PRIMARY KEY, Nome nvarchar(100), Cognome nvarchar(100), Interno bit NULL, IDIndirizzoResidenza int NULL,
+    IDIndirizzoRecapito int NULL, IDTipoPersona int NOT NULL DEFAULT 2,
     CodiceFiscale varchar(16) NULL, PartitaIva varchar(11) NULL);
 GO
 CREATE TABLE Logins (IDUtente int PRIMARY KEY, UserID varchar(50), Password varchar(50), DataInizio datetime NULL, DataFine datetime NULL);
@@ -31,7 +32,7 @@ CREATE VIEW VistaFornitori AS
     FROM Fornitori f INNER JOIN TipiFornitori tf ON tf.IDTipoFornitore = f.IDTipoFornitore
     LEFT JOIN Utenti u ON u.IDUtente = f.IDUtente;
 GO
-CREATE TABLE Indirizzi (IDIndirizzo int PRIMARY KEY, Indirizzo nvarchar(200), Civico nvarchar(20), Cap nvarchar(10),
+CREATE TABLE Indirizzi (IDIndirizzo int IDENTITY PRIMARY KEY, IDComune int NULL, Indirizzo nvarchar(200), Civico nvarchar(20), Cap nvarchar(10),
     Comune nvarchar(100), Provincia nvarchar(100), SiglaProvincia nvarchar(5), Regione nvarchar(100));
 GO
 CREATE VIEW VistaIndirizzi AS SELECT * FROM Indirizzi;
@@ -143,4 +144,17 @@ GO
 CREATE TABLE Assicurazioni (IDAssicurazione int PRIMARY KEY, IDUtente int, Note varchar(500) NULL, IDTipoAssicurazione int, IDAssicurazionePadre int NULL,
     IDUtenteOperatore int NULL, DataOperazione datetime NULL, Cancellato bit NULL, InvioMailTrasparenza bit NULL, EmailTrasparenza varchar(100) NULL,
     EmailResocontiTrasparenza varchar(100) NULL, CodiceAnia int NULL);
+GO
+
+CREATE TABLE Province (IDProvincia int PRIMARY KEY, IDRegione int, Sigla char(2), Provincia varchar(30));
+GO
+CREATE TABLE Comuni (IDComune int PRIMARY KEY, IDProvincia int, Comune varchar(50), Cap nvarchar(10));
+GO
+CREATE TABLE TipiContatti (IDTipoContatto int PRIMARY KEY, Codice varchar(50), TipoContatto varchar(50), Ordine int NULL);
+GO
+CREATE TABLE Contatti (IDContatto int IDENTITY PRIMARY KEY, IDTipoContatto int NOT NULL, Valore varchar(200) NOT NULL, Referente varchar(200) NULL, Predefinito bit NOT NULL);
+GO
+CREATE TABLE CollegamentiContattiUtenti (IDCollegamentoContattoUtente int IDENTITY PRIMARY KEY, IDUtente int, IDContatto int);
+GO
+CREATE TABLE CollegamentiSediAssicurazione (ID int IDENTITY PRIMARY KEY, IDContatto int NULL);
 GO
