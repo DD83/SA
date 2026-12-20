@@ -69,6 +69,15 @@ public class AuthApiTests(AuthApiTests.Factory factory) : IClassFixture<AuthApiT
         Assert.Equal(HttpStatusCode.Unauthorized, res.StatusCode);
     }
 
+    [Theory]
+    [InlineData("/api/interventi/notifiche")]
+    [InlineData("/api/interventi/notifiche/conteggio")]
+    public async Task Api_interventi_richiede_login(string url)
+    {
+        var res = await factory.CreateClient().GetAsync(url);
+        Assert.Equal(HttpStatusCode.Unauthorized, res.StatusCode);
+    }
+
     [Fact]
     public async Task Health_risponde()
     {

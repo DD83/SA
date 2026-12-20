@@ -16,6 +16,10 @@ builder.Services.AddOptions<JwtOptions>()
     .ValidateDataAnnotations()
     .ValidateOnStart();
 builder.Services.AddSingleton(TimeProvider.System);
+// Fuso orario in cui il database salva le date (il vecchio sistema usava l'impostazione "Fuso").
+builder.Services.AddSingleton<SA.Application.Common.IOrologio>(sp => new SA.Application.Common.Orologio(
+    sp.GetRequiredService<TimeProvider>(),
+    TimeZoneInfo.FindSystemTimeZoneById(builder.Configuration["Sa:FusoOrario"] ?? "Europe/Lisbon")));
 builder.Services.AddSingleton<JwtTokenService>();
 
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJwtBearer();

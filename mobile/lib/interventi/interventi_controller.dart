@@ -1,0 +1,101 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+
+import '../api/api_client.dart';
+import 'archivio_locale.dart';
+import 'interventi_api.dart';
+import 'modelli.dart';
+import 'posizione.dart';
+
+/// Stato della schermata interventi: nuove notifiche dal server e interventi presi in carico.
+class InterventiController extends ChangeNotifier {
+  InterventiController(this._api, this._archivio, this._posizione, {DateTime Function()? adesso})
+      : _adesso = adesso ?? DateTime.now;
+
+  final InterventiApi _api;
+  final ArchivioLocale _archivio;
+  final LeggiPosizione _posizione;
+  final DateTime Function() _adesso;
+
+  List<Notifica> nuove = [];
+  List<InterventoAttivo> attivi = [];
+  bool caricamento = false;
+  String? errore;
+  Timer? _timer;
+
+  /// Carica i dati e controlla nuove notifiche ogni [intervallo] (le notifiche push del vecchio sistema non funzionano più).
+  Future<void> avvia({Duration intervallo = const Duration(minutes: 1)}) async {
+    attivi = await _archivio.interventi();
+    await aggiorna();
+    _timer?.cancel();
+    _timer = Timer.periodic(intervallo, (_) => aggiorna());
+  }
+
+  Future<void> aggiorna() async {
+    caricamento = true;
+    notifyListeners();
+    try {
+      nuove = await _api.notifiche();
+      errore = null;
+    } on ApiException catch (e) {
+      errore = e.message;
+    } finally {
+      caricamento = false;
+      notifyListeners();
+    }
+  }
+
+  Future<String?> prendiInCarico(Notifica n) => _esegui(() async {
+        await _api.prendiInCarico(n.idNotifica, await _archivio.idDispositivo());
+        nuove.removeWhere((x) => x.idNotifica == n.idNotifica);
+        attivi.insert(0, InterventoAttivo(notifica: n));
+        await _archivio.salvaInterventi(attivi);
+      });
+
+  Future<String?> rilascia(InterventoAttivo i) => _esegui(() async {
+        await _api.annullaPresaInCarico(i.notifica.idNotifica);
+        attivi.remove(i);
+        await _archivio.salvaInterventi(attivi);
+        await aggiorna();
+      });
+
+  Future<String?> segnaArrivo(InterventoAttivo i) => _esegui(() async {
+        final ora = _adesso();
+        await _api.arrivo(i.notifica.protocollo, ora, await _posizione());
+        i.arrivo = ora;
+        await _archivio.salvaInterventi(attivi);
+      });
+
+  Future<String?> segnaTermine(InterventoAttivo i) => _esegui(() async {
+        final ora = _adesso();
+        await _api.termineLavori(i.notifica.protocollo, ora, await _posizione());
+        i.termine = ora;
+        await _archivio.salvaInterventi(attivi);
+      });
+
+  /// Toglie dalla lista gli interventi conclusi.
+  Future<void> archiviaConclusi() async {
+    attivi.removeWhere((i) => i.concluso);
+    await _archivio.salvaInterventi(attivi);
+    notifyListeners();
+  }
+
+  /// Restituisce il messaggio d'errore, o null se tutto è andato bene.
+  Future<String?> _esegui(Future<void> Function() azione) async {
+    try {
+      await azione();
+      return null;
+    } on ApiException catch (e) {
+      return e.message;
+    } finally {
+      notifyListeners();
+    }
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
+}

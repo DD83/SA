@@ -25,4 +25,8 @@
     <ProjectReference Include="..\..\src\SA.Infrastructure\SA.Infrastructure.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <None Include="Sql\**\*.sql" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
 </Project>
