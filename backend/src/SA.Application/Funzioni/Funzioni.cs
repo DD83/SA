@@ -75,7 +75,9 @@ public sealed class FunzioniService(IFunzioniRepository repo)
     /// si riconoscono dal codice funzione. Le anagrafiche riscritte si aggiungono da sole.
     /// </summary>
     public static readonly IReadOnlyDictionary<string, string> FunzioniMigrate =
-        Anagrafiche.CatalogoAnagrafiche.Tutte.ToDictionary(d => d.CodiceFunzione, d => "/anagrafiche/" + d.Codice, StringComparer.OrdinalIgnoreCase);
+        Anagrafiche.CatalogoAnagrafiche.Tutte.Select(d => (d.CodiceFunzione, Percorso: "/anagrafiche/" + d.Codice))
+            .Concat(Fornitori.CatalogoFornitori.Tutti.Select(t => (t.CodiceFunzione, Percorso: "/fornitori/" + t.Codice)))
+            .ToDictionary(x => x.CodiceFunzione, x => x.Percorso, StringComparer.OrdinalIgnoreCase);
 
     public static string? Percorso(string? pagina) =>
         pagina is not null && PagineMigrate.TryGetValue(pagina, out var p) ? p : null;

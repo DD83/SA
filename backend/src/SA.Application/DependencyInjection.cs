@@ -7,6 +7,7 @@ using SA.Application.Interventi;
 using SA.Application.Funzioni;
 using SA.Application.Anagrafiche;
 using SA.Application.InterventiAperti;
+using SA.Application.Fornitori;
 
 namespace SA.Application;
 
@@ -21,6 +22,7 @@ public static class DependencyInjection
         services.AddScoped<FunzioniService>();
         services.AddScoped<AnagraficheService>();
         services.AddScoped<InterventiApertiService>();
+        services.AddScoped<FornitoriService>();
         return services;
     }
 }

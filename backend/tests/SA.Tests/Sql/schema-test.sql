@@ -13,10 +13,33 @@ CREATE TABLE TipiFornitori (IDTipoFornitore int PRIMARY KEY, Codice nvarchar(10)
 GO
 CREATE TABLE Utenti (IDUtente int PRIMARY KEY, Nome nvarchar(100), Cognome nvarchar(100));
 GO
-CREATE TABLE Fornitori (IDFornitore int PRIMARY KEY, IDUtente int, IDTipoFornitore int);
+CREATE TABLE Fornitori (IDFornitore int PRIMARY KEY, IDUtente int, IDTipoFornitore int,
+    Abilitato bit NULL, NonOperativo bit NOT NULL DEFAULT 0, Trasparenza bit NOT NULL DEFAULT 0, Cancellato bit NULL,
+    [DataInizioAttività] datetime NULL, [DataFineAttività] datetime NULL, NumeroIscrizioneREA int NULL, NumeroIscrizioneAlbo varchar(50) NULL,
+    DataConvenzione datetime NULL, DataScadConvenzione datetime NULL, IBAN varchar(50) NULL, Note varchar(max) NULL,
+    NoteSalaOperativa varchar(max) NULL, IDUtenteOperatore int NULL, DataOperazione datetime NULL, IDIndirizzoResidenza int NULL);
 GO
 CREATE VIEW VistaFornitori AS
-    SELECT f.*, tf.Codice AS CodiceTipoFornitore FROM Fornitori f INNER JOIN TipiFornitori tf ON tf.IDTipoFornitore = f.IDTipoFornitore;
+    SELECT f.*, tf.Codice AS CodiceTipoFornitore, tf.Codice AS TipoFornitore,
+           LTRIM(ISNULL(u.Cognome, '') + ' ' + ISNULL(u.Nome, '')) AS Nominativo, u.Cognome, u.Nome,
+           CAST(NULL AS varchar(16)) AS CodiceFiscale, CAST(NULL AS varchar(11)) AS PartitaIva
+    FROM Fornitori f INNER JOIN TipiFornitori tf ON tf.IDTipoFornitore = f.IDTipoFornitore
+    LEFT JOIN Utenti u ON u.IDUtente = f.IDUtente;
+GO
+CREATE TABLE Indirizzi (IDIndirizzo int PRIMARY KEY, Indirizzo nvarchar(200), Civico nvarchar(20), Cap nvarchar(10),
+    Comune nvarchar(100), Provincia nvarchar(100), SiglaProvincia nvarchar(5), Regione nvarchar(100));
+GO
+CREATE VIEW VistaIndirizzi AS SELECT * FROM Indirizzi;
+GO
+CREATE TABLE ContattiTest (idutente int, TipoContatto nvarchar(50), Valore nvarchar(200), Referente nvarchar(100), predefinito bit NOT NULL);
+GO
+CREATE VIEW VistaContattiUtenti AS SELECT * FROM ContattiTest;
+GO
+CREATE TABLE VeicoliTest (idfornitore int, Targa nvarchar(20), Telaio nvarchar(50), Marca nvarchar(50), MarcaTesto nvarchar(50),
+    Modello nvarchar(50), ModelloTesto nvarchar(50), GPSAttivo bit NULL, NumeroSerialeGPS nvarchar(50), MatricolaDotazione nvarchar(50),
+    DataCancellazione datetime NULL);
+GO
+CREATE VIEW VistaVeicoliFornitori AS SELECT * FROM VeicoliTest;
 GO
 CREATE TABLE CollegamentiPraticheFornitori (
     IDCollegamentoPraticaFornitore int IDENTITY PRIMARY KEY, IDDatiDocPratica int, IDFornitore int,

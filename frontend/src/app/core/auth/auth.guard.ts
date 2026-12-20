@@ -28,3 +28,11 @@ export const anagraficaGuard: CanActivateFn = (route) => {
     .puo('/anagrafiche/' + route.paramMap.get('codice'))
     .pipe(map((ok) => (ok ? true : router.createUrlTree(['/anagrafiche']))));
 };
+
+/** Fornitori (CLO, Enti, Periti, ...): stessa regola, sulla voce /fornitori/<tipo> del menu. */
+export const fornitoreGuard: CanActivateFn = (route) => {
+  const router = inject(Router);
+  return inject(MenuService)
+    .puo('/fornitori/' + route.paramMap.get('tipo'))
+    .pipe(map((ok) => (ok ? true : router.createUrlTree(['/anagrafiche']))));
+};

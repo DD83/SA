@@ -1,0 +1,94 @@
+<section class="pagina">
+  <header class="testata">
+    <div>
+      <p class="briciole"><a routerLink="/anagrafiche">{{ 'anag.titolo' | t }}</a></p>
+      <h1>{{ (info()?.titolo ?? '') | t }}</h1>
+    </div>
+  </header>
+
+  <form class="filtri" (ngSubmit)="cerca(1)">
+    <label>
+      <span>{{ 'ltl_Denominazione' | t }}</span>
+      <input id="f-denominazione" name="denominazione" [(ngModel)]="filtri.denominazione" />
+    </label>
+    <label>
+      <span>{{ 'ltl_Regione' | t }}</span>
+      <input id="f-regione" name="regione" [(ngModel)]="filtri.regione" />
+    </label>
+    <label>
+      <span>{{ 'ltl_Provincia' | t }}</span>
+      <input id="f-provincia" name="provincia" [(ngModel)]="filtri.provincia" />
+    </label>
+    <label>
+      <span>{{ 'ltl_Comune' | t }}</span>
+      <input id="f-comune" name="comune" [(ngModel)]="filtri.comune" />
+    </label>
+    <label>
+      <span>{{ 'ltl_Abilitato' | t }}</span>
+      <select id="f-abilitato" name="abilitato" [(ngModel)]="filtri.abilitato">
+        <option value="si">{{ 'fornitori.soloAbilitati' | t }}</option>
+        <option value="no">{{ 'fornitori.disabilitati' | t }}</option>
+        <option value="">{{ 'fornitori.tutti' | t }}</option>
+      </select>
+    </label>
+    <div class="bottoni">
+      <button type="submit">{{ 'ltl_Cerca' | t }}</button>
+      <button type="button" class="secondario" (click)="azzera()">{{ 'app.azzera' | t }}</button>
+    </div>
+  </form>
+
+  @if (errore(); as e) {
+    <div class="alert" role="alert">{{ e | t }}</div>
+  }
+
+  <div class="riquadro">
+    <table>
+      <thead>
+        <tr>
+          <th>{{ 'ltl_Nominativo' | t }}</th>
+          <th>{{ 'ltl_Comune' | t }}</th>
+          <th>{{ 'ltl_Provincia' | t }}</th>
+          <th>{{ 'ltl_Regione' | t }}</th>
+          <th>{{ 'ltl_PartitaIva' | t }}</th>
+          <th>{{ 'ltl_Abilitato' | t }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (r of elenco()?.righe ?? []; track r.id) {
+          <tr tabindex="0" (click)="apri(r)" (keydown.enter)="apri(r)">
+            <td>
+              {{ r.nominativo }}
+              @if (r.nonOperativo) {
+                <span class="etichetta grigia">{{ 'ltl_NonOperativo' | t }}</span>
+              }
+            </td>
+            <td>{{ r.comune }}</td>
+            <td>{{ r.siglaProvincia }}</td>
+            <td>{{ r.regione }}</td>
+            <td>{{ r.partitaIva ?? r.codiceFiscale }}</td>
+            <td>{{ r.abilitato ? '✓' : '' }}</td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="6" class="vuoto">
+              {{ (caricamento() || !elenco() ? 'app.caricamento' : 'app.nessunRisultato') | t }}
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  @if (elenco(); as p) {
+    <footer class="piede">
+      <span>{{ 'app.trovati' | t: p.totale }}</span>
+      @if (pagine() > 1) {
+        <span class="paginazione">
+          <button type="button" [disabled]="p.pagina <= 1" (click)="cerca(p.pagina - 1)">‹</button>
+          {{ p.pagina }} / {{ pagine() }}
+          <button type="button" [disabled]="p.pagina >= pagine()" (click)="cerca(p.pagina + 1)">›</button>
+        </span>
+      }
+    </footer>
+  }
+</section>

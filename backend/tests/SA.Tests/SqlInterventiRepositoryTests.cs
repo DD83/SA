@@ -42,7 +42,12 @@ public sealed class SqlInterventiRepositoryTests : IAsyncLifetime
             INSERT Pratiche (IDDatiDocumento) VALUES (900);
             INSERT TipiFornitori VALUES (1, 'CLO'), (2, 'enti'), (3, 'ALTRO');
             INSERT Utenti VALUES (10, 'Mario', 'Rossi'), (20, 'Ana', 'Silva'), (30, NULL, N'Câmara de Lisboa');
-            INSERT Fornitori VALUES (1, 10, 1), (2, 20, 1), (3, 10, 3), (4, 30, 2);
+            INSERT Fornitori (IDFornitore, IDUtente, IDTipoFornitore, Abilitato) VALUES (1, 10, 1, 1), (2, 20, 1, 0), (3, 10, 3, 1), (4, 30, 2, 1);
+            INSERT Indirizzi VALUES (1, 'Rua Augusta', '10', '1100-053', 'Lisboa', 'Lisboa', 'LX', 'Lisboa');
+            UPDATE Fornitori SET IDIndirizzoResidenza = 1, IBAN = 'PT50000201231234567890154' WHERE IDFornitore = 1;
+            INSERT ContattiTest VALUES (10, 'Telefono', '+351 210 000 000', NULL, 1);
+            INSERT VeicoliTest VALUES (1, 'AA-00-BB', NULL, NULL, 'Iveco', NULL, 'Daily', 1, 'GPS1', NULL, NULL),
+                                      (1, 'CC-11-DD', NULL, NULL, 'Fiat', NULL, 'Ducato', 0, NULL, NULL, '2026-01-01');
             INSERT CollegamentiPraticheFornitori(IDDatiDocPratica, IDFornitore) VALUES (900, 1);
             INSERT Notifiche(IDOggetto, TipoNotifica, Protocollo, IDUtenteNotifica, Descrizione, DataInserimento)
                 VALUES (900, 'sversamento', 'PT-1', 10, 'Lisboa A1', '2026-12-19 08:00');
@@ -235,6 +240,38 @@ public sealed class SqlInterventiRepositoryTests : IAsyncLifetime
         Assert.Equal("Derrame", p.TipoIntervento);
         var clo = await repo.CloAsync([900], default);
         Assert.Equal("Rossi Mario", Assert.Single(clo).Nominativo);
+    }
+
+    [SkippableSqlFact]
+    public async Task Fornitori_su_sql_server()
+    {
+        var repo = new SA.Infrastructure.Fornitori.SqlFornitoriRepository(new Factory(_cs));
+
+        var abilitati = await repo.CercaAsync(["CLO"], new SA.Application.Fornitori.FiltriFornitori(), default);
+        Assert.Equal(1, abilitati.Totale);
+        var r = Assert.Single(abilitati.Righe);
+        Assert.Equal("Rossi Mario", r.Nominativo);
+        Assert.Equal("LX", r.SiglaProvincia);
+
+        var tutti = await repo.CercaAsync(["CLO"], new SA.Application.Fornitori.FiltriFornitori { Abilitato = null, Denominazione = "silva" }, default);
+        Assert.Equal(2, Assert.Single(tutti.Righe).Id);
+        Assert.Empty((await repo.CercaAsync(["CLO"], new SA.Application.Fornitori.FiltriFornitori { Comune = "Porto" }, default)).Righe);
+        Assert.Empty((await repo.CercaAsync(["CLO"], new SA.Application.Fornitori.FiltriFornitori { Denominazione = "%" }, default)).Righe);
+
+        var s = await repo.LeggiAsync(1, default);
+        Assert.NotNull(s);
+        Assert.Equal("CLO", s.CodiceTipoFornitore);
+        Assert.Equal("Rua Augusta", s.Indirizzo);
+        Assert.Equal("+351 210 000 000", Assert.Single(s.Contatti).Valore);
+        var v = Assert.Single(s.Veicoli);
+        Assert.Equal("Iveco", v.Marca);
+        Assert.True(v.GpsAttivo);
+
+        Assert.True(await repo.AggiornaAsync(1, s.Dati with { NonOperativo = true, Note = "Prova" }, 7, new DateTime(2026, 12, 20), default));
+        var dopo = await repo.LeggiAsync(1, default);
+        Assert.True(dopo!.Dati.NonOperativo);
+        Assert.Equal("Prova", dopo.Dati.Note);
+        Assert.Equal("PT50000201231234567890154", dopo.Dati.Iban);
     }
 }
 

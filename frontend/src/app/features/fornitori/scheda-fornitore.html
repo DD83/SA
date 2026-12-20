@@ -1,0 +1,142 @@
+<section class="pagina">
+  <header class="testata">
+    <div>
+      <p class="briciole">
+        <a routerLink="/anagrafiche">{{ 'anag.titolo' | t }}</a> ›
+        <a [routerLink]="['/fornitori', tipo()]">{{ (info()?.titolo ?? '') | t }}</a>
+      </p>
+      <h1>{{ scheda()?.nominativo }}</h1>
+    </div>
+  </header>
+
+  @if (errore(); as e) {
+    <div class="alert" role="alert">{{ e | t }}</div>
+  }
+  @if (salvato()) {
+    <div class="ok" role="status">{{ 'fornitori.salvato' | t }}</div>
+  }
+
+  @if (scheda(); as s) {
+    <div class="colonne">
+      <div class="riquadro blocco">
+        <h2>{{ 'fornitori.datiAnagrafici' | t }}</h2>
+        <dl>
+          <dt>{{ 'ltl_Nominativo' | t }}</dt>
+          <dd>{{ s.nominativo }}</dd>
+          @if (s.cognome || s.nome) {
+            <dt>{{ 'ltl_Cognome' | t }} / {{ 'ltl_Nome' | t }}</dt>
+            <dd>{{ s.cognome }} {{ s.nome }}</dd>
+          }
+          <dt>{{ 'ltl_CodiceFiscale' | t }}</dt>
+          <dd>{{ s.codiceFiscale }}</dd>
+          <dt>{{ 'ltl_PartitaIva' | t }}</dt>
+          <dd>{{ s.partitaIva }}</dd>
+          <dt>{{ 'ltl_Indirizzo' | t }}</dt>
+          <dd>
+            {{ s.indirizzo }} {{ s.civico }}<br />
+            {{ s.cap }} {{ s.comune }} @if (s.siglaProvincia) {({{ s.siglaProvincia }})} {{ s.regione }}
+          </dd>
+          @if (s.numeroIscrizioneRea) {
+            <dt>{{ 'ltl_NumIscrizioneRea' | t }}</dt>
+            <dd>{{ s.numeroIscrizioneRea }}</dd>
+          }
+          @if (s.numeroIscrizioneAlbo) {
+            <dt>{{ 'ltl_NumIscrizioneAlbo' | t }}</dt>
+            <dd>{{ s.numeroIscrizioneAlbo }}</dd>
+          }
+          @if (s.dataScadenzaConvenzione) {
+            <dt>{{ 'ltl_DataScadenzaConvenzione' | t }}</dt>
+            <dd>{{ s.dataScadenzaConvenzione | data: 'dd/MM/yyyy' }}</dd>
+          }
+        </dl>
+        <p class="nota">{{ 'fornitori.modificaInLegacy' | t }}</p>
+      </div>
+
+      @if (dati) {
+        <form class="riquadro blocco" (ngSubmit)="salva()">
+          <h2>{{ 'fornitori.datiOperativi' | t }}</h2>
+          <fieldset [disabled]="!modificabile()">
+            <div class="griglia">
+              <label class="casella"><input type="checkbox" id="d-abilitato" name="abilitato" [(ngModel)]="dati.abilitato" /> {{ 'ltl_Abilitato' | t }}</label>
+              <label class="casella"><input type="checkbox" id="d-nonOperativo" name="nonOperativo" [(ngModel)]="dati.nonOperativo" /> {{ 'ltl_NonOperativo' | t }}</label>
+              <label class="casella intera"><input type="checkbox" id="d-trasparenza" name="trasparenza" [(ngModel)]="dati.trasparenza" /> {{ 'fornitori.trasparenza' | t }}</label>
+              <label>
+                <span>{{ 'ltl_DataInizioAttivita' | t }}</span>
+                <input type="date" id="d-inizio" name="inizio" [(ngModel)]="dati.dataInizioAttivita" />
+              </label>
+              <label>
+                <span>{{ 'ltl_DataFineAttivita' | t }}</span>
+                <input type="date" id="d-fine" name="fine" [(ngModel)]="dati.dataFineAttivita" />
+              </label>
+              <label class="intera">
+                <span>{{ 'ltl_IBAN' | t }}</span>
+                <input id="d-iban" name="iban" maxlength="50" [(ngModel)]="dati.iban" />
+              </label>
+              <label class="intera">
+                <span>{{ 'ltl_Note' | t }}</span>
+                <textarea id="d-note" name="note" [(ngModel)]="dati.note"></textarea>
+              </label>
+              <label class="intera">
+                <span>{{ 'ltl_NoteSalaOperativa' | t }}</span>
+                <textarea id="d-noteSala" name="noteSala" [(ngModel)]="dati.noteSalaOperativa"></textarea>
+              </label>
+            </div>
+          </fieldset>
+          <div class="azioni">
+            <a class="secondario" [routerLink]="['/fornitori', tipo()]">{{ 'ltl_Indietro' | t }}</a>
+            @if (modificabile()) {
+              <button type="submit" [disabled]="salvataggio()">{{ 'ltl_Salva' | t }}</button>
+            }
+          </div>
+        </form>
+      }
+
+      <div class="riquadro blocco">
+        <h2>{{ 'ltl_Contatti' | t }}</h2>
+        @if (s.contatti.length) {
+          <table>
+            <tbody>
+              @for (c of s.contatti; track $index) {
+                <tr>
+                  <td>{{ c.tipo }}</td>
+                  <td>{{ c.valore }} @if (c.predefinito) {<span class="etichetta grigia">{{ 'fornitori.predefinito' | t }}</span>}</td>
+                  <td>{{ c.referente }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        } @else {
+          <p class="nota">{{ 'fornitori.nessunContatto' | t }}</p>
+        }
+      </div>
+
+      <div class="riquadro blocco">
+        <h2>{{ 'fornitori.veicoli' | t }}</h2>
+        @if (s.veicoli.length) {
+          <table>
+            <thead>
+              <tr>
+                <th>{{ 'ltl_Targa' | t }}</th>
+                <th>{{ 'ltl_Marca' | t }} / {{ 'ltl_Modello' | t }}</th>
+                <th>{{ 'ltl_GPSAttivo' | t }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (v of s.veicoli; track $index) {
+                <tr>
+                  <td>{{ v.targa ?? v.telaio }}</td>
+                  <td>{{ v.marca }} {{ v.modello }}</td>
+                  <td>{{ v.gpsAttivo ? '✓ ' + (v.numeroSerialeGps ?? '') : '' }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        } @else {
+          <p class="nota">{{ 'fornitori.nessunVeicolo' | t }}</p>
+        }
+      </div>
+    </div>
+  } @else if (!errore()) {
+    <p>{{ 'app.caricamento' | t }}</p>
+  }
+</section>

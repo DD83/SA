@@ -1,6 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TPipe } from '../../core/i18n/t.pipe';
+import { FornitoriService, TipoFornitore } from '../fornitori/fornitori.service';
 import { Anagrafica, AnagraficheService } from './anagrafiche.service';
 
 /** Elenco delle anagrafiche che l'utente può aprire. */
@@ -16,7 +17,14 @@ import { Anagrafica, AnagraficheService } from './anagrafiche.service';
             <strong>{{ a.titolo | t }}</strong>
             <small>{{ (a.permessi.modifica ? 'anag.consultaModifica' : 'anag.consulta') | t }}</small>
           </a>
-        } @empty {
+        }
+        @for (f of fornitori(); track f.codice) {
+          <a class="scheda-link" [routerLink]="['/fornitori', f.codice]">
+            <strong>{{ f.titolo | t }}</strong>
+            <small>{{ (f.modifica ? 'anag.consultaModifica' : 'anag.consulta') | t }}</small>
+          </a>
+        }
+        @if (!anagrafiche().length && !fornitori().length) {
           <p>{{ (caricato() ? 'app.nessunRisultato' : 'app.caricamento') | t }}</p>
         }
       </div>
@@ -26,9 +34,13 @@ import { Anagrafica, AnagraficheService } from './anagrafiche.service';
 })
 export class IndiceAnagrafiche {
   protected readonly anagrafiche = signal<Anagrafica[]>([]);
+  protected readonly fornitori = signal<TipoFornitore[]>([]);
   protected readonly caricato = signal(false);
 
   constructor() {
+    inject(FornitoriService)
+      .tipi()
+      .subscribe({ next: (t) => this.fornitori.set(t), error: () => this.fornitori.set([]) });
     inject(AnagraficheService)
       .disponibili()
       .subscribe({
