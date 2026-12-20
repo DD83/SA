@@ -28,11 +28,17 @@ public class UtentiServiceTests
         });
         public Task AggiornaAsync(int idUtente, int idCommittente, IReadOnlyList<int> aggiungi, IReadOnlyList<int> togli, DateTime? dataFine, CancellationToken ct)
         { Salvato = (aggiungi, togli, dataFine); return Task.CompletedTask; }
+        public NuovoUtente? Nuovo;
+        public string? Password;
+        public Task<bool> UserNameUsatoAsync(string userName, CancellationToken ct) => Task.FromResult(userName == "asilva");
+        public Task<int> InserisciAsync(NuovoUtente utente, string password, int idCommittente, DateTime ora, CancellationToken ct)
+        { Nuovo = utente; Password = password; return Task.FromResult(55); }
+        public Task ImpostaPasswordAsync(int idUtente, string password, CancellationToken ct) { Password = password; return Task.CompletedTask; }
     }
 
-    private static (UtentiService, FakeRepo) Crea(bool modifica = true)
+    private static (UtentiService, FakeRepo) Crea(bool modifica = true, bool inserisci = true)
     {
-        FakeFunzioniRepository.Funzioni = [new() { Id = 1, Codice = "Utenti", Nome = "Utenti", Visualizza = true, Modifica = modifica, Visibile = true }];
+        FakeFunzioniRepository.Funzioni = [new() { Id = 1, Codice = "Utenti", Nome = "Utenti", Visualizza = true, Modifica = modifica, Inserisci = inserisci, Visibile = true }];
         var repo = new FakeRepo();
         return (new UtentiService(repo, new FunzioniService(new FakeFunzioniRepository()), new Orologio()), repo);
     }
@@ -70,5 +76,39 @@ public class UtentiServiceTests
         var (s2, _) = Crea(modifica: false);
         Assert.True((await s2.CercaAsync(new FiltriUtenti(), 7, 1)).Ok);
         Assert.Equal(TipoErrore.NonAutorizzato, (await s2.AggiornaAsync(20, new DatiUtente([5, 6], null), 7, 1)).Errore);
+    }
+
+    [Fact]
+    public async Task Nuovo_utente_con_password_generata()
+    {
+        var (s, repo) = Crea();
+        var errato = await s.NuovoAsync(new NuovoUtente(" ", null, null, "asilva", false, [6]), 7, 1);
+        Assert.Equal(TipoErrore.NonValido, errato.Errore);
+        Assert.Contains("già usato", errato.Messaggio);
+        Assert.Contains("non assegnabile", errato.Messaggio);
+
+        var ok = await s.NuovoAsync(new NuovoUtente(" Costa ", "Rui", "abc", " rcosta ", true, [5, 8, 5]), 7, 1);
+        Assert.Equal(55, ok.Valore!.IdUtente);
+        Assert.Equal("rcosta", ok.Valore.UserName);
+        Assert.Equal(12, ok.Valore.Password.Length);
+        Assert.Equal(ok.Valore.Password, repo.Password);
+        Assert.Equal([5, 8], repo.Nuovo!.Ruoli);
+        Assert.Equal("ABC", repo.Nuovo.CodiceFiscale);
+
+        var (s2, _) = Crea(inserisci: false);
+        Assert.Equal(TipoErrore.NonAutorizzato, (await s2.NuovoAsync(new NuovoUtente("X", null, null, "x", false, [5]), 7, 1)).Errore);
+    }
+
+    [Fact]
+    public async Task Password_reimpostata_solo_se_i_ruoli_lo_permettono()
+    {
+        var (s, repo) = Crea();
+        Assert.Equal(TipoErrore.NonAutorizzato, (await s.ReimpostaPasswordAsync(20, 7, 1)).Errore); // asilva ha Root
+        var ok = await s.ReimpostaPasswordAsync(7, 7, 1);
+        Assert.True(ok.Ok);
+        Assert.NotEqual(ok.Valore!.Password, UtentiService.GeneraPassword());
+        Assert.Equal(ok.Valore.Password, repo.Password);
+        repo.MieiCodici = ["Root"];
+        Assert.True((await s.ReimpostaPasswordAsync(20, 7, 1)).Ok);
     }
 }

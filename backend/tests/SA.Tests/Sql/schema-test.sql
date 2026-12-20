@@ -15,7 +15,7 @@ CREATE TABLE Utenti (IDUtente int IDENTITY PRIMARY KEY, Nome nvarchar(100), Cogn
     IDIndirizzoRecapito int NULL, IDTipoPersona int NOT NULL DEFAULT 2,
     CodiceFiscale varchar(16) NULL, PartitaIva varchar(11) NULL);
 GO
-CREATE TABLE Logins (IDUtente int PRIMARY KEY, UserID varchar(50), Password varchar(50), DataInizio datetime NULL, DataFine datetime NULL);
+CREATE TABLE Logins (IDUtente int PRIMARY KEY, UserID varchar(50), Password varchar(50), DataInizio datetime NULL, DataFine datetime NULL, Benvenuto bit NULL);
 GO
 CREATE TABLE Ruoli (IDRuolo int PRIMARY KEY, IDCommittente int, CodRuolo varchar(10), Ruolo varchar(50));
 GO

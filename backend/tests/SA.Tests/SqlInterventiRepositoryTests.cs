@@ -333,7 +333,7 @@ public sealed class SqlInterventiRepositoryTests : IAsyncLifetime
     {
         await using (var c = new SqlConnection(_cs))
             await c.ExecuteAsync("""
-                INSERT Logins VALUES (10, 'mrossi', 'segreta', '2020-01-01', NULL), (20, 'asilva', 'segreta', '2020-01-01', '2025-01-01'), (30, 'camara', 'x', NULL, NULL);
+                INSERT Logins (IDUtente, UserID, Password, DataInizio, DataFine) VALUES (10, 'mrossi', 'segreta', '2020-01-01', NULL), (20, 'asilva', 'segreta', '2020-01-01', '2025-01-01'), (30, 'camara', 'x', NULL, NULL);
                 INSERT Ruoli VALUES (5, 1, 'Op', 'Operatore'), (6, 1, 'Root', 'Root'), (7, 2, 'Op', 'Operador');
                 INSERT UtentiCommittenti (IDUtente, IDCommittente, IDRuolo) VALUES (10, 1, 5), (10, 1, 6), (20, 1, 5), (30, 2, 7);
                 """);
@@ -360,6 +360,15 @@ public sealed class SqlInterventiRepositoryTests : IAsyncLifetime
         Assert.Null(s.DataFine);
         await using var c2 = new SqlConnection(_cs);
         Assert.Equal("segreta", await c2.ExecuteScalarAsync<string>("SELECT Password FROM Logins WHERE IDUtente = 20"));
+
+        Assert.True(await repo.UserNameUsatoAsync("asilva", default));
+        var nuovo = await repo.InserisciAsync(new SA.Application.Utenti.NuovoUtente("Costa", "Rui", null, "rcosta", true, [5, 6]), "Pw123456789a", 1, ora, default);
+        var letto = await repo.LeggiAsync(nuovo, 1, default);
+        Assert.Equal("rcosta", letto!.UserName);
+        Assert.Equal([5, 6], letto.Ruoli.Order());
+        Assert.True(letto.Interno);
+        await repo.ImpostaPasswordAsync(nuovo, "AltraPw12345", default);
+        Assert.Equal("AltraPw12345", await c2.ExecuteScalarAsync<string>("SELECT Password FROM Logins WHERE IDUtente = @nuovo", new { nuovo }));
     }
 
     [SkippableSqlFact]

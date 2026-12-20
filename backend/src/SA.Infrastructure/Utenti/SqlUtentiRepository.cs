@@ -99,4 +99,37 @@ public sealed class SqlUtentiRepository(ISqlConnectionFactory connections) : IUt
             new { idUtente, dataFine }, tx, cancellationToken: ct));
         await tx.CommitAsync(ct);
     }
+
+    public async Task<bool> UserNameUsatoAsync(string userName, CancellationToken ct)
+    {
+        await using var conn = await connections.OpenAsync(ct);
+        return await conn.ExecuteScalarAsync<int>(new CommandDefinition(
+            "SELECT COUNT(*) FROM Logins WHERE UserID = @userName", new { userName }, cancellationToken: ct)) > 0;
+    }
+
+    public async Task<int> InserisciAsync(NuovoUtente u, string password, int idCommittente, DateTime ora, CancellationToken ct)
+    {
+        await using var conn = await connections.OpenAsync(ct);
+        await using var tx = await conn.BeginTransactionAsync(ct);
+        var id = await conn.ExecuteScalarAsync<int>(new CommandDefinition("""
+            INSERT INTO Utenti (IDTipoPersona, Cognome, Nome, CodiceFiscale, Interno) OUTPUT INSERTED.IDUtente
+            VALUES (1, @Cognome, @Nome, @CodiceFiscale, @Interno)
+            """, new { u.Cognome, u.Nome, u.CodiceFiscale, u.Interno }, tx, cancellationToken: ct));
+        await conn.ExecuteAsync(new CommandDefinition("""
+            INSERT INTO Logins (IDUtente, UserID, Password, DataInizio, Benvenuto) VALUES (@id, @UserName, @password, @ora, 1)
+            """, new { id, u.UserName, password, ora }, tx, cancellationToken: ct));
+        foreach (var ruolo in u.Ruoli)
+            await conn.ExecuteAsync(new CommandDefinition(
+                "INSERT INTO UtentiCommittenti (IDUtente, IDRuolo, IDCommittente) VALUES (@id, @ruolo, @idCommittente)",
+                new { id, ruolo, idCommittente }, tx, cancellationToken: ct));
+        await tx.CommitAsync(ct);
+        return id;
+    }
+
+    public async Task ImpostaPasswordAsync(int idUtente, string password, CancellationToken ct)
+    {
+        await using var conn = await connections.OpenAsync(ct);
+        await conn.ExecuteAsync(new CommandDefinition(
+            "UPDATE Logins SET Password = @password WHERE IDUtente = @idUtente", new { idUtente, password }, cancellationToken: ct));
+    }
 }
