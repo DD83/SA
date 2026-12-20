@@ -1,3 +1,4 @@
+import { provideI18nTest } from '../../testing/i18n';
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
@@ -30,7 +31,7 @@ describe('Shell e cruscotto', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
       imports: [Shell, Home],
-      providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
+      providers: [provideI18nTest(), provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
     });
     http = TestBed.inject(HttpTestingController);
   });

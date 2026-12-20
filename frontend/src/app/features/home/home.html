@@ -1,69 +1,69 @@
 <section class="pagina">
   <header class="intestazione">
     <div>
-      <h1>{{ saluto }}{{ auth.user() ? ', ' + auth.user()!.nome : '' }}</h1>
-      <p class="data">{{ oggi | date: 'EEEE d MMMM y' }}</p>
+      <h1>{{ saluto | t }}{{ auth.user() ? ', ' + auth.user()!.nome : '' }}</h1>
+      <p class="data">{{ oggi | data: 'EEEE d MMMM y' }}</p>
     </div>
     @if (vedeCentrale()) {
-      <a class="pulsante" routerLink="/centrale-operativa">Apri Centrale Operativa</a>
+      <a class="pulsante" routerLink="/centrale-operativa">{{ 'home.apriCentrale' | t }}</a>
     }
   </header>
 
   @if (vedeCentrale()) {
     <div class="kpi">
       <div class="scheda">
-        <span class="etichetta">Pratiche aperte</span>
+        <span class="etichetta">{{ 'home.praticheAperte' | t }}</span>
         <strong>{{ numeri()?.aperte ?? '…' }}</strong>
       </div>
       <div class="scheda" [class.allarme]="(numeri()?.ritardo ?? 0) > 0">
-        <span class="etichetta">CLO in ritardo</span>
+        <span class="etichetta">{{ 'home.cloRitardo' | t }}</span>
         <strong>{{ numeri()?.ritardo ?? '…' }}</strong>
-        <small>chiamati da oltre 30 min, non arrivati</small>
+        <small>{{ 'home.cloRitardoNota' | t }}</small>
       </div>
       <div class="scheda">
-        <span class="etichetta">Senza CLO assegnato</span>
+        <span class="etichetta">{{ 'home.senzaClo' | t }}</span>
         <strong>{{ numeri()?.senzaClo ?? '…' }}</strong>
       </div>
       <div class="scheda">
-        <span class="etichetta">Aperte oggi</span>
+        <span class="etichetta">{{ 'home.aperteOggi' | t }}</span>
         <strong>{{ numeri()?.oggi ?? '…' }}</strong>
       </div>
     </div>
 
     <div class="riquadro">
       <div class="riquadro-testa">
-        <h2>Da seguire</h2>
-        <a routerLink="/centrale-operativa">Vedi tutte</a>
+        <h2>{{ 'home.daSeguire' | t }}</h2>
+        <a routerLink="/centrale-operativa">{{ 'home.vediTutte' | t }}</a>
       </div>
       @if (errore()) {
-        <p class="vuoto errore">Impossibile leggere le pratiche. Controlla i log dell'API.</p>
+        <p class="vuoto errore">{{ 'home.erroreCentrale' | t }}</p>
       } @else {
         <table>
           <thead>
-            <tr><th>N. sinistro</th><th>Creata</th><th>Luogo</th><th>CLO</th><th>Chiamata</th><th>Stato</th></tr>
+            <tr><th>{{ 'ltl_NumeroSinistro' | t }}</th><th>{{ 'home.creata' | t }}</th><th>{{ 'home.luogo' | t }}</th><th>CLO</th><th>{{ 'ltl_Chiamata' | t }}</th><th>{{ 'ltl_Stato' | t }}</th></tr>
           </thead>
           <tbody>
             @for (p of daSeguire(); track p.idPratica) {
               <tr>
                 <td><strong>{{ p.numero }}</strong></td>
-                <td>{{ p.dataCreazione | date: 'dd/MM HH:mm' }}</td>
+                <td>{{ p.dataCreazione | data: 'dd/MM HH:mm' }}</td>
                 <td>{{ p.comune }}</td>
                 <td>{{ p.clo ?? '—' }}</td>
-                <td>{{ p.dataChiamata | date: 'HH:mm' }}</td>
+                <td>{{ p.dataChiamata | data: 'HH:mm' }}</td>
                 <td>
                   @if (p.inRitardo) {
-                    <span class="badge rosso">In ritardo</span>
+                    <span class="badge rosso">{{ 'home.inRitardo' | t }}</span>
                   } @else if (p.dataArrivo) {
-                    <span class="badge verde">Sul posto</span>
+                    <span class="badge verde">{{ 'home.sulPosto' | t }}</span>
                   } @else if (p.clo) {
-                    <span class="badge">In arrivo</span>
+                    <span class="badge">{{ 'home.inArrivo' | t }}</span>
                   } @else {
-                    <span class="badge grigio">Da assegnare</span>
+                    <span class="badge grigio">{{ 'home.daAssegnare' | t }}</span>
                   }
                 </td>
               </tr>
             } @empty {
-              <tr><td colspan="6" class="vuoto">{{ pratiche() ? 'Nessuna pratica aperta.' : 'Caricamento…' }}</td></tr>
+              <tr><td colspan="6" class="vuoto">{{ (pratiche() ? 'home.nessunaAperta' : 'app.caricamento') | t }}</td></tr>
             }
           </tbody>
         </table>
@@ -72,15 +72,12 @@
   }
 
   <div class="riquadro migrazione">
-    <h2>Moduli</h2>
+    <h2>{{ 'home.moduli' | t }}</h2>
     @if (moduli().totale) {
-      <p>
-        <strong>{{ moduli().pronti }}</strong> pagine su {{ moduli().totale }} del tuo menu sono già nella nuova versione.
-        Le altre sono nel menu a sinistra in grigio e arriveranno nelle prossime tappe.
-      </p>
+      <p>{{ 'home.moduliTesto' | t: moduli().pronti : moduli().totale }}</p>
       <div class="barra"><span [style.width.%]="(moduli().pronti / moduli().totale) * 100"></span></div>
     } @else {
-      <p>Caricamento del menu…</p>
+      <p>{{ 'app.caricamento' | t }}</p>
     }
   </div>
 </section>

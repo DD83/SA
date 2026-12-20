@@ -7,7 +7,7 @@
     <nav aria-label="Menu principale">
       <a class="voce" routerLink="/" routerLinkActive="attiva" [routerLinkActiveOptions]="{ exact: true }"
          (click)="menuMobile.set(false)">
-        <span class="icona" aria-hidden="true">⌂</span> Cruscotto
+        <span class="icona" aria-hidden="true">⌂</span> {{ 'app.cruscotto' | t }}
       </a>
 
       @for (v of menu.menu()?.voci ?? []; track v.codice) {
@@ -17,8 +17,8 @@
               {{ v.nome }}
             </a>
           } @else if (!v.percorso) {
-            <span class="voce disattiva" [title]="'Da migrare: ' + (v.paginaLegacy ?? v.nome)">
-              {{ v.nome }} <small>presto</small>
+            <span class="voce disattiva" [title]="'app.daMigrare' | t: (v.paginaLegacy ?? v.nome)">
+              {{ v.nome }} <small>{{ 'app.presto' | t }}</small>
             </span>
           }
         } @else {
@@ -35,7 +35,7 @@
                     {{ c.nome }}
                   </a>
                 } @else {
-                  <span class="voce disattiva" [title]="'Da migrare: ' + (c.paginaLegacy ?? c.nome)">
+                  <span class="voce disattiva" [title]="'app.daMigrare' | t: (c.paginaLegacy ?? c.nome)">
                     {{ c.nome }}
                   </span>
                 }
@@ -46,14 +46,14 @@
       }
 
       @if (menu.errore()) {
-        <p class="avviso">Menu non disponibile. Controlla i log dell'API.</p>
+        <p class="avviso">{{ 'app.menuNonDisponibile' | t }}</p>
       }
     </nav>
   </aside>
 
   <div class="principale">
     <header class="testata">
-      <button type="button" class="hamburger" aria-label="Menu" (click)="menuMobile.set(!menuMobile())">☰</button>
+      <button type="button" class="hamburger" [attr.aria-label]="'app.menu' | t" (click)="menuMobile.set(!menuMobile())">☰</button>
       @if (auth.user(); as u) {
         <span class="committente">{{ u.siglaCommittente }}</span>
         <div class="utente">
@@ -64,12 +64,20 @@
           </span>
         </div>
       }
-      <button type="button" class="esci" (click)="logout()">Esci</button>
+      <label class="lingua">
+        <span class="sr-only">{{ 'app.lingua' | t }}</span>
+        <select [value]="i18n.lingua()" (change)="cambiaLingua($event)" [attr.aria-label]="'app.lingua' | t">
+          @for (l of lingue; track l.codice) {
+            <option [value]="l.codice">{{ l.nome }}</option>
+          }
+        </select>
+      </label>
+      <button type="button" class="esci" (click)="logout()">{{ 'app.esci' | t }}</button>
     </header>
 
     @if (auth.solaLettura()) {
       <div class="sola-lettura" role="status">
-        <strong>Sola lettura</strong> · le modifiche sono disattivate su questo database.
+        <strong>{{ 'app.solaLettura' | t }}</strong> · {{ 'app.solaLetturaTesto' | t }}
       </div>
     }
 

@@ -1,3 +1,4 @@
+import { provideI18nTest } from '../../../testing/i18n';
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
@@ -9,7 +10,7 @@ describe('CentraleOperativa', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
       imports: [CentraleOperativa],
-      providers: [provideHttpClient(), provideHttpClientTesting()],
+      providers: [provideI18nTest(), provideHttpClient(), provideHttpClientTesting()],
     });
     http = TestBed.inject(HttpTestingController);
   });
@@ -33,7 +34,7 @@ describe('CentraleOperativa', () => {
     expect(righe.length).toBe(2);
     expect(righe[0].classList.contains('ritardo')).toBe(true);
     expect(righe[1].classList.contains('ritardo')).toBe(false);
-    expect(el.querySelector('.conteggio')?.textContent).toContain('Trovate 2 pratiche');
+    expect(el.querySelector('.conteggio')?.textContent).toContain('Trovati: 2');
   });
 
   it("invia i filtri compilati e mostra l'errore di permessi", async () => {

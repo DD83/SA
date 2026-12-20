@@ -1,26 +1,32 @@
 <main class="login">
   <form class="card" [formGroup]="form" (ngSubmit)="submit()" novalidate>
     <img class="logo" src="logo-sa.png" alt="SA" width="180" height="81" />
-    <p class="subtitle">Accedi con le tue credenziali</p>
+    <p class="subtitle">{{ 'login.titolo' | t }}</p>
 
-    <label for="userName">Nome utente</label>
+    <label for="userName">{{ 'login.utente' | t }}</label>
     <input id="userName" type="text" formControlName="userName" autocomplete="username" autofocus />
     @if (form.controls.userName.touched && form.controls.userName.invalid) {
-      <span class="field-error">Inserisci il nome utente.</span>
+      <span class="field-error">{{ 'login.inserisciUtente' | t }}</span>
     }
 
-    <label for="password">Password</label>
+    <label for="password">{{ 'ltl_Password' | t }}</label>
     <input id="password" type="password" formControlName="password" autocomplete="current-password" />
     @if (form.controls.password.touched && form.controls.password.invalid) {
-      <span class="field-error">Inserisci la password.</span>
+      <span class="field-error">{{ 'login.inserisciPassword' | t }}</span>
     }
 
     @if (error(); as message) {
-      <div class="alert" role="alert">{{ message }}</div>
+      <div class="alert" role="alert">{{ message | t }}</div>
     }
 
     <button type="submit" [disabled]="loading()">
-      {{ loading() ? 'Accesso in corso…' : 'Accedi' }}
+      {{ (loading() ? 'login.inCorso' : 'ltl_Accedi') | t }}
     </button>
+
+    <select class="lingua" [value]="i18n.lingua()" (change)="cambiaLingua($event)" [attr.aria-label]="'app.lingua' | t">
+      @for (l of lingue; track l.codice) {
+        <option [value]="l.codice">{{ l.nome }}</option>
+      }
+    </select>
   </form>
 </main>

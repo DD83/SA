@@ -1,15 +1,16 @@
-import { DatePipe } from '@angular/common';
 import { Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { switchMap, of } from 'rxjs';
 import { AuthService } from '../../core/auth/auth.service';
+import { DataPipe } from '../../core/i18n/data.pipe';
+import { TPipe } from '../../core/i18n/t.pipe';
 import { MenuService } from '../../core/menu/menu.service';
 import { CentraleOperativaService, PraticaCentrale } from '../centrale-operativa/centrale-operativa.service';
 
 /** Cruscotto iniziale: numeri della Centrale Operativa (se l'utente la può vedere) e stato dei moduli. */
 @Component({
   selector: 'app-home',
-  imports: [RouterLink, DatePipe],
+  imports: [RouterLink, TPipe, DataPipe],
   templateUrl: './home.html',
   styleUrl: './home.scss',
 })
@@ -23,7 +24,7 @@ export class Home {
   protected readonly errore = signal(false);
 
   protected readonly oggi = new Date();
-  protected readonly saluto = this.oggi.getHours() < 13 ? 'Buongiorno' : this.oggi.getHours() < 18 ? 'Buon pomeriggio' : 'Buonasera';
+  protected readonly saluto = this.oggi.getHours() < 13 ? 'home.buongiorno' : this.oggi.getHours() < 18 ? 'home.buonpomeriggio' : 'home.buonasera';
 
   protected readonly numeri = computed(() => {
     const p = this.pratiche();

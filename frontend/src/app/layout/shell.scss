@@ -110,6 +110,18 @@ a.voce.attiva { background: var(--sa-primario-chiaro); color: var(--sa-primario)
 .nome { display: flex; flex-direction: column; line-height: 1.2; font-size: 0.88rem; }
 .nome small { color: var(--sa-testo-tenue); }
 
+.lingua select {
+  border: 1px solid var(--sa-bordo);
+  border-radius: 8px;
+  padding: 0.35rem 0.5rem;
+  background: #fff;
+  font: inherit;
+  font-size: 0.85rem;
+  color: var(--sa-testo);
+  cursor: pointer;
+}
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
 .esci {
   background: none;
   border: 1px solid var(--sa-bordo);

@@ -82,3 +82,14 @@ button {
 .subtitle {
   text-align: center;
 }
+
+.lingua {
+  align-self: center;
+  margin-top: 0.75rem;
+  border: 0;
+  background: none;
+  color: var(--sa-testo-tenue);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}

@@ -1,14 +1,15 @@
-import { DatePipe } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, DestroyRef, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
+import { DataPipe } from '../../core/i18n/data.pipe';
+import { TPipe } from '../../core/i18n/t.pipe';
 import { Subscription, interval } from 'rxjs';
 import { CentraleOperativaService, FiltriCentrale, PraticaCentrale, StatoRicerca } from './centrale-operativa.service';
 
 /** Sostituisce Ricerche/CentraleOperativa.aspx: pratiche aperte con il CLO chiamato e il suo arrivo. */
 @Component({
   selector: 'app-centrale-operativa',
-  imports: [ReactiveFormsModule, DatePipe],
+  imports: [ReactiveFormsModule, TPipe, DataPipe],
   templateUrl: './centrale-operativa.html',
   styleUrl: './centrale-operativa.scss',
 })
@@ -56,8 +57,8 @@ export class CentraleOperativa {
         this.caricamento.set(false);
         this.errore.set(
           err instanceof HttpErrorResponse && err.status === 403
-            ? 'Non hai i permessi per la Centrale Operativa.'
-            : 'Impossibile caricare le pratiche. Riprova.',
+            ? 'centrale.nonAutorizzato'
+            : 'app.erroreCaricamento',
         );
       },
     });

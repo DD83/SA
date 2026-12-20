@@ -1,6 +1,8 @@
 import { Component, inject, signal } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { AuthService } from '../core/auth/auth.service';
+import { I18nService, LINGUE, Lingua } from '../core/i18n/i18n.service';
+import { TPipe } from '../core/i18n/t.pipe';
 import { MenuService, VoceMenu } from '../core/menu/menu.service';
 
 /**
@@ -10,13 +12,15 @@ import { MenuService, VoceMenu } from '../core/menu/menu.service';
  */
 @Component({
   selector: 'app-shell',
-  imports: [RouterOutlet, RouterLink, RouterLinkActive],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, TPipe],
   templateUrl: './shell.html',
   styleUrl: './shell.scss',
 })
 export class Shell {
   protected readonly auth = inject(AuthService);
   protected readonly menu = inject(MenuService);
+  protected readonly i18n = inject(I18nService);
+  protected readonly lingue = LINGUE;
   private readonly router = inject(Router);
 
   /** Gruppi aperti nel menu (per codice funzione). */
@@ -48,6 +52,10 @@ export class Shell {
 
   protected disponibili(v: VoceMenu): number {
     return v.voci.filter((c) => c.percorso).length;
+  }
+
+  protected cambiaLingua(e: Event): void {
+    this.i18n.usa((e.target as HTMLSelectElement).value as Lingua).subscribe();
   }
 
   protected logout(): void {
