@@ -87,5 +87,11 @@
  "login.inserisciUtente": "Introduza o nome de utilizador.",
  "login.titolo": "Entre com as suas credenciais",
  "login.troppi": "Demasiadas tentativas. Tente novamente dentro de um minuto.",
- "login.utente": "Nome de utilizador"
+ "login.utente": "Nome de utilizador",
+ "strade.alKm": "Ao km",
+ "strade.autostrade": "Autoestradas",
+ "strade.dalKm": "Do km",
+ "strade.gestori": "Gestores",
+ "strade.strade": "Estradas",
+ "strade.tratteInLegacy": "Os troços e os seus gestores ainda se alteram no site antigo."
 }

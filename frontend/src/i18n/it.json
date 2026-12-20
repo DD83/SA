@@ -87,5 +87,11 @@
  "login.inserisciUtente": "Inserisci il nome utente.",
  "login.titolo": "Accedi con le tue credenziali",
  "login.troppi": "Troppi tentativi. Riprova tra un minuto.",
- "login.utente": "Nome utente"
+ "login.utente": "Nome utente",
+ "strade.alKm": "Al km",
+ "strade.autostrade": "Autostrade",
+ "strade.dalKm": "Dal km",
+ "strade.gestori": "Gestori",
+ "strade.strade": "Strade",
+ "strade.tratteInLegacy": "Le tratte e i loro gestori si modificano ancora dal vecchio sito."
 }

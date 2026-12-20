@@ -834,5 +834,11 @@
  "ltr_PuntiNeri": "Punti Neri",
  "ltr_ilDocumento": "Il documento",
  "ltr_numero": "numero",
- "ltr_salvatoCorrettamente": "è stato salvato correttamente."
+ "ltr_salvatoCorrettamente": "è stato salvato correttamente.",
+ "strade.alKm": "Au km",
+ "strade.autostrade": "Autoroutes",
+ "strade.dalKm": "Du km",
+ "strade.gestori": "Gestionnaires",
+ "strade.strade": "Routes",
+ "strade.tratteInLegacy": "Les tronçons et leurs gestionnaires se modifient encore sur l'ancien site."
 }

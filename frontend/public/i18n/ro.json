@@ -834,5 +834,11 @@
  "ltr_PuntiNeri": "Punti Neri",
  "ltr_ilDocumento": "Il documento",
  "ltr_numero": "numero",
- "ltr_salvatoCorrettamente": "è stato salvato correttamente."
+ "ltr_salvatoCorrettamente": "è stato salvato correttamente.",
+ "strade.alKm": "La km",
+ "strade.autostrade": "Autostrăzi",
+ "strade.dalKm": "De la km",
+ "strade.gestori": "Administratori",
+ "strade.strade": "Drumuri",
+ "strade.tratteInLegacy": "Tronsoanele și administratorii lor se modifică încă din site-ul vechi."
 }

@@ -87,5 +87,11 @@
  "login.inserisciUtente": "Introduceți numele de utilizator.",
  "login.titolo": "Autentificați-vă cu datele dvs.",
  "login.troppi": "Prea multe încercări. Reîncercați peste un minut.",
- "login.utente": "Nume utilizator"
+ "login.utente": "Nume utilizator",
+ "strade.alKm": "La km",
+ "strade.autostrade": "Autostrăzi",
+ "strade.dalKm": "De la km",
+ "strade.gestori": "Administratori",
+ "strade.strade": "Drumuri",
+ "strade.tratteInLegacy": "Tronsoanele și administratorii lor se modifică încă din site-ul vechi."
 }

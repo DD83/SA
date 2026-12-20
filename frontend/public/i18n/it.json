@@ -834,5 +834,11 @@
  "ltr_PuntiNeri": "Punti Neri",
  "ltr_ilDocumento": "Il documento",
  "ltr_numero": "numero",
- "ltr_salvatoCorrettamente": "è stato salvato correttamente."
+ "ltr_salvatoCorrettamente": "è stato salvato correttamente.",
+ "strade.alKm": "Al km",
+ "strade.autostrade": "Autostrade",
+ "strade.dalKm": "Dal km",
+ "strade.gestori": "Gestori",
+ "strade.strade": "Strade",
+ "strade.tratteInLegacy": "Le tratte e i loro gestori si modificano ancora dal vecchio sito."
 }

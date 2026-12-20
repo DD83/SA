@@ -74,7 +74,16 @@ END
 GO
 CREATE TABLE DocumentiStati (IDStatoDocumento int PRIMARY KEY, Codice nvarchar(10), Stato nvarchar(100));
 GO
-CREATE TABLE Tratte (IDTratta int PRIMARY KEY, Comune nvarchar(100), Circoscrizione nvarchar(100), Provincia nvarchar(100), Regione nvarchar(100));
+CREATE TABLE Tratte (IDTratta int PRIMARY KEY, Comune nvarchar(100), Circoscrizione nvarchar(100), Provincia nvarchar(100), Regione nvarchar(100),
+    IDStrada int NULL, DenominazioneTratta varchar(900) NULL, DirezioneTratta varchar(40) NULL, DalKm int NULL, AlKm int NULL);
+GO
+CREATE TABLE TipiStrade (IDTipoStrada int PRIMARY KEY, Codice varchar(50) NOT NULL, TipoStrada varchar(50) NOT NULL);
+GO
+CREATE TABLE Strade (IDStrada int PRIMARY KEY, IDTipoStrada int NOT NULL, NumeroStrada varchar(50) NULL, NomeStrada varchar(250) NOT NULL);
+GO
+CREATE TABLE FornitoriZoneTest (IDTratta int, IDStrada int, IDFornitore int, Nominativo nvarchar(200), TipoFornitore nvarchar(50), Ordine int NULL);
+GO
+CREATE VIEW VistaFornitoriPerZona AS SELECT * FROM FornitoriZoneTest;
 GO
 CREATE VIEW VistaGeografia AS SELECT * FROM Tratte;
 GO

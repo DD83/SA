@@ -15,6 +15,8 @@ using SA.Application.InterventiAperti;
 using SA.Infrastructure.InterventiAperti;
 using SA.Application.Fornitori;
 using SA.Infrastructure.Fornitori;
+using SA.Application.Strade;
+using SA.Infrastructure.Strade;
 using SA.Application.Interventi;
 using SA.Infrastructure.Interventi;
 
@@ -34,6 +36,7 @@ public static class DependencyInjection
         services.AddScoped<IAnagraficheRepository, SqlAnagraficheRepository>();
         services.AddScoped<IInterventiApertiRepository, SqlInterventiApertiRepository>();
         services.AddScoped<IFornitoriRepository, SqlFornitoriRepository>();
+        services.AddScoped<IStradeRepository, SqlStradeRepository>();
 
         var allegati = configuration.GetSection(AllegatiOptions.Section).Get<AllegatiOptions>() ?? new AllegatiOptions();
         services.AddSingleton(allegati);

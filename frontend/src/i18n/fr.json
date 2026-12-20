@@ -87,5 +87,11 @@
  "login.inserisciUtente": "Saisissez le nom d'utilisateur.",
  "login.titolo": "Connectez-vous avec vos identifiants",
  "login.troppi": "Trop de tentatives. Réessayez dans une minute.",
- "login.utente": "Nom d'utilisateur"
+ "login.utente": "Nom d'utilisateur",
+ "strade.alKm": "Au km",
+ "strade.autostrade": "Autoroutes",
+ "strade.dalKm": "Du km",
+ "strade.gestori": "Gestionnaires",
+ "strade.strade": "Routes",
+ "strade.tratteInLegacy": "Les tronçons et leurs gestionnaires se modifient encore sur l'ancien site."
 }

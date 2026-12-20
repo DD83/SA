@@ -77,6 +77,7 @@ public sealed class FunzioniService(IFunzioniRepository repo)
     public static readonly IReadOnlyDictionary<string, string> FunzioniMigrate =
         Anagrafiche.CatalogoAnagrafiche.Tutte.Select(d => (d.CodiceFunzione, Percorso: "/anagrafiche/" + d.Codice))
             .Concat(Fornitori.CatalogoFornitori.Tutti.Select(t => (t.CodiceFunzione, Percorso: "/fornitori/" + t.Codice)))
+            .Concat(Strade.CatalogoStrade.Tutti.Select(t => (t.CodiceFunzione, Percorso: "/strade/" + t.Codice)))
             .ToDictionary(x => x.CodiceFunzione, x => x.Percorso, StringComparer.OrdinalIgnoreCase);
 
     public static string? Percorso(string? pagina) =>

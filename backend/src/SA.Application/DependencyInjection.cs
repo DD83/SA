@@ -8,6 +8,7 @@ using SA.Application.Funzioni;
 using SA.Application.Anagrafiche;
 using SA.Application.InterventiAperti;
 using SA.Application.Fornitori;
+using SA.Application.Strade;
 
 namespace SA.Application;
 
@@ -23,6 +24,7 @@ public static class DependencyInjection
         services.AddScoped<AnagraficheService>();
         services.AddScoped<InterventiApertiService>();
         services.AddScoped<FornitoriService>();
+        services.AddScoped<StradeService>();
         return services;
     }
 }

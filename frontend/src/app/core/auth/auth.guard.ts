@@ -36,3 +36,11 @@ export const fornitoreGuard: CanActivateFn = (route) => {
     .puo('/fornitori/' + route.paramMap.get('tipo'))
     .pipe(map((ok) => (ok ? true : router.createUrlTree(['/anagrafiche']))));
 };
+
+/** Strade e Autostrade: voce /strade/<tipo> del menu. */
+export const stradeGuard: CanActivateFn = (route) => {
+  const router = inject(Router);
+  return inject(MenuService)
+    .puo('/strade/' + route.paramMap.get('tipo'))
+    .pipe(map((ok) => (ok ? true : router.createUrlTree(['/anagrafiche']))));
+};
