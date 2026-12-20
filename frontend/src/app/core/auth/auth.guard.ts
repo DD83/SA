@@ -1,5 +1,7 @@
 import { inject } from '@angular/core';
 import { CanActivateFn, Router } from '@angular/router';
+import { map } from 'rxjs';
+import { MenuService } from '../menu/menu.service';
 import { AuthService } from './auth.service';
 
 export const authGuard: CanActivateFn = (_route, state) => {
@@ -9,6 +11,12 @@ export const authGuard: CanActivateFn = (_route, state) => {
     : inject(Router).createUrlTree(['/login'], { queryParams: { returnUrl: state.url } });
 };
 
-/** Solo utenti interni (back-office). */
-export const interniGuard: CanActivateFn = () =>
-  inject(AuthService).user()?.interno ? true : inject(Router).createUrlTree(['/']);
+/** Come PaginaBase del vecchio sito: la pagina si apre solo se il ruolo dell'utente ha "Visualizza". */
+export const paginaGuard =
+  (percorso: string): CanActivateFn =>
+  () => {
+    const router = inject(Router);
+    return inject(MenuService)
+      .puo(percorso)
+      .pipe(map((ok) => (ok ? true : router.createUrlTree(['/']))));
+  };

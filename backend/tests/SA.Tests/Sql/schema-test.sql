@@ -57,3 +57,13 @@ CREATE VIEW VistaGeografia AS SELECT * FROM Tratte;
 GO
 CREATE TABLE CollegamentiPraticheVeicoli (ID int IDENTITY PRIMARY KEY, IDDatiDocPratica int, DataCancellazione datetime NULL);
 GO
+GO
+-- Permessi per funzione (menu e accesso alle pagine), come nel vecchio MasterPage/PaginaBase.
+CREATE TABLE Funzioni (IDFunzione int PRIMARY KEY, IDFunzionePadre int NULL, CodFunzione nvarchar(20), Funzione nvarchar(100),
+    DescrizioneEstesa nvarchar(255) NULL, LinkImmagine nvarchar(255) NULL, LinkUrl nvarchar(255) NULL, Ordine int NULL,
+    Visibile bit NULL, DataCancellazione datetime NULL);
+GO
+CREATE TABLE RuoliFunzioni (IDRuolo int, IDFunzione int, Visualizza bit, Modifica bit, Inserisci bit, Elimina bit);
+GO
+CREATE TABLE UtentiCommittenti (IDUtenteCommittente int IDENTITY PRIMARY KEY, IDUtente int, IDCommittente int, IDRuolo int);
+GO

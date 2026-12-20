@@ -1,7 +1,7 @@
 .pagina { padding: 1.25rem 1.5rem; }
 .testata { display: flex; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
-h1 { margin: 0 0 1rem; font-size: 1.5rem; color: #12355b; }
-.aggiornato { color: #5b6573; font-size: 0.85rem; }
+h1 { margin: 0 0 1rem; font-size: 1.5rem; color: var(--sa-primario); }
+.aggiornato { color: var(--sa-testo-tenue); font-size: 0.85rem; }
 
 .filtri {
   display: grid;
@@ -16,20 +16,20 @@ h1 { margin: 0 0 1rem; font-size: 1.5rem; color: #12355b; }
 label { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.85rem; font-weight: 600; }
 input, select { padding: 0.45rem 0.6rem; border: 1px solid #c8ced6; border-radius: 6px; font: inherit; font-weight: 400; }
 .azioni { display: flex; gap: 0.5rem; }
-button { padding: 0.5rem 1rem; border: 0; border-radius: 6px; background: #12355b; color: #fff; cursor: pointer; font: inherit; }
-button.secondario { background: #e6eaf0; color: #12355b; }
+button { padding: 0.5rem 1rem; border: 0; border-radius: 6px; background: var(--sa-primario); color: #fff; cursor: pointer; font: inherit; }
+button.secondario { background: var(--sa-primario-chiaro); color: var(--sa-primario); }
 button:disabled { opacity: 0.6; }
 
 .alert { margin-top: 1rem; padding: 0.6rem 0.75rem; border-radius: 8px; background: #fdecea; color: #b3261e; }
-.conteggio { margin: 1rem 0 0.5rem; color: #5b6573; }
+.conteggio { margin: 1rem 0 0.5rem; color: var(--sa-testo-tenue); }
 
 .tabella { overflow-x: auto; background: #fff; border-radius: 10px; box-shadow: 0 2px 8px rgb(0 0 0 / 6%); }
 table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
 th, td { padding: 0.55rem 0.75rem; text-align: left; border-bottom: 1px solid #edf0f4; white-space: nowrap; }
 th { background: #f6f8fb; color: #3a4452; font-weight: 600; position: sticky; top: 0; }
 td.num { text-align: right; }
-td.vuoto { text-align: center; color: #5b6573; padding: 2rem; }
+td.vuoto { text-align: center; color: var(--sa-testo-tenue); padding: 2rem; }
 tr.ritardo td.clo { color: #b3261e; font-weight: 600; }
 
-.legenda { font-size: 0.8rem; color: #5b6573; display: flex; align-items: center; gap: 0.4rem; }
+.legenda { font-size: 0.8rem; color: var(--sa-testo-tenue); display: flex; align-items: center; gap: 0.4rem; }
 .pallino { width: 0.6rem; height: 0.6rem; border-radius: 50%; background: #b3261e; display: inline-block; }

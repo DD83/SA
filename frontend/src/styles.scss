@@ -1,10 +1,28 @@
-/* Stili globali */
+/* Stili globali. Colori presi dal logo del vecchio sito (images/LogoSA.png). */
 :root {
+  --sa-primario: #006e3b;
+  --sa-primario-scuro: #00512b;
+  --sa-primario-chiaro: #e6f1eb;
+  --sa-grigio: #a99e93;
+  --sa-grigio-chiaro: #f1efec;
+  --sa-testo: #26302b;
+  --sa-testo-tenue: #66706a;
+  --sa-bordo: #e3e1dc;
+  --sa-sfondo: #f6f5f2;
+  --sa-errore: #b3261e;
+  --sa-errore-chiaro: #fdecea;
+  --sa-ombra: 0 1px 2px rgb(0 0 0 / 5%), 0 2px 8px rgb(0 0 0 / 4%);
+
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  color: #1d2430;
+  color: var(--sa-testo);
+  background: var(--sa-sfondo);
 }
 
 html,
 body {
   margin: 0;
+}
+
+* {
+  box-sizing: border-box;
 }

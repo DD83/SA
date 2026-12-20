@@ -147,6 +147,40 @@ public sealed class SqlInterventiRepositoryTests : IAsyncLifetime
         Assert.Equal(((int)coll.IDCollegamentoDocumenti).ToString(), (string)ris.Chiave4);
         Assert.Equal(ora, await c.ExecuteScalarAsync<DateTime>("SELECT DataAcquisizioneFoto FROM Pratiche"));
     }
+
+    [SkippableSqlFact]
+    public async Task Funzioni_e_permessi_su_sql_server()
+    {
+        await using (var c = new SqlConnection(_cs))
+            await c.ExecuteAsync("""
+                INSERT Funzioni (IDFunzione, IDFunzionePadre, CodFunzione, Funzione, LinkUrl, Ordine, Visibile, DataCancellazione) VALUES
+                    (1, NULL, 'Menu', 'Menu', NULL, 0, 1, NULL),
+                    (2, 1, 'Ricerche', 'Ricerche', NULL, 1, 1, NULL),
+                    (3, 2, 'CentrOp', 'Centrale Operativa', 'Ricerche/CentraleOperativa.aspx', 1, 1, NULL),
+                    (4, 2, 'Vecchia', 'Cancellata', 'Ricerche/X.aspx', 2, 1, '2020-01-01');
+                INSERT RuoliFunzioni VALUES (5, 2, 1, 0, 0, 0), (5, 3, 0, 0, 0, 0), (6, 3, 1, 1, 0, 0), (5, 4, 1, 0, 0, 0);
+                INSERT UtentiCommittenti (IDUtente, IDCommittente, IDRuolo) VALUES (10, 1, 5), (10, 1, 6), (20, 1, 5), (10, 2, 6);
+                """);
+
+        var cache = new Microsoft.Extensions.Caching.Memory.MemoryCache(new Microsoft.Extensions.Caching.Memory.MemoryCacheOptions());
+        var repo = new SA.Infrastructure.Funzioni.SqlFunzioniRepository(new Factory(_cs), cache);
+
+        var p10 = await repo.PerUtenteAsync(10, 1, default);
+        Assert.Equal(1, p10.IdRadiceMenu);
+        Assert.Equal([2, 3], p10.Funzioni.Select(f => f.Id).Order());
+        var co = p10.Funzioni.Single(f => f.Id == 3);
+        Assert.True(co.Visualizza);   // il massimo tra i ruoli 5 e 6, come il vecchio getOggetto
+        Assert.True(co.Modifica);
+
+        var p20 = await repo.PerUtenteAsync(20, 1, default);
+        Assert.False(p20.Funzioni.Single(f => f.Id == 3).Visualizza);
+
+        var servizio = new SA.Application.Funzioni.FunzioniService(repo);
+        Assert.True(await servizio.PuoVisualizzareAsync(10, 1, "CentraleOperativa.aspx"));
+        Assert.False(await servizio.PuoVisualizzareAsync(20, 1, "CentraleOperativa.aspx"));
+        var menu = await servizio.MenuAsync(10, 1);
+        Assert.Equal("Centrale Operativa", Assert.Single(Assert.Single(menu.Voci).Voci).Nome);
+    }
 }
 
 public sealed class SkippableSqlFactAttribute : FactAttribute

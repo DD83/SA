@@ -2,5 +2,6 @@ namespace SA.Api.Auth;
 
 public static class Policies
 {
-    public const string Interni = "interni";
+    /// <summary>Vecchia pagina Ricerche/CentraleOperativa.aspx.</summary>
+    public const string CentraleOperativa = "pagina:CentraleOperativa.aspx";
 }

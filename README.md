@@ -81,7 +81,12 @@ dotnet user-secrets set "ConnectionStrings:SaDatabase" "Server=...;Database=SA_A
 | Login | `/api/auth` | ✓ | ✓ |
 | Interventi squadre (notifiche, presa in carico, arrivo, fine lavori) | `/api/interventi` | – | ✓ |
 | Foto e allegati | `/api/allegati` | – | ✓ (con coda senza rete) |
-| Centrale Operativa (solo utenti interni) | `/api/centrale-operativa` | ✓ | – |
+| Menu e permessi (tabelle Funzioni/RuoliFunzioni del vecchio sito) | `/api/menu` | ✓ menu laterale | – |
+| Cruscotto (numeri della Centrale) | – | ✓ | – |
+| Centrale Operativa (chi ha "Visualizza" su CentraleOperativa.aspx) | `/api/centrale-operativa` | ✓ | – |
+
+Per far comparire una pagina riscritta nel menu, aggiungi la vecchia pagina .aspx e il nuovo percorso
+in `FunzioniService.PagineMigrate` (backend) e la rotta in `app.routes.ts` (frontend).
 
 ## Test
 

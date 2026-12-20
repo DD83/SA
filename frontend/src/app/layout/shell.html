@@ -1,0 +1,80 @@
+<div class="app" [class.menu-aperto]="menuMobile()">
+  <aside class="laterale">
+    <a class="marchio" routerLink="/" (click)="menuMobile.set(false)">
+      <img src="logo-sa.png" alt="SA" width="120" height="54" />
+    </a>
+
+    <nav aria-label="Menu principale">
+      <a class="voce" routerLink="/" routerLinkActive="attiva" [routerLinkActiveOptions]="{ exact: true }"
+         (click)="menuMobile.set(false)">
+        <span class="icona" aria-hidden="true">⌂</span> Cruscotto
+      </a>
+
+      @for (v of menu.menu()?.voci ?? []; track v.codice) {
+        @if (v.voci.length === 0) {
+          @if (v.percorso && v.percorso !== '/') {
+            <a class="voce" [routerLink]="v.percorso" routerLinkActive="attiva" (click)="menuMobile.set(false)">
+              {{ v.nome }}
+            </a>
+          } @else if (!v.percorso) {
+            <span class="voce disattiva" [title]="'Da migrare: ' + (v.paginaLegacy ?? v.nome)">
+              {{ v.nome }} <small>presto</small>
+            </span>
+          }
+        } @else {
+          <button type="button" class="gruppo" [attr.aria-expanded]="aperto(v)" (click)="alterna(v)">
+            <span>{{ v.nome }}</span>
+            <span class="contatore">{{ disponibili(v) }}/{{ v.voci.length }}</span>
+            <span class="freccia" aria-hidden="true">{{ aperto(v) ? '▾' : '▸' }}</span>
+          </button>
+          @if (aperto(v)) {
+            <div class="sottovoci">
+              @for (c of v.voci; track c.codice) {
+                @if (c.percorso) {
+                  <a class="voce" [routerLink]="c.percorso" routerLinkActive="attiva" (click)="menuMobile.set(false)">
+                    {{ c.nome }}
+                  </a>
+                } @else {
+                  <span class="voce disattiva" [title]="'Da migrare: ' + (c.paginaLegacy ?? c.nome)">
+                    {{ c.nome }}
+                  </span>
+                }
+              }
+            </div>
+          }
+        }
+      }
+
+      @if (menu.errore()) {
+        <p class="avviso">Menu non disponibile. Controlla i log dell'API.</p>
+      }
+    </nav>
+  </aside>
+
+  <div class="principale">
+    <header class="testata">
+      <button type="button" class="hamburger" aria-label="Menu" (click)="menuMobile.set(!menuMobile())">☰</button>
+      @if (auth.user(); as u) {
+        <span class="committente">{{ u.siglaCommittente }}</span>
+        <div class="utente">
+          <span class="avatar" aria-hidden="true">{{ iniziali() }}</span>
+          <span class="nome">
+            <strong>{{ u.nome }} {{ u.cognome }}</strong>
+            <small>{{ u.ruolo }}</small>
+          </span>
+        </div>
+      }
+      <button type="button" class="esci" (click)="logout()">Esci</button>
+    </header>
+
+    @if (auth.solaLettura()) {
+      <div class="sola-lettura" role="status">
+        <strong>Sola lettura</strong> · le modifiche sono disattivate su questo database.
+      </div>
+    }
+
+    <main class="contenuto">
+      <router-outlet />
+    </main>
+  </div>
+</div>

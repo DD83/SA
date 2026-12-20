@@ -4,6 +4,7 @@ using SA.Application.Auth;
 using SA.Application.CentraleOperativa;
 using SA.Application.Common;
 using SA.Application.Interventi;
+using SA.Application.Funzioni;
 
 namespace SA.Application;
 
@@ -15,6 +16,7 @@ public static class DependencyInjection
         services.AddScoped<InterventiService>();
         services.AddScoped<AllegatiService>();
         services.AddScoped<CentraleOperativaService>();
+        services.AddScoped<FunzioniService>();
         return services;
     }
 }

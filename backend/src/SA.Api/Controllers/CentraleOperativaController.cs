@@ -6,7 +6,7 @@ using SA.Application.CentraleOperativa;
 namespace SA.Api.Controllers;
 
 [ApiController]
-[Authorize(Policy = Policies.Interni)]
+[Authorize(Policy = Policies.CentraleOperativa)]
 [Route("api/centrale-operativa")]
 public sealed class CentraleOperativaController(CentraleOperativaService centrale) : ControllerBase
 {

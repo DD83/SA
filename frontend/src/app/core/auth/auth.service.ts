@@ -1,6 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { Observable, tap } from 'rxjs';
+import { MenuService } from '../menu/menu.service';
 import { LoginResponse, Session } from './auth.models';
 
 const STORAGE_KEY = 'sa.session';
@@ -9,6 +10,7 @@ const COMMITTENTE_KEY = 'sa.idUtenteCommittente';
 @Injectable({ providedIn: 'root' })
 export class AuthService {
   private readonly http = inject(HttpClient);
+  private readonly menu = inject(MenuService);
   private readonly session = signal<Session | null>(readSession());
 
   readonly user = computed(() => this.session()?.user ?? null);
@@ -36,6 +38,7 @@ export class AuthService {
           sessionStorage.setItem(STORAGE_KEY, JSON.stringify(session));
           // Come il vecchio cookie: ricorda l'ultimo committente scelto.
           localStorage.setItem(COMMITTENTE_KEY, String(res.user.idUtenteCommittente));
+          this.menu.azzera();
           this.session.set(session);
         }),
       );
@@ -43,6 +46,7 @@ export class AuthService {
 
   logout(): void {
     sessionStorage.removeItem(STORAGE_KEY);
+    this.menu.azzera();
     this.session.set(null);
   }
 }

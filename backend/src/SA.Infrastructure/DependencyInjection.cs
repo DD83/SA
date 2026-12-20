@@ -7,6 +7,8 @@ using SA.Infrastructure.CentraleOperativa;
 using SA.Application.Auth;
 using SA.Infrastructure.Auth;
 using SA.Infrastructure.Data;
+using SA.Application.Funzioni;
+using SA.Infrastructure.Funzioni;
 using SA.Application.Interventi;
 using SA.Infrastructure.Interventi;
 
@@ -21,6 +23,8 @@ public static class DependencyInjection
         services.AddScoped<IInterventiRepository, SqlInterventiRepository>();
         services.AddScoped<IAllegatiRepository, SqlAllegatiRepository>();
         services.AddScoped<ICentraleOperativaRepository, SqlCentraleOperativaRepository>();
+        services.AddMemoryCache();
+        services.AddScoped<IFunzioniRepository, SqlFunzioniRepository>();
 
         var allegati = configuration.GetSection(AllegatiOptions.Section).Get<AllegatiOptions>() ?? new AllegatiOptions();
         services.AddSingleton(allegati);

@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
-import { authGuard, interniGuard } from './core/auth/auth.guard';
+import { authGuard, paginaGuard } from './core/auth/auth.guard';
 import { Shell } from './layout/shell';
 
 export const routes: Routes = [
@@ -12,7 +12,7 @@ export const routes: Routes = [
       { path: '', loadComponent: () => import('./features/home/home').then((m) => m.Home), title: 'SA' },
       {
         path: 'centrale-operativa',
-        canActivate: [interniGuard],
+        canActivate: [paginaGuard('/centrale-operativa')],
         loadComponent: () =>
           import('./features/centrale-operativa/centrale-operativa').then((m) => m.CentraleOperativa),
         title: 'SA · Centrale Operativa',

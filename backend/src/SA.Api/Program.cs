@@ -40,9 +40,11 @@ builder.Services.AddOptions<JwtBearerOptions>(JwtBearerDefaults.AuthenticationSc
     });
 builder.Services.AddAuthorization(o =>
 {
-    // Pagine di back-office (Centrale Operativa): solo utenti interni, come il flag "Interno" del vecchio login.
-    o.AddPolicy(SA.Api.Auth.Policies.Interni, p => p.RequireClaim(SaClaims.Interno, "true"));
+    // Permessi per pagina come nel vecchio sito (Funzioni/RuoliFunzioni), non per ruolo fisso.
+    o.AddPolicy(Policies.CentraleOperativa, p => p.RequireAuthenticatedUser()
+        .AddRequirements(new PaginaLegacyRequirement("CentraleOperativa.aspx")));
 });
+builder.Services.AddScoped<Microsoft.AspNetCore.Authorization.IAuthorizationHandler, PaginaLegacyHandler>();
 
 builder.Services.AddRateLimiter(o =>
 {
