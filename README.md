@@ -45,6 +45,11 @@ docker compose --profile localdb up --build
 
 Poi apri http://localhost:8080 (applicazione) — l'API risponde su http://localhost:5080.
 
+### Provare sul database di Produzione
+
+Solo in **sola lettura**: utente SQL senza permessi di scrittura e `SA_SOLA_LETTURA=true`
+nel file `.env`. Istruzioni passo passo in [docs/prova-su-produzione.md](docs/prova-su-produzione.md).
+
 ## Sviluppo (con ricaricamento automatico)
 
 Avvia solo il database con Docker (opzione B sopra) oppure usa quello remoto, poi in due terminali:

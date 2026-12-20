@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.IdentityModel.Tokens;
 using SA.Api.Auth;
+using SA.Api.Common;
 using SA.Application;
 using SA.Infrastructure;
 
@@ -66,6 +67,8 @@ builder.Services.AddHealthChecks();
 var app = builder.Build();
 
 app.UseForwardedHeaders();
+// Prima di tutto il resto: in sola lettura nessuna richiesta di modifica arriva ai controller.
+app.UseSolaLettura(app.Configuration);
 app.UseExceptionHandler();
 app.UseStatusCodePages();
 

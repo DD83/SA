@@ -13,6 +13,8 @@ export class AuthService {
 
   readonly user = computed(() => this.session()?.user ?? null);
   readonly isAuthenticated = computed(() => this.session() !== null);
+  /** true quando l'API risponde che è in sola lettura (prove sul database di Produzione). */
+  readonly solaLettura = signal(false);
 
   get token(): string | null {
     const s = this.session();

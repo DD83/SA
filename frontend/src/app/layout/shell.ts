@@ -20,6 +20,9 @@ import { AuthService } from '../core/auth/auth.service';
       }
       <button type="button" (click)="logout()">Esci</button>
     </header>
+    @if (auth.solaLettura()) {
+      <div class="sola-lettura" role="status">Sola lettura: le modifiche sono disattivate su questo database.</div>
+    }
     <router-outlet />
   `,
   styles: `
@@ -29,6 +32,7 @@ import { AuthService } from '../core/auth/auth.service';
     nav a { color: #d6e2f0; text-decoration: none; padding: 0.35rem 0.7rem; border-radius: 6px; }
     nav a.attivo, nav a:hover { background: rgb(255 255 255 / 14%); color: #fff; }
     .who { margin-left: auto; opacity: 0.9; font-size: 0.9rem; }
+    .sola-lettura { background: #fff3cd; color: #664d03; padding: 0.45rem 1.25rem; font-size: 0.9rem; border-bottom: 1px solid #ffe69c; }
     button { background: transparent; color: #fff; border: 1px solid #fff8; border-radius: 6px; padding: 0.35rem 0.8rem; cursor: pointer; }
   `,
 })

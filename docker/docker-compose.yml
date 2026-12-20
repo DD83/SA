@@ -9,6 +9,7 @@ services:
       ASPNETCORE_ENVIRONMENT: ${ASPNETCORE_ENVIRONMENT:-Production}
       ConnectionStrings__SaDatabase: ${SA_DB_CONNECTION}
       Jwt__Key: ${JWT_KEY}
+      Sa__SolaLettura: ${SA_SOLA_LETTURA:-false}
     ports:
       - "5080:8080"
     restart: unless-stopped
