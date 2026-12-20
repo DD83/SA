@@ -11,7 +11,12 @@ CREATE VIEW VistaPratiche AS SELECT d.IDDatiDocumento, d.Numero FROM DatiDocumen
 GO
 CREATE TABLE TipiFornitori (IDTipoFornitore int PRIMARY KEY, Codice nvarchar(10));
 GO
-CREATE TABLE Utenti (IDUtente int PRIMARY KEY, Nome nvarchar(100), Cognome nvarchar(100));
+CREATE TABLE Utenti (IDUtente int PRIMARY KEY, Nome nvarchar(100), Cognome nvarchar(100), Interno bit NULL, IDIndirizzoResidenza int NULL,
+    CodiceFiscale varchar(16) NULL, PartitaIva varchar(11) NULL);
+GO
+CREATE TABLE Logins (IDUtente int PRIMARY KEY, UserID varchar(50), Password varchar(50), DataInizio datetime NULL, DataFine datetime NULL);
+GO
+CREATE TABLE Ruoli (IDRuolo int PRIMARY KEY, IDCommittente int, CodRuolo varchar(10), Ruolo varchar(50));
 GO
 CREATE TABLE Fornitori (IDFornitore int PRIMARY KEY, IDUtente int, IDTipoFornitore int,
     Abilitato bit NULL, NonOperativo bit NOT NULL DEFAULT 0, Trasparenza bit NOT NULL DEFAULT 0, Cancellato bit NULL,

@@ -41,7 +41,7 @@ public sealed class SqlInterventiRepositoryTests : IAsyncLifetime
             SET IDENTITY_INSERT DatiDocumenti OFF;
             INSERT Pratiche (IDDatiDocumento) VALUES (900);
             INSERT TipiFornitori VALUES (1, 'CLO'), (2, 'enti'), (3, 'ALTRO');
-            INSERT Utenti VALUES (10, 'Mario', 'Rossi'), (20, 'Ana', 'Silva'), (30, NULL, N'Câmara de Lisboa');
+            INSERT Utenti (IDUtente, Nome, Cognome) VALUES (10, 'Mario', 'Rossi'), (20, 'Ana', 'Silva'), (30, NULL, N'Câmara de Lisboa');
             INSERT Fornitori (IDFornitore, IDUtente, IDTipoFornitore, Abilitato) VALUES (1, 10, 1, 1), (2, 20, 1, 0), (3, 10, 3, 1), (4, 30, 2, 1);
             INSERT Indirizzi VALUES (1, 'Rua Augusta', '10', '1100-053', 'Lisboa', 'Lisboa', 'LX', 'Lisboa');
             UPDATE Fornitori SET IDIndirizzoResidenza = 1, IBAN = 'PT50000201231234567890154' WHERE IDFornitore = 1;
@@ -295,6 +295,40 @@ public sealed class SqlInterventiRepositoryTests : IAsyncLifetime
         Assert.Equal(110.25m, dopo!.Valore);
         Assert.True(dopo.Principale);
         Assert.Equal(60, dopo.GiorniPagamento);
+    }
+
+    [SkippableSqlFact]
+    public async Task Utenti_su_sql_server()
+    {
+        await using (var c = new SqlConnection(_cs))
+            await c.ExecuteAsync("""
+                INSERT Logins VALUES (10, 'mrossi', 'segreta', '2020-01-01', NULL), (20, 'asilva', 'segreta', '2020-01-01', '2025-01-01'), (30, 'camara', 'x', NULL, NULL);
+                INSERT Ruoli VALUES (5, 1, 'Op', 'Operatore'), (6, 1, 'Root', 'Root'), (7, 2, 'Op', 'Operador');
+                INSERT UtentiCommittenti (IDUtente, IDCommittente, IDRuolo) VALUES (10, 1, 5), (10, 1, 6), (20, 1, 5), (30, 2, 7);
+                """);
+        var repo = new SA.Infrastructure.Utenti.SqlUtentiRepository(new Factory(_cs));
+        var ora = new DateTime(2026, 12, 20);
+
+        var tutti = await repo.CercaAsync(1, new SA.Application.Utenti.FiltriUtenti(), ora, default);
+        Assert.Equal(2, tutti.Totale);
+        var rossi = tutti.Righe.Single(r => r.Id == 10);
+        Assert.Equal("Rossi, Mario", rossi.Denominazione);
+        Assert.Equal("Operatore, Root", rossi.Ruoli);
+        Assert.False(tutti.Righe.Single(r => r.Id == 20).Attivo);
+        Assert.Equal(20, Assert.Single((await repo.CercaAsync(1, new SA.Application.Utenti.FiltriUtenti { Denominazione = "asil" }, ora, default)).Righe).Id);
+        Assert.Equal(["Op", "Root"], (await repo.CodiciRuoliUtenteAsync(10, 1, default)).Order());
+
+        Assert.Null(await repo.LeggiAsync(30, 1, default));
+        var s = await repo.LeggiAsync(20, 1, default);
+        Assert.Equal("asilva", s!.UserName);
+        Assert.Equal([5], s.Ruoli);
+
+        await repo.AggiornaAsync(20, 1, [6], [5], null, default);
+        s = await repo.LeggiAsync(20, 1, default);
+        Assert.Equal([6], s!.Ruoli);
+        Assert.Null(s.DataFine);
+        await using var c2 = new SqlConnection(_cs);
+        Assert.Equal("segreta", await c2.ExecuteScalarAsync<string>("SELECT Password FROM Logins WHERE IDUtente = 20"));
     }
 
     [SkippableSqlFact]

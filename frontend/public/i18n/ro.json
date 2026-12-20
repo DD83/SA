@@ -848,5 +848,17 @@
  "tariffari.senzaVeicoli": "Fără vehicule",
  "tariffari.tipo": "Tip tarif",
  "tariffari.titolo": "Tarife",
- "tariffari.valore": "Valoare"
+ "tariffari.valore": "Valoare",
+ "utenti.attivo": "Activ",
+ "utenti.attivoDal": "Activ din",
+ "utenti.disattivaDal": "Dezactivează accesul din",
+ "utenti.esterni": "Doar externi",
+ "utenti.interni": "Doar interni",
+ "utenti.interno": "Intern",
+ "utenti.passwordInLegacy": "Datele generale și parola se gestionează încă din site-ul vechi.",
+ "utenti.riservati": "Roluri pe care doar un utilizator Root le poate modifica",
+ "utenti.ruoli": "Roluri",
+ "utenti.ruolo": "Rol",
+ "utenti.titolo": "Utilizatori",
+ "utenti.userName": "Nume utilizator"
 }

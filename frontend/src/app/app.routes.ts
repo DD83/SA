@@ -58,6 +58,18 @@ export const routes: Routes = [
         title: 'SA',
       },
       {
+        path: 'utenti',
+        canActivate: [paginaGuard('/utenti')],
+        loadComponent: () => import('./features/utenti/elenco-utenti').then((m) => m.ElencoUtenti),
+        title: 'SA',
+      },
+      {
+        path: 'utenti/:id',
+        canActivate: [paginaGuard('/utenti')],
+        loadComponent: () => import('./features/utenti/scheda-utente').then((m) => m.SchedaUtente),
+        title: 'SA',
+      },
+      {
         path: 'interventi-aperti',
         canActivate: [paginaGuard('/interventi-aperti')],
         loadComponent: () => import('./features/interventi-aperti/interventi-aperti').then((m) => m.InterventiAperti),

@@ -101,5 +101,17 @@
  "tariffari.senzaVeicoli": "Senza veicoli",
  "tariffari.tipo": "Tipo tariffa",
  "tariffari.titolo": "Tariffario",
- "tariffari.valore": "Valore"
+ "tariffari.valore": "Valore",
+ "utenti.attivo": "Attivo",
+ "utenti.attivoDal": "Attivo dal",
+ "utenti.disattivaDal": "Disattiva l'accesso dal",
+ "utenti.esterni": "Solo esterni",
+ "utenti.interni": "Solo interni",
+ "utenti.interno": "Interno",
+ "utenti.passwordInLegacy": "Dati anagrafici e password si gestiscono ancora dal vecchio sito.",
+ "utenti.riservati": "Ruoli che solo un utente Root può cambiare",
+ "utenti.ruoli": "Ruoli",
+ "utenti.ruolo": "Ruolo",
+ "utenti.titolo": "Utenti",
+ "utenti.userName": "Nome utente"
 }

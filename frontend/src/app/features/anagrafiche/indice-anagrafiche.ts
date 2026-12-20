@@ -6,7 +6,10 @@ import { MenuService } from '../../core/menu/menu.service';
 import { StradeService, TipoStrade } from '../strade/strade.service';
 import { Anagrafica, AnagraficheService } from './anagrafiche.service';
 
-const ALTRE = [{ percorso: '/tariffari', titolo: 'tariffari.titolo' }];
+const ALTRE = [
+  { percorso: '/tariffari', titolo: 'tariffari.titolo' },
+  { percorso: '/utenti', titolo: 'utenti.titolo' },
+];
 
 /** Elenco delle anagrafiche che l'utente può aprire. */
 @Component({

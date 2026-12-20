@@ -848,5 +848,17 @@
  "tariffari.senzaVeicoli": "Sans véhicules",
  "tariffari.tipo": "Type de tarif",
  "tariffari.titolo": "Tarifs",
- "tariffari.valore": "Valeur"
+ "tariffari.valore": "Valeur",
+ "utenti.attivo": "Actif",
+ "utenti.attivoDal": "Actif depuis",
+ "utenti.disattivaDal": "Désactiver l'accès à partir du",
+ "utenti.esterni": "Seulement externes",
+ "utenti.interni": "Seulement internes",
+ "utenti.interno": "Interne",
+ "utenti.passwordInLegacy": "Données générales et mot de passe se gèrent encore sur l'ancien site.",
+ "utenti.riservati": "Rôles modifiables seulement par un utilisateur Root",
+ "utenti.ruoli": "Rôles",
+ "utenti.ruolo": "Rôle",
+ "utenti.titolo": "Utilisateurs",
+ "utenti.userName": "Identifiant"
 }
