@@ -840,5 +840,13 @@
  "strade.dalKm": "Dal km",
  "strade.gestori": "Gestori",
  "strade.strade": "Strade",
- "strade.tratteInLegacy": "Le tratte e i loro gestori si modificano ancora dal vecchio sito."
+ "strade.tratteInLegacy": "Le tratte e i loro gestori si modificano ancora dal vecchio sito.",
+ "tariffari.al": "Fino al",
+ "tariffari.dal": "In vigore dal",
+ "tariffari.giorni": "Giorni pagamento",
+ "tariffari.principale": "Principale",
+ "tariffari.senzaVeicoli": "Senza veicoli",
+ "tariffari.tipo": "Tipo tariffa",
+ "tariffari.titolo": "Tariffario",
+ "tariffari.valore": "Valore"
 }

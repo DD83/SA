@@ -123,3 +123,12 @@ SELECT dd.IDDatiDocumento AS ID, dd.Numero, dd.DataCreazione, 'Câmara' AS Gesto
     'Aberto' AS Stato, 2 AS QtaVeicoli, 3 AS [Qtà Foto], 'Derrame' AS [Tipo Intervento]
 FROM DatiDocumenti dd ORDER BY dd.IDDatiDocumento DESC;
 GO
+
+CREATE TABLE TipiTariffari (IDTipoTariffario int PRIMARY KEY, Codice varchar(10) NOT NULL, TipoTariffario varchar(60) NOT NULL, Percentuale bit NOT NULL DEFAULT 0);
+GO
+CREATE TABLE DettagliTariffari (IDDettaglioTariffario int IDENTITY PRIMARY KEY, IDTariffario int NOT NULL DEFAULT 1, IDTipoTariffario int NOT NULL,
+    SenzaVeicoli bit NOT NULL DEFAULT 0, Principale bit NOT NULL DEFAULT 0, ConFornitoreEsterno bit NOT NULL DEFAULT 0,
+    Valore decimal(18, 4) NOT NULL, ValoreMinimo decimal(18, 4) NOT NULL DEFAULT 0, GiorniPagamento int NOT NULL DEFAULT 0,
+    DataInizio datetime NOT NULL, DataFine datetime NULL, IDUtenteOperatore int NOT NULL DEFAULT 0, DataOperazione datetime NOT NULL DEFAULT GETDATE(),
+    Cancellato bit NOT NULL DEFAULT 0);
+GO

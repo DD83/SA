@@ -840,5 +840,13 @@
  "strade.dalKm": "De la km",
  "strade.gestori": "Administratori",
  "strade.strade": "Drumuri",
- "strade.tratteInLegacy": "Tronsoanele și administratorii lor se modifică încă din site-ul vechi."
+ "strade.tratteInLegacy": "Tronsoanele și administratorii lor se modifică încă din site-ul vechi.",
+ "tariffari.al": "Până la",
+ "tariffari.dal": "În vigoare de la",
+ "tariffari.giorni": "Zile de plată",
+ "tariffari.principale": "Principal",
+ "tariffari.senzaVeicoli": "Fără vehicule",
+ "tariffari.tipo": "Tip tarif",
+ "tariffari.titolo": "Tarife",
+ "tariffari.valore": "Valoare"
 }

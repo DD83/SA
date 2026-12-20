@@ -1,0 +1,95 @@
+<section class="pagina">
+  <header class="testata">
+    <div>
+      <p class="briciole"><a routerLink="/anagrafiche">{{ 'anag.titolo' | t }}</a></p>
+      <h1>{{ 'tariffari.titolo' | t }}</h1>
+    </div>
+    <label class="filtro-tipo">
+      <select id="t-tipo" name="tipo" [(ngModel)]="tipo" (ngModelChange)="carica()" [attr.aria-label]="'tariffari.tipo' | t">
+        <option [ngValue]="null">{{ 'fornitori.tutti' | t }}</option>
+        @for (tp of elenco()?.tipi ?? []; track tp.id) {
+          <option [ngValue]="tp.id">{{ tp.nome }}</option>
+        }
+      </select>
+    </label>
+  </header>
+
+  @if (errore(); as e) {
+    <div class="alert" role="alert">{{ e | t }}</div>
+  }
+  @if (salvato()) {
+    <div class="ok" role="status">{{ 'fornitori.salvato' | t }}</div>
+  }
+
+  <div class="layout">
+    <div class="riquadro">
+      <table>
+        <thead>
+          <tr>
+            <th>{{ 'tariffari.tipo' | t }}</th>
+            <th class="num">{{ 'tariffari.valore' | t }}</th>
+            <th class="num">{{ 'tariffari.giorni' | t }}</th>
+            <th>{{ 'tariffari.dal' | t }}</th>
+            <th>{{ 'tariffari.al' | t }}</th>
+            <th>{{ 'tariffari.principale' | t }}</th>
+            <th>{{ 'tariffari.senzaVeicoli' | t }}</th>
+            <th>{{ 'ltl_ConFornitoriEsterni' | t }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (r of elenco()?.righe ?? []; track r.id) {
+            <tr tabindex="0" [class.scelta]="scelta()?.id === r.id" (click)="apri(r)" (keydown.enter)="apri(r)">
+              <td>{{ r.tipoTariffario }}</td>
+              <td class="num">{{ r.valore | number: '1.2-4' : i18n.locale() }}{{ r.percentuale ? ' %' : '' }}</td>
+              <td class="num">{{ r.giorniPagamento }}</td>
+              <td>{{ r.dataInizio | data: 'dd/MM/yyyy' }}</td>
+              <td>{{ r.dataFine | data: 'dd/MM/yyyy' }}</td>
+              <td>{{ r.principale ? '✓' : '' }}</td>
+              <td>{{ r.senzaVeicoli ? '✓' : '' }}</td>
+              <td>{{ r.conFornitoreEsterno ? '✓' : '' }}</td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="8" class="vuoto">{{ (elenco() ? 'app.nessunRisultato' : 'app.caricamento') | t }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    @if (scelta(); as m) {
+      <form class="riquadro blocco modifica" (ngSubmit)="salva(m)">
+        <h2>{{ m.tipo }}</h2>
+        <fieldset [disabled]="!elenco()?.modifica">
+          <div class="griglia">
+            <label>
+              <span>{{ 'tariffari.valore' | t }}</span>
+              <input id="t-valore" type="number" step="0.01" min="0" name="valore" required [(ngModel)]="m.valore" />
+            </label>
+            <label>
+              <span>{{ 'tariffari.giorni' | t }}</span>
+              <input id="t-giorni" type="number" step="1" min="0" name="giorni" required [(ngModel)]="m.giorniPagamento" />
+            </label>
+            <label>
+              <span>{{ 'tariffari.dal' | t }}</span>
+              <input id="t-dal" type="date" name="dal" required [(ngModel)]="m.dataInizio" />
+            </label>
+            <label>
+              <span>{{ 'tariffari.al' | t }}</span>
+              <input id="t-al" type="date" name="al" [(ngModel)]="m.dataFine" />
+            </label>
+            <label class="casella intera"><input type="checkbox" name="principale" [(ngModel)]="m.principale" /> {{ 'tariffari.principale' | t }}</label>
+            <label class="casella intera"><input type="checkbox" name="senzaVeicoli" [(ngModel)]="m.senzaVeicoli" /> {{ 'tariffari.senzaVeicoli' | t }}</label>
+            <label class="casella intera"><input type="checkbox" name="fornEst" [(ngModel)]="m.conFornitoreEsterno" /> {{ 'ltl_ConFornitoriEsterni' | t }}</label>
+          </div>
+        </fieldset>
+        <div class="azioni">
+          <button type="button" class="secondario" (click)="scelta.set(null)">{{ 'ltl_Indietro' | t }}</button>
+          @if (elenco()?.modifica) {
+            <button type="submit" [disabled]="salvataggio()">{{ 'ltl_Salva' | t }}</button>
+          }
+        </div>
+      </form>
+    }
+  </div>
+</section>

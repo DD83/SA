@@ -93,5 +93,13 @@
  "strade.dalKm": "Du km",
  "strade.gestori": "Gestionnaires",
  "strade.strade": "Routes",
- "strade.tratteInLegacy": "Les tronçons et leurs gestionnaires se modifient encore sur l'ancien site."
+ "strade.tratteInLegacy": "Les tronçons et leurs gestionnaires se modifient encore sur l'ancien site.",
+ "tariffari.al": "Jusqu'au",
+ "tariffari.dal": "En vigueur du",
+ "tariffari.giorni": "Jours de paiement",
+ "tariffari.principale": "Principal",
+ "tariffari.senzaVeicoli": "Sans véhicules",
+ "tariffari.tipo": "Type de tarif",
+ "tariffari.titolo": "Tarifs",
+ "tariffari.valore": "Valeur"
 }

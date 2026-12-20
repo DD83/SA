@@ -9,6 +9,7 @@ using SA.Application.Anagrafiche;
 using SA.Application.InterventiAperti;
 using SA.Application.Fornitori;
 using SA.Application.Strade;
+using SA.Application.Tariffari;
 
 namespace SA.Application;
 
@@ -25,6 +26,7 @@ public static class DependencyInjection
         services.AddScoped<InterventiApertiService>();
         services.AddScoped<FornitoriService>();
         services.AddScoped<StradeService>();
+        services.AddScoped<TariffariService>();
         return services;
     }
 }

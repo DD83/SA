@@ -272,6 +272,32 @@ public sealed class SqlInterventiRepositoryTests : IAsyncLifetime
     }
 
     [SkippableSqlFact]
+    public async Task Tariffari_su_sql_server()
+    {
+        await using (var c = new SqlConnection(_cs))
+            await c.ExecuteAsync("""
+                INSERT TipiTariffari (IDTipoTariffario, Codice, TipoTariffario) VALUES (1, 'DC', 'Diritto di chiamata'), (2, 'XX', 'Altro');
+                INSERT DettagliTariffari (IDTipoTariffario, Valore, DataInizio, DataFine) VALUES
+                    (1, 100, '2026-01-01', NULL), (1, 90, '2025-01-01', '2025-12-31'), (2, 5, '2026-01-01', NULL);
+                """);
+        var repo = new SA.Infrastructure.Tariffari.SqlTariffariRepository(new Factory(_cs));
+        var codici = SA.Application.Tariffari.CatalogoTariffari.CodiciTipo;
+
+        var righe = await repo.InVigoreAsync(codici, null, new DateTime(2026, 12, 20), default);
+        var r = Assert.Single(righe);
+        Assert.Equal(100m, r.Valore);
+        Assert.Equal("DC", r.CodiceTipo);
+        Assert.Equal("Diritto di chiamata", Assert.Single(await repo.TipiAsync(codici, default)).Nome);
+
+        Assert.True(await repo.AggiornaAsync(r.Id, new SA.Application.Tariffari.DatiTariffa
+            { Valore = 110.25m, GiorniPagamento = 60, DataInizio = new(2026, 1, 1), Principale = true }, 7, new DateTime(2026, 12, 20), default));
+        var dopo = await repo.LeggiAsync(r.Id, default);
+        Assert.Equal(110.25m, dopo!.Valore);
+        Assert.True(dopo.Principale);
+        Assert.Equal(60, dopo.GiorniPagamento);
+    }
+
+    [SkippableSqlFact]
     public async Task Fornitori_su_sql_server()
     {
         var repo = new SA.Infrastructure.Fornitori.SqlFornitoriRepository(new Factory(_cs));

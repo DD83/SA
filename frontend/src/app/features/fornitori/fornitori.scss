@@ -10,7 +10,7 @@
 }
 .filtri label, .griglia label { display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.82rem; font-weight: 600; }
 .bottoni { display: flex; gap: 0.5rem; }
-.bottoni .secondario { border: 0; cursor: pointer; font: inherit; font-weight: 600; font-size: 0.9rem; }
+.bottoni .secondario, .azioni button.secondario { border: 0; cursor: pointer; font: inherit; font-weight: 600; font-size: 0.9rem; }
 
 .etichetta { margin-left: 0.4rem; font-size: 0.72rem; padding: 0.1rem 0.45rem; border-radius: 999px; }
 .etichetta.grigia { background: var(--sa-grigio-chiaro); color: var(--sa-testo-tenue); }

@@ -52,6 +52,12 @@ export const routes: Routes = [
         title: 'SA',
       },
       {
+        path: 'tariffari',
+        canActivate: [paginaGuard('/tariffari')],
+        loadComponent: () => import('./features/tariffari/tariffari').then((m) => m.Tariffari),
+        title: 'SA',
+      },
+      {
         path: 'interventi-aperti',
         canActivate: [paginaGuard('/interventi-aperti')],
         loadComponent: () => import('./features/interventi-aperti/interventi-aperti').then((m) => m.InterventiAperti),
