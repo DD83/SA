@@ -68,7 +68,12 @@ public sealed record ElencoFornitori(IReadOnlyList<RigaFornitore> Righe, int Tot
 
 public sealed record Contatto(string? Tipo, string? Valore, string? Referente, bool Predefinito);
 
-public sealed record Veicolo(string? Targa, string? Telaio, string? Marca, string? Modello, bool GpsAttivo, string? NumeroSerialeGps, string? MatricolaDotazione);
+public sealed record Veicolo(int Id, int? IdModello, string? Targa, string? Telaio, string? Marca, string? Modello, bool GpsAttivo, string? NumeroSerialeGps, string? MatricolaDotazione);
+
+/// <summary>Dati di un veicolo del fornitore (tabelle Veicoli + CollegamentiFornitoriVeicoli).</summary>
+public sealed record DatiVeicolo(string? Targa, string? Telaio, int IdModello, bool GpsAttivo, string? NumeroSerialeGps, string? MatricolaDotazione);
+
+public sealed record ModelloVeicolo(int Id, string Nome);
 
 public sealed record DatiModificabiliFornitore
 {
@@ -116,6 +121,66 @@ public interface IFornitoriRepository
     Task<ElencoFornitori> CercaAsync(IReadOnlyList<string> codiciTipo, FiltriFornitori filtri, CancellationToken ct);
     Task<SchedaFornitore?> LeggiAsync(int id, CancellationToken ct);
     Task<bool> AggiornaAsync(int id, DatiModificabiliFornitore dati, int idUtente, DateTime ora, CancellationToken ct);
+}
+
+public interface IVeicoliFornitoriRepository
+{
+    Task<IReadOnlyList<ModelloVeicolo>> ModelliAsync(CancellationToken ct);
+    Task<int> InserisciAsync(int idFornitore, DatiVeicolo dati, CancellationToken ct);
+    Task<bool> AggiornaAsync(int idFornitore, int idVeicolo, DatiVeicolo dati, CancellationToken ct);
+    Task<bool> EliminaAsync(int idFornitore, int idVeicolo, int idUtente, DateTime ora, CancellationToken ct);
+}
+
+/// <summary>Veicoli dei fornitori (vecchia sezione mezzi di Fornitori.aspx). Eliminazione logica come nel vecchio sito.</summary>
+public sealed class VeicoliFornitoriService(IVeicoliFornitoriRepository repo, FornitoriService fornitori, IOrologio orologio)
+{
+    public Task<IReadOnlyList<ModelloVeicolo>> ModelliAsync(CancellationToken ct = default) => repo.ModelliAsync(ct);
+
+    public async Task<Esito<int>> SalvaAsync(string tipo, int idFornitore, int? idVeicolo, DatiVeicolo dati, int idUtente, int idCommittente, CancellationToken ct = default)
+    {
+        var (scheda, errore) = await AccessoAsync(tipo, idFornitore, idUtente, idCommittente, ct);
+        if (errore is not null) return errore;
+        static string? T(string? v) => string.IsNullOrWhiteSpace(v) ? null : v.Trim();
+        var d = dati with
+        {
+            Targa = T(dati.Targa)?.ToUpperInvariant(), Telaio = T(dati.Telaio)?.ToUpperInvariant(),
+            NumeroSerialeGps = T(dati.NumeroSerialeGps), MatricolaDotazione = T(dati.MatricolaDotazione),
+        };
+        var errori = new List<string>();
+        if (d.Targa is null) errori.Add("ltl_Targa: obbligatoria");
+        if (d.Targa?.Length > 20 || d.Telaio?.Length > 20) errori.Add("Targa e telaio: massimo 20 caratteri");
+        if (d.NumeroSerialeGps?.Length > 50 || d.MatricolaDotazione?.Length > 50) errori.Add("Seriale GPS e matricola: massimo 50 caratteri");
+        if (d.GpsAttivo && d.NumeroSerialeGps is null) errori.Add("ltl_NumeroSerialeGPS: obbligatorio con GPS attivo");
+        if ((await repo.ModelliAsync(ct)).All(m => m.Id != d.IdModello)) errori.Add("ltl_Modello: obbligatorio");
+        if (scheda!.Veicoli.Any(v => v.Id != idVeicolo && string.Equals(v.Targa, d.Targa, StringComparison.OrdinalIgnoreCase)))
+            errori.Add("Targa già presente tra i veicoli del fornitore");
+        if (idVeicolo is int v0 && scheda.Veicoli.All(v => v.Id != v0)) return Esito<int>.NonTrovato();
+        if (errori.Count > 0) return Esito<int>.NonValido(string.Join("; ", errori));
+
+        if (idVeicolo is int v1)
+        {
+            await repo.AggiornaAsync(idFornitore, v1, d, ct);
+            return Esito<int>.Successo(v1);
+        }
+        return Esito<int>.Successo(await repo.InserisciAsync(idFornitore, d, ct));
+    }
+
+    public async Task<Esito<int>> EliminaAsync(string tipo, int idFornitore, int idVeicolo, int idUtente, int idCommittente, CancellationToken ct = default)
+    {
+        var (scheda, errore) = await AccessoAsync(tipo, idFornitore, idUtente, idCommittente, ct);
+        if (errore is not null) return errore;
+        if (scheda!.Veicoli.All(v => v.Id != idVeicolo)) return Esito<int>.NonTrovato();
+        await repo.EliminaAsync(idFornitore, idVeicolo, idUtente, orologio.OraLocale(), ct);
+        return Esito<int>.Successo(idVeicolo);
+    }
+
+    private async Task<(SchedaFornitore?, Esito<int>?)> AccessoAsync(string tipo, int idFornitore, int idUtente, int idCommittente, CancellationToken ct)
+    {
+        var s = await fornitori.LeggiAsync(tipo, idFornitore, idUtente, idCommittente, ct);
+        if (!s.Ok) return (null, Esito<int>.Da(s));
+        var modifica = (await fornitori.TipiAsync(idUtente, idCommittente, ct)).Any(t => t.Codice.Equals(tipo, StringComparison.OrdinalIgnoreCase) && t.Modifica);
+        return modifica ? (s.Valore, null) : (null, Esito<int>.NonAutorizzato());
+    }
 }
 
 public sealed class FornitoriService(IFornitoriRepository repo, FunzioniService funzioni, IOrologio orologio)

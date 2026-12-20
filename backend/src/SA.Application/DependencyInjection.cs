@@ -28,6 +28,7 @@ public static class DependencyInjection
         services.AddScoped<AnagraficheService>();
         services.AddScoped<InterventiApertiService>();
         services.AddScoped<FornitoriService>();
+        services.AddScoped<VeicoliFornitoriService>();
         services.AddScoped<StradeService>();
         services.AddScoped<TariffariService>();
         services.AddScoped<UtentiService>();

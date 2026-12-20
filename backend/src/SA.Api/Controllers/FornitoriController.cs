@@ -9,8 +9,23 @@ namespace SA.Api.Controllers;
 [ApiController]
 [Authorize]
 [Route("api/fornitori")]
-public sealed class FornitoriController(FornitoriService fornitori) : ControllerBase
+public sealed class FornitoriController(FornitoriService fornitori, VeicoliFornitoriService veicoli) : ControllerBase
 {
+    [HttpGet("modelli-veicoli")]
+    public Task<IReadOnlyList<ModelloVeicolo>> Modelli(CancellationToken ct) => veicoli.ModelliAsync(ct);
+
+    [HttpPost("{tipo}/{id:int}/veicoli")]
+    public async Task<ActionResult<int>> NuovoVeicolo(string tipo, int id, [FromBody] DatiVeicolo dati, CancellationToken ct) =>
+        this.ToHttp(await veicoli.SalvaAsync(tipo, id, null, dati, User.IdUtente(), User.IdCommittente(), ct));
+
+    [HttpPut("{tipo}/{id:int}/veicoli/{idVeicolo:int}")]
+    public async Task<ActionResult<int>> AggiornaVeicolo(string tipo, int id, int idVeicolo, [FromBody] DatiVeicolo dati, CancellationToken ct) =>
+        this.ToHttp(await veicoli.SalvaAsync(tipo, id, idVeicolo, dati, User.IdUtente(), User.IdCommittente(), ct));
+
+    [HttpDelete("{tipo}/{id:int}/veicoli/{idVeicolo:int}")]
+    public async Task<ActionResult<int>> EliminaVeicolo(string tipo, int id, int idVeicolo, CancellationToken ct) =>
+        this.ToHttp(await veicoli.EliminaAsync(tipo, id, idVeicolo, User.IdUtente(), User.IdCommittente(), ct));
+
     [HttpGet("tipi")]
     public Task<IReadOnlyList<TipoFornitoreDto>> Tipi(CancellationToken ct) =>
         fornitori.TipiAsync(User.IdUtente(), User.IdCommittente(), ct);

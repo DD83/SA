@@ -104,7 +104,7 @@ public sealed class SqlFornitoriRepository(ISqlConnectionFactory connections) : 
                 """, new { u }, cancellationToken: ct))).ToList()
             : [];
         var veicoli = (await conn.QueryAsync<Veicolo>(new CommandDefinition("""
-            SELECT Targa, Telaio, ISNULL(Marca, MarcaTesto) AS Marca, ISNULL(Modello, ModelloTesto) AS Modello,
+            SELECT IDVeicolo AS Id, IDModelloVeicolo AS IdModello, Targa, Telaio, ISNULL(Marca, MarcaTesto) AS Marca, ISNULL(Modello, ModelloTesto) AS Modello,
                    CAST(ISNULL(GPSAttivo, 0) AS bit) AS GpsAttivo, NumeroSerialeGPS AS NumeroSerialeGps, MatricolaDotazione
             FROM VistaVeicoliFornitori WHERE idfornitore = @id AND DataCancellazione IS NULL ORDER BY Targa
             """, new { id }, cancellationToken: ct))).ToList();

@@ -44,6 +44,7 @@ public static class DependencyInjection
         services.AddScoped<IAnagraficheRepository, SqlAnagraficheRepository>();
         services.AddScoped<IInterventiApertiRepository, SqlInterventiApertiRepository>();
         services.AddScoped<IFornitoriRepository, SqlFornitoriRepository>();
+        services.AddScoped<IVeicoliFornitoriRepository, SqlVeicoliFornitoriRepository>();
         services.AddScoped<IStradeRepository, SqlStradeRepository>();
         services.AddScoped<ITariffariRepository, SqlTariffariRepository>();
         services.AddScoped<IUtentiRepository, SqlUtentiRepository>();

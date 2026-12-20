@@ -41,12 +41,6 @@ CREATE TABLE ContattiTest (idutente int, TipoContatto nvarchar(50), Valore nvarc
 GO
 CREATE VIEW VistaContattiUtenti AS SELECT * FROM ContattiTest;
 GO
-CREATE TABLE VeicoliTest (idfornitore int, Targa nvarchar(20), Telaio nvarchar(50), Marca nvarchar(50), MarcaTesto nvarchar(50),
-    Modello nvarchar(50), ModelloTesto nvarchar(50), GPSAttivo bit NULL, NumeroSerialeGPS nvarchar(50), MatricolaDotazione nvarchar(50),
-    DataCancellazione datetime NULL);
-GO
-CREATE VIEW VistaVeicoliFornitori AS SELECT * FROM VeicoliTest;
-GO
 CREATE TABLE CollegamentiPraticheFornitori (
     IDCollegamentoPraticaFornitore int IDENTITY PRIMARY KEY, IDDatiDocPratica int, IDFornitore int,
     IDTipoIntervento int NULL, DataCancellazione datetime NULL, DataChiamata datetime NULL, DataArrivo datetime NULL,
@@ -157,4 +151,16 @@ GO
 CREATE TABLE CollegamentiContattiUtenti (IDCollegamentoContattoUtente int IDENTITY PRIMARY KEY, IDUtente int, IDContatto int);
 GO
 CREATE TABLE CollegamentiSediAssicurazione (ID int IDENTITY PRIMARY KEY, IDContatto int NULL);
+GO
+
+CREATE TABLE Veicoli (IDVeicolo int IDENTITY PRIMARY KEY, IDModelloVeicolo int NOT NULL, Targa varchar(20) NOT NULL, Telaio varchar(20) NULL,
+    NumeroSerialeGPS varchar(50) NULL, GPSAttivo bit NULL, MatricolaDotazione varchar(50) NULL, IDUtenteCancellazione int NULL, DataCancellazione datetime NULL,
+    MarcaTesto varchar(50) NULL, ModelloTesto varchar(50) NULL);
+GO
+CREATE TABLE CollegamentiFornitoriVeicoli (IDCollegamentoFornitoreVeicolo int IDENTITY PRIMARY KEY, IDFornitore int NOT NULL, IDVeicolo int NOT NULL);
+GO
+CREATE VIEW VistaVeicoliFornitori AS
+    SELECT c.IDFornitore AS idfornitore, v.*, mo.Modello, ma.Marca
+    FROM CollegamentiFornitoriVeicoli c INNER JOIN Veicoli v ON v.IDVeicolo = c.IDVeicolo
+    LEFT JOIN ModelliVeicoli mo ON mo.IDModelloVeicolo = v.IDModelloVeicolo LEFT JOIN MarcheVeicoli ma ON ma.IDMarcaVeicolo = mo.IDMarcaVeicolo;
 GO

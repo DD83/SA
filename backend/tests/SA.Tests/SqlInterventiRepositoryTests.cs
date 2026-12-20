@@ -50,8 +50,6 @@ public sealed class SqlInterventiRepositoryTests : IAsyncLifetime
             SET IDENTITY_INSERT Indirizzi OFF;
             UPDATE Fornitori SET IDIndirizzoResidenza = 1, IBAN = 'PT50000201231234567890154' WHERE IDFornitore = 1;
             INSERT ContattiTest (idutente, TipoContatto, Valore, Referente, predefinito) VALUES (10, 'Telefono', '+351 210 000 000', NULL, 1);
-            INSERT VeicoliTest VALUES (1, 'AA-00-BB', NULL, NULL, 'Iveco', NULL, 'Daily', 1, 'GPS1', NULL, NULL),
-                                      (1, 'CC-11-DD', NULL, NULL, 'Fiat', NULL, 'Ducato', 0, NULL, NULL, '2026-01-01');
             INSERT CollegamentiPraticheFornitori(IDDatiDocPratica, IDFornitore) VALUES (900, 1);
             INSERT Notifiche(IDOggetto, TipoNotifica, Protocollo, IDUtenteNotifica, Descrizione, DataInserimento)
                 VALUES (900, 'sversamento', 'PT-1', 10, 'Lisboa A1', '2026-12-19 08:00');
@@ -407,9 +405,38 @@ public sealed class SqlInterventiRepositoryTests : IAsyncLifetime
         Assert.Equal(1, await c2.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM Utenti WHERE IDUtente = 20 AND IDIndirizzoRecapito = IDIndirizzoResidenza"));
     }
 
+    private async Task SeedVeicoli()
+    {
+        await using var c = new SqlConnection(_cs);
+        await c.ExecuteAsync("""
+            INSERT MarcheVeicoli (Marca) VALUES ('Iveco');
+            INSERT ModelliVeicoli (IDMarcaVeicolo, Modello) VALUES (1, 'Daily');
+            INSERT Veicoli (IDModelloVeicolo, Targa, GPSAttivo, NumeroSerialeGPS, DataCancellazione) VALUES (1, 'AA-00-BB', 1, 'GPS1', NULL), (1, 'CC-11-DD', 0, NULL, '2026-01-01');
+            INSERT CollegamentiFornitoriVeicoli (IDFornitore, IDVeicolo) VALUES (1, 1), (1, 2);
+            """);
+    }
+
+    [SkippableSqlFact]
+    public async Task Veicoli_fornitori_su_sql_server()
+    {
+        await SeedVeicoli();
+        var repo = new SA.Infrastructure.Fornitori.SqlVeicoliFornitoriRepository(new Factory(_cs));
+        var letti = new SA.Infrastructure.Fornitori.SqlFornitoriRepository(new Factory(_cs));
+        Assert.Equal("Iveco Daily", Assert.Single(await repo.ModelliAsync(default)).Nome);
+
+        var id = await repo.InserisciAsync(1, new SA.Application.Fornitori.DatiVeicolo("ZZ-99-ZZ", null, 1, false, null, "M1"), default);
+        Assert.Equal(2, (await letti.LeggiAsync(1, default))!.Veicoli.Count);
+        Assert.False(await repo.AggiornaAsync(2, id, new SA.Application.Fornitori.DatiVeicolo("XX", null, 1, false, null, null), default));
+        Assert.True(await repo.AggiornaAsync(1, id, new SA.Application.Fornitori.DatiVeicolo("ZZ-99-ZY", null, 1, true, "G9", null), default));
+        Assert.Contains((await letti.LeggiAsync(1, default))!.Veicoli, v => v.Targa == "ZZ-99-ZY" && v.GpsAttivo && v.Marca == "Iveco");
+        Assert.True(await repo.EliminaAsync(1, id, 7, new DateTime(2026, 12, 20), default));
+        Assert.Equal("AA-00-BB", Assert.Single((await letti.LeggiAsync(1, default))!.Veicoli).Targa);
+    }
+
     [SkippableSqlFact]
     public async Task Fornitori_su_sql_server()
     {
+        await SeedVeicoli();
         var repo = new SA.Infrastructure.Fornitori.SqlFornitoriRepository(new Factory(_cs));
 
         var abilitati = await repo.CercaAsync(["CLO"], new SA.Application.Fornitori.FiltriFornitori(), default);

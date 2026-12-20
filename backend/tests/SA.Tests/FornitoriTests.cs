@@ -154,3 +154,61 @@ public class FornitoriApiTests(FornitoriApiTests.Factory factory) : IClassFixtur
         Assert.Equal(HttpStatusCode.Forbidden, (await c.GetAsync("/api/fornitori/perito")).StatusCode);
     }
 }
+
+[Collection("FunzioniFake")]
+public class VeicoliFornitoriServiceTests
+{
+    private sealed class Orologio : IOrologio { public DateTime OraLocale() => new(2026, 12, 20, 22, 0, 0); }
+
+    private sealed class Fornitori : IFornitoriRepository
+    {
+        public Task<ElencoFornitori> CercaAsync(IReadOnlyList<string> c, FiltriFornitori f, CancellationToken ct) => throw new NotImplementedException();
+        public Task<SchedaFornitore?> LeggiAsync(int id, CancellationToken ct) => Task.FromResult<SchedaFornitore?>(id == 1
+            ? new SchedaFornitore { Id = 1, CodiceTipoFornitore = "CLO", Veicoli = [new(7, 1, "AA-00-BB", null, "Iveco", "Daily", false, null, null)] }
+            : null);
+        public Task<bool> AggiornaAsync(int id, DatiModificabiliFornitore d, int u, DateTime o, CancellationToken ct) => Task.FromResult(true);
+    }
+
+    private sealed class Repo : IVeicoliFornitoriRepository
+    {
+        public DatiVeicolo? Salvato;
+        public int? Eliminato;
+        public Task<IReadOnlyList<ModelloVeicolo>> ModelliAsync(CancellationToken ct) => Task.FromResult<IReadOnlyList<ModelloVeicolo>>([new(1, "Iveco Daily")]);
+        public Task<int> InserisciAsync(int f, DatiVeicolo d, CancellationToken ct) { Salvato = d; return Task.FromResult(8); }
+        public Task<bool> AggiornaAsync(int f, int v, DatiVeicolo d, CancellationToken ct) { Salvato = d; return Task.FromResult(true); }
+        public Task<bool> EliminaAsync(int f, int v, int u, DateTime o, CancellationToken ct) { Eliminato = v; return Task.FromResult(true); }
+    }
+
+    private static (VeicoliFornitoriService, Repo) Crea(bool modifica)
+    {
+        FakeFunzioniRepository.Funzioni = [new() { Id = 1, Codice = "CLO", Nome = "CLO", Visualizza = true, Modifica = modifica, Visibile = true }];
+        var repo = new Repo();
+        var f = new FornitoriService(new Fornitori(), new FunzioniService(new FakeFunzioniRepository()), new Orologio());
+        return (new VeicoliFornitoriService(repo, f, new Orologio()), repo);
+    }
+
+    [Fact]
+    public async Task Nuovo_veicolo_validato_e_targa_unica()
+    {
+        var (s, repo) = Crea(true);
+        Assert.Equal(TipoErrore.NonValido, (await s.SalvaAsync("clo", 1, null, new(" aa-00-bb ", null, 1, false, null, null), 7, 1)).Errore);
+        Assert.Equal(TipoErrore.NonValido, (await s.SalvaAsync("clo", 1, null, new("ZZ", null, 99, true, null, null), 7, 1)).Errore);
+        Assert.Equal(8, (await s.SalvaAsync("clo", 1, null, new(" zz-11-yy ", "", 1, false, null, null), 7, 1)).Valore);
+        Assert.Equal("ZZ-11-YY", repo.Salvato!.Targa);
+        Assert.Null(repo.Salvato.Telaio);
+        Assert.True((await s.SalvaAsync("clo", 1, 7, new("AA-00-BB", null, 1, false, null, null), 7, 1)).Ok);
+        Assert.Equal(TipoErrore.NonTrovato, (await s.SalvaAsync("clo", 1, 99, new("QQ", null, 1, false, null, null), 7, 1)).Errore);
+        Assert.Equal(TipoErrore.NonTrovato, (await s.EliminaAsync("clo", 1, 99, 7, 1)).Errore);
+        Assert.True((await s.EliminaAsync("clo", 1, 7, 7, 1)).Ok);
+        Assert.Equal(7, repo.Eliminato);
+    }
+
+    [Fact]
+    public async Task Senza_modifica_niente_veicoli()
+    {
+        var (s, repo) = Crea(false);
+        Assert.Equal(TipoErrore.NonAutorizzato, (await s.SalvaAsync("clo", 1, null, new("ZZ", null, 1, false, null, null), 7, 1)).Errore);
+        Assert.Equal(TipoErrore.NonAutorizzato, (await s.EliminaAsync("clo", 1, 7, 7, 1)).Errore);
+        Assert.Null(repo.Eliminato);
+    }
+}
